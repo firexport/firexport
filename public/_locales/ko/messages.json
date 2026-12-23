@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Firexport: Firestore 내보내기·가져오기·편집 (Firebase™ 콘솔용)"
+  },
+  "extNameShort": {
+    "message": "Firexport: Firestore 내보내기·가져오기·편집"
+  },
+  "extDescription": {
+    "message": "Firebase™ 콘솔에 꼭 필요했던 도구들. CSV·JSON 내보내기와 가져오기, 문서 편집과 복원, Auth 사용자 관리까지. 무료 플랜이 있어요."
+  }
+}

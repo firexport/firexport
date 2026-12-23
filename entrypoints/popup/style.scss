@@ -1,0 +1,3008 @@
+// Styles of the toolbar popup. `main.tsx` imports this file and WXT puts it into `popup.html` as a <link>.
+//
+// **It has nothing to do with the console's `firestore/style.scss`.** That one lives in a shadow root and inherits 43
+// CSS variables of the host page (the Tier 1 harness reads those names by path and pins them as a contract). The popup
+// is an extension page and has no host to inherit from, so the values are set here.
+//
+// The values were **measured in the console** (2026-11-02). They equal the light and dark values that the mirror
+// console of the onboarding tour took from the real console on 2026-09-22 (the top of `demo/src/styles.css`, deleted
+// together with the tour on 2026-11-23), and they equal the tokens of the Firexport design system. The comment at the
+// end of a line is the name of that token. Before that, the values were matched by eye to the console's old Material 2
+// palette (`#1a73e8`, `#202124`, Roboto), so they differed from the in-page Export UI, starting with the blue. **They
+// are not read from the console, so nothing here breaks when Google changes a color.** The other side of that: when the
+// console changes, this file goes stale silently. To match it again, measure the same way as the mirror console did
+// (the computed values of the real console).
+//
+// The fonts are the public **Google Sans Flex** and **Google Sans Code**, standing in for the console's Google Sans
+// (OFL, in `public/fonts/`; the full license is next to them in OFL.txt). They are the same files as in the mirror
+// console, and they are not aliased to the name `Google Sans`. They are latin subsets, so Korean, Japanese and Chinese
+// characters fall back to the system font. They are extension resources, so no `web_accessible_resources` is needed.
+
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  // One variable file with only the 400–700 part of the wght axis left.
+  font-weight: 400 700;
+  // The file is inside the extension, so it arrives soon. Waiting a moment is better than drawing with the system font
+  // and having the line jump once when the font is swapped.
+  font-display: block;
+  src: url('/fonts/google-sans-flex-latin-wght.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Google Sans Code';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/google-sans-code-latin-400.woff2') format('woff2');
+}
+
+:root {
+  --fx-font: 'Google Sans Flex', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --fx-mono: 'Google Sans Code', 'Roboto Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --fx-bg: #fafafa; // page: the console canvas
+  --fx-surface: #ffffff; // theme-color-bg: cards and input fields
+  --fx-surface-sunken: rgba(0, 0, 0, 0.06); // state-highlight: skeletons, the deactivation confirmation, disabled fields. Equally dark on any background
+  --fx-ink-1: rgba(0, 0, 0, 0.9); // theme-color-ink-1
+  --fx-ink-2: rgba(0, 0, 0, 0.6); // theme-color-ink-2
+  --fx-border: rgba(4, 30, 73, 0.2); // theme-color-fg-default-border
+
+  --fx-primary: #0b57d0; // theme-color-primary
+  // In light mode the console shows the hover of a filled button not with the variable (structure-primary-2 = primary)
+  // but with the state layer of Angular Material: on-primary at 8% (--mat-button-protected-hover-state-layer-opacity)
+  // on top. This is the resulting color.
+  --fx-primary-hover: #1f64d4;
+  --fx-on-primary: #ffffff; // structure-on-primary
+  --fx-primary-wash: rgba(11, 87, 208, 0.08); // primary-hover
+
+  --fx-danger: #b3261e; // theme-color-error
+  // There is no measured console value for the success color. This is the earlier value.
+  --fx-success: #1e8e3e;
+  // The color the console preview uses to light up the place of a button (2026-11-20, FeaturePreview.tsx). It is in the
+  // orange range of the Firexport logo, so that it does not get confused with the console's blue. It was not measured
+  // in the console.
+  --fx-spot: #e8710a;
+  --fx-spot-glow: rgba(232, 113, 10, 0.45);
+}
+
+// In dark mode the extension page simply follows the browser/OS scheme. It has nothing to do with the console scheme:
+// some people use the console in dark while the OS is light, and then the popup is light. That is right, because the
+// popup opens next to the browser UI and not on top of the console.
+//
+// **Since 2026-11-20 the user can choose** (the popup theme in the Display settings, utils/displayOptions.ts).
+// `main.tsx` puts `data-theme="light"|"dark"` on `<html>`, and there is no attribute when the popup follows the device
+// (as before). So the dark tokens are one mixin used in two places: when the OS is dark and the attribute is not
+// `light`, and when the attribute is `dark`.
+@mixin dark-tokens {
+  --fx-bg: #121212;
+  --fx-surface: #212121;
+  --fx-surface-sunken: rgba(211, 227, 253, 0.06);
+  --fx-ink-1: rgba(255, 255, 255, 0.9);
+  --fx-ink-2: rgba(255, 255, 255, 0.6);
+  --fx-border: rgba(211, 227, 253, 0.3);
+
+  --fx-primary: #7cacf8;
+  --fx-primary-hover: #aecbfa; // structure-primary-2: in dark mode the console's variable itself gets lighter
+  --fx-on-primary: #041e49; // not white: a deep navy on the light blue
+  --fx-primary-wash: rgba(124, 172, 248, 0.12); // primary-soft: as before, dark is one step stronger than light
+
+  --fx-danger: #e46962;
+  --fx-success: #81c995;
+  --fx-spot: #fcad70;
+  --fx-spot-glow: rgba(252, 173, 112, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-tokens;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include dark-tokens;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  // 400px is also in the inline style of index.html. That is insurance: even if this sheet fails to load, the popup
+  // does not collapse into a one-line strip. The two values must be equal.
+  width: 400px;
+  margin: 0;
+  background: var(--fx-bg);
+  color: var(--fx-ink-1);
+  font-family: var(--fx-font);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ Header */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--fx-border);
+
+  .logo {
+    // This is an extension page, so no web_accessible_resources is needed. That is for the UI injected into the
+    // console.
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
+  .name {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+  }
+
+  // A button since 2026-11-19 (VersionButton.tsx: clicking it checks for an update). The text, place and height stay
+  // those of the earlier span, and only the looks of a button are removed, because the header height (a 20px line) must
+  // not change. When the status text is long (German, for example), it is cut off instead of wrapping.
+  .version {
+    min-width: 0;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--fx-ink-2);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  button.version {
+    &:hover:not(:disabled) {
+      color: var(--fx-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fx-primary);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  // The icon buttons of the header: the gear of the export settings (2026-09-23) and the ones added later (the read
+  // meter, the Google account). The 28px buttons are pulled in by -4px at the top and bottom to keep the header height
+  // (a 20px line). With the deactivation confirmation open, the home view is already 600px, so even 1px more in the
+  // header would cut it off.
+  .header-button {
+    width: 28px;
+    height: 28px;
+    margin: -4px 0 -4px 0;
+    padding: 5px;
+    color: var(--fx-ink-2);
+
+    &.active {
+      color: var(--fx-primary);
+      background: var(--fx-primary-wash);
+    }
+  }
+
+  .settings-button {
+    margin-right: -6px;
+  }
+}
+
+/* ------------------------------------------------------------------ Body */
+
+.view {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.view-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -4px 0 -4px -8px;
+
+  .title {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  // 'Turn all on' in the buttons view (2026-12-20), at the right end of the row.
+  .features-all {
+    flex: none;
+    margin-left: auto;
+  }
+}
+
+.section-title {
+  margin: 0 0 8px;
+  color: var(--fx-ink-2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+// The console screen rows on the home view and in the settings (2026-11-20, FeatureRows.tsx). One row per screen: the
+// product name, the icons of the buttons added to that screen, and the › at the end. Clicking opens the buttons view.
+// Until 2026-11-20 this place had the two 'How to use' lines (`.steps`). **The height is a contract**: a row is one
+// line of text (19.5px) plus 5px above and below, so the box with both rows (62px) is lower than the text of the two
+// earlier lines (64px). (The home view with the deactivation confirmation open is the closest to 600px.) The icons stay
+// on one line, and those that overflow are hidden whole.
+.feature-rows {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--fx-border);
+  border-radius: 8px;
+  background: var(--fx-surface);
+  overflow: hidden;
+}
+
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 5px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--fx-ink-1);
+  text-align: start;
+
+  & + & {
+    border-top: 1px solid var(--fx-border);
+  }
+
+  &:hover {
+    background: var(--fx-primary-wash);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .name {
+    flex: none;
+    // The icon columns of both names start at the same place. 'Authentication' is the longer one.
+    min-width: 104px;
+  }
+
+  // When not all of them fit, the later ones wrap whole to a second line and are hidden, so no half-cut icon is shown
+  // (on 2026-12-13 Firestore reached 11 and overflowed).
+  .icons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    flex: 1;
+    min-width: 0;
+    height: 16px;
+    overflow: hidden;
+    color: var(--fx-ink-2);
+  }
+
+  .icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  .logo {
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin: 1px;
+  }
+
+  // All features of that screen are turned off (2026-12-20): text in place of the icons. It is as high as the icon
+  // column, so the row height stays the same.
+  .off {
+    flex: 1;
+    min-width: 0;
+    color: var(--fx-ink-2);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  // The › at the right end: it leads to another view. The same shape as the dropdown arrow in the settings (two rotated
+  // borders).
+  .chevron {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-right: 2px;
+    border-right: 1.5px solid var(--fx-ink-2);
+    border-bottom: 1.5px solid var(--fx-ink-2);
+    transform: rotate(-45deg);
+  }
+}
+
+/* ------------------------------------------------------------------ Cards */
+
+.card {
+  padding: 12px;
+  border: 1px solid var(--fx-border);
+  border-radius: 8px;
+  background: var(--fx-surface);
+}
+
+.plan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--fx-ink-2);
+  }
+
+  &.advanced .dot {
+    background: var(--fx-success);
+  }
+}
+
+// From 2026-10-06 to 11-23 this had the `& + &` gap and the `a` style for the second line of the Basic card on the home
+// view (the roadmap link). They were removed together with that line.
+.blurb {
+  margin: 0;
+  color: var(--fx-ink-2);
+}
+
+// License details. A `dt`/`dd` list laid out as two cells per row: label and value.
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+
+  dt {
+    color: var(--fx-ink-2);
+    white-space: nowrap;
+  }
+
+  dd {
+    margin: 0;
+    // Overflow wraps instead of being cut off. It only has to wrap when a value is longer than expected.
+    overflow-wrap: anywhere;
+  }
+
+  // A row whose value is longer than the value cell puts the value below the label. For now that is only the masked
+  // license key (36 characters).
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  dd.wide {
+    margin-bottom: 2px;
+  }
+
+  .key {
+    font-family: var(--fx-mono);
+    font-size: 12px;
+  }
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    height: 12px;
+    border-radius: 4px;
+    background: var(--fx-surface-sunken);
+  }
+
+  span:nth-child(1) {
+    width: 45%;
+  }
+  span:nth-child(2) {
+    width: 80%;
+  }
+  span:nth-child(3) {
+    width: 65%;
+  }
+}
+
+/* ------------------------------------------------------------------ Buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  text-decoration: none;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+}
+
+.primary {
+  background: var(--fx-primary);
+  color: var(--fx-on-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--fx-primary-hover);
+  }
+}
+
+.secondary {
+  background: transparent;
+  color: var(--fx-primary);
+  border-color: var(--fx-border);
+
+  &:hover:not(:disabled) {
+    background: var(--fx-primary-wash);
+  }
+}
+
+// A round button with only an icon: the back button of the view header.
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fx-ink-1);
+
+  &:hover {
+    background: var(--fx-primary-wash);
+  }
+}
+
+// A secondary action with only text, for things that should stand out less, such as Deactivate.
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fx-primary);
+  text-decoration: none;
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  &.danger {
+    color: var(--fx-danger);
+  }
+}
+
+// A label and the link at the end of its line: the `License` line of the license card (LicenseLabel in HomeView) and
+// the label of the key field in the activation view (2026-10-08). The link sits on the existing label line, so it adds
+// no height (the 600px contract). When the link is too long to fit, it wraps to the next line and is not cut off.
+.label-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 12px;
+}
+
+// A small text link that leads outside (the buyer page of Lemon Squeezy). The icon is smaller than the text line
+// (19.5px), so it does not change the line height.
+.out-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fx-primary);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  .icon {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+}
+
+// The middle dot between links and text buttons.
+.sep {
+  color: var(--fx-border);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fx-primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ Status */
+
+// Asks whether to deactivate. The spacing is tight because of the height: when the active view with this open exceeds
+// the maximum height of a Chrome popup (600px), the last line of the footer is cut off (measured 2026-09-23: 614px with
+// the default spacing).
+.confirm {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--fx-surface-sunken);
+
+  p {
+    margin: 0;
+  }
+
+  .actions {
+    margin-top: 8px;
+  }
+}
+
+.error-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--fx-danger);
+
+  .icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    margin-top: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ Pricing */
+
+.plans {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--fx-border);
+  border-radius: 8px;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+
+    & + li {
+      border-top: 1px solid var(--fx-border);
+    }
+  }
+
+  .price {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // The name and the small description below it (the limits and refund of the lifetime license, the 'per member /
+  // month' of Team; PlansView. From 2026-10-07 to 11-23 it was the description of the two passes). The description may
+  // wrap.
+  .term {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .note {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--fx-ink-2);
+  }
+}
+
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    margin-top: 2px;
+    color: var(--fx-success);
+  }
+}
+
+// The pricing view (2026-11-20; everything about it is in the header comment of PlansView.tsx). The popup is fixed at
+// 600px (`.popup.fixed-height`) and only the body scrolls (three cards since Team was added on 2026-11-23). The header
+// and the footer (the two buy buttons) are always visible. A thin line separates the body and the footer, as in the
+// buttons view. From 2026-11-20 to 23 the roadmap line at the end of the Basic card (`.features .more`) was here.
+.plans-body {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -16px;
+  padding: 0 16px 4px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plans-actions {
+  margin: 0 -16px;
+  padding: 12px 16px 0;
+  border-top: 1px solid var(--fx-border);
+}
+
+.plan-card {
+  flex: none;
+
+  .plan-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+
+    .plan-badge {
+      margin-bottom: 0;
+    }
+  }
+
+  .plan-price {
+    color: var(--fx-ink-2);
+    font-size: 13px;
+  }
+
+  .plans + .features {
+    margin-top: 12px;
+  }
+
+  .note strong {
+    font-weight: 500;
+    color: var(--fx-ink-1);
+  }
+}
+
+// The look of a dropdown, shared by the JSON format row of the settings view (2026-10-08) and the active project on the
+// Google account screen (2026-11-18). `.select` is the wrapper that draws the arrow.
+@mixin select-wrap {
+  position: relative;
+  flex: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    width: 5px;
+    height: 5px;
+    margin-top: -4px;
+    border-right: 1.5px solid var(--fx-ink-2);
+    border-bottom: 1.5px solid var(--fx-ink-2);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+}
+
+@mixin select-box {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 28px;
+  margin: 0;
+  padding: 0 26px 0 8px;
+  border: 1px solid var(--fx-border);
+  border-radius: 4px;
+  outline: none;
+  background-color: var(--fx-surface);
+  color: var(--fx-ink-1);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover:where(:not(:disabled)) {
+    border-color: var(--fx-ink-2);
+  }
+
+  &:focus-visible {
+    border-color: var(--fx-primary);
+    box-shadow: 0 0 0 1px var(--fx-primary);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+/* ------------------------------------------------------------------ Settings */
+
+// The three sections sit in one list (2026-10-14, see the header comment of app.content/ui/ValueFormatSettings.tsx).
+// The gap between the rows of a section is 14px, as it was inside the earlier tabs, and a thin line separates the
+// sections. The titles are small (11px, 500), so that they do not look like the row names (bold 13px).
+.settings {
+  display: flex;
+  flex-direction: column;
+
+  .settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    & + .settings-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--fx-border);
+    }
+  }
+
+  // The two console screen rows at the top (2026-12-20, FeatureRows.tsx). The line that separates them from the
+  // sections is the same as the one between sections.
+  .settings-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--fx-border);
+  }
+
+  .settings-section-title {
+    margin: 0;
+    color: var(--fx-ink-2);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .setting {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+
+    input {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: var(--fx-primary);
+      cursor: pointer;
+    }
+
+    .text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .label {
+      font-weight: 500;
+    }
+
+    .description {
+      color: var(--fx-ink-2);
+      font-size: 12px;
+    }
+  }
+
+  // A dropdown row (the JSON format, 2026-10-08). It is indented by the checkbox (16px) and the gap (10px) so that its
+  // text lines up with the checkbox rows. The dropdown is at the right end of the name line, because below the
+  // description it would add a line and reach 600px (the height in the header comment of SettingsView.tsx).
+  .setting.choice {
+    padding-left: 26px;
+    cursor: default;
+
+    .text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .label {
+      cursor: pointer;
+    }
+
+    .select {
+      @include select-wrap;
+    }
+
+    select {
+      @include select-box;
+    }
+  }
+}
+
+// The three shortcuts (`File | Columns | Values`, app.content/ui/ValueFormatSettings.tsx). They are at the right end of
+// the header row of the settings view, in the place and shape of the 2026-10-10 tabs. Clicking one scrolls to its
+// section (2026-10-14), and the section in view is lit with the same `active` look as the tabs had and follows the
+// scroll.
+.view-header .settings-jumps {
+  margin-left: auto;
+  display: inline-flex;
+  border: 1px solid var(--fx-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.settings-jump {
+  height: 26px;
+  // 10px → 8px on 2026-11-20: the Display section added a fourth shortcut, and the 400px header row became too narrow
+  // in es, pt and fr of advanced (a 4px gap to the right of the title, and squeezed buttons). With 8px, es 'Vista' and
+  // pt 'Tela', the tightest one, es, has 9px left (measured).
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--fx-ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--fx-primary-wash);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fx-primary);
+    outline-offset: -2px;
+  }
+
+  &.active {
+    background: var(--fx-primary-wash);
+    color: var(--fx-primary);
+  }
+}
+
+// The height of the settings view (since 2026-10-14, see the header comment of SettingsView.tsx). The popup is fixed at
+// 600px (the maximum height a browser gives a popup) and the view fills the remaining height. Only the body
+// (`.settings-body`, the list of the three sections) scrolls. The header (the logo row and the view header) and the
+// footer (the description and the Save row) are always visible, and the popup has the same size in every language. The
+// 2px at the top, bottom and left of the body keep the focus outline from being cut off by the scroll box (a negative
+// margin keeps the position; the shortcuts scroll less by this top padding). `scrollbar-gutter` always reserves the
+// space of the scrollbar where it takes up space (Windows), so that the text width does not change when the scrollbar
+// appears and disappears. With the overlay scrollbars of macOS it does nothing.
+.popup.fixed-height {
+  height: 600px;
+
+  .settings-view,
+  .features-view,
+  .plans-view {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+.settings-body {
+  flex: 1;
+  min-height: 0;
+  margin: -2px 0 -2px -2px;
+  padding: 2px 0 2px 2px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+// A value format row. The popup is too narrow (400px) for the name and the dropdown on one line, so the dropdown takes
+// the full width below the name.
+.settings .value-formats-description {
+  margin: 0;
+  color: var(--fx-ink-2);
+  font-size: 12px;
+}
+
+.settings .setting.choice.value-format {
+  padding-left: 0;
+
+  .label-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  select {
+    width: 100%;
+  }
+}
+
+.settings-actions {
+  align-items: center;
+  margin-top: 0;
+
+  // 'Reset to defaults' (2026-10-10) is at the right end of the same row as Save and the save status. It does not use
+  // another row (at the time the File tab had 30px left to 600px; now another row would shrink the scroll box).
+  .reset {
+    margin-left: auto;
+  }
+
+  // The save error text always has its own row (the same day). In long languages it did not fit next to Save anyway and
+  // went to the next row, but with 'Reset to defaults' before it, that was pushed down too and one more row appeared
+  // (ja, es, fr 597.5 → 625px, above 600). With the text sent to its own row at the very end, 'Reset to defaults' stays
+  // next to Save.
+  .error-row {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+.saved-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fx-success);
+
+  .icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* ------------------------------------------------------------------ Activation */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    color: var(--fx-ink-2);
+  }
+
+  input {
+    padding: 9px 12px;
+    border: 1px solid var(--fx-border);
+    border-radius: 8px;
+    background: var(--fx-surface);
+    color: var(--fx-ink-1);
+    font-family: var(--fx-mono);
+    font-size: 12px;
+
+    &::placeholder {
+      color: var(--fx-ink-2);
+      font-family: var(--fx-font);
+    }
+
+    &:focus {
+      outline: 2px solid var(--fx-primary);
+      outline-offset: -1px;
+      border-color: transparent;
+    }
+
+    &.invalid {
+      border-color: var(--fx-danger);
+    }
+
+    &:disabled {
+      background: var(--fx-surface-sunken);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ Feedback */
+
+// The feedback view (FeedbackView.tsx, 2026-10-06). The fields use `.field` of the activation view, but their text is
+// in the body font (only the license key field is monospaced).
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .field input,
+  .field textarea {
+    font-family: var(--fx-font);
+    font-size: 13px;
+  }
+
+  textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--fx-border);
+    border-radius: 8px;
+    background: var(--fx-surface);
+    color: var(--fx-ink-1);
+    line-height: 1.5;
+    // Not resizable, because the popup is cut off above 600px. Long text scrolls inside the field (for the height, see
+    // the header comment of FeedbackView).
+    resize: none;
+
+    &::placeholder {
+      color: var(--fx-ink-2);
+    }
+
+    &:focus {
+      outline: 2px solid var(--fx-primary);
+      outline-offset: -1px;
+      border-color: transparent;
+    }
+
+    &:disabled {
+      background: var(--fx-surface-sunken);
+    }
+  }
+}
+
+// The topic. Choosing one is optional. The radio buttons are drawn as pills.
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  .kind {
+    position: relative;
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    span {
+      display: inline-block;
+      padding: 3px 12px;
+      border: 1px solid var(--fx-border);
+      border-radius: 100px;
+      color: var(--fx-ink-1);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    &:hover span {
+      background: var(--fx-primary-wash);
+    }
+
+    input:checked + span {
+      border-color: var(--fx-primary);
+      background: var(--fx-primary-wash);
+      color: var(--fx-primary);
+    }
+
+    input:focus-visible + span {
+      outline: 2px solid var(--fx-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.feedback-actions {
+  align-items: center;
+  margin-top: 0;
+}
+
+.feedback-sent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .saved-row {
+    font-weight: 500;
+  }
+}
+
+// Small notes such as what is sent along and the email address.
+.note {
+  margin: 0;
+  color: var(--fx-ink-2);
+  font-size: 12px;
+
+  a {
+    color: var(--fx-primary);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Text that is not on the screen and exists only for screen readers (the legend of the feedback topics).
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ Google account */
+
+// The Google account screen (2026-11-06, AccountView.tsx; it merged the earlier Google account view and cloud save
+// view). Like the settings view, it fixes the popup at 600px (`.popup.fixed-height`) and scrolls only the body
+// (`.account-body`: the account rows and pausing). The footer (`.account-actions`: the sign-in button, errors, the
+// privacy policy link) is always visible. The padding of the body has the same reason as in `.settings-body` (the focus
+// outline).
+.popup.fixed-height .account-view {
+  flex: 1;
+  min-height: 0;
+}
+
+.account-body {
+  flex: 1;
+  min-height: 0;
+  margin: -2px 0 -2px -2px;
+  padding: 2px 0 2px 2px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// One row per account: the email and sign out, the save status (or 'not signed in' and sign in), pausing, and the
+// permissions.
+.account-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--fx-border);
+  border-radius: 8px;
+  background: var(--fx-surface);
+
+  .account-head,
+  .account-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  // A long address is shortened, not wrapped. The full address is in the title.
+  .email {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .detail {
+    color: var(--fx-ink-2);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-button {
+    flex: none;
+  }
+}
+
+// One line per permission: ✓ and the name when it is granted, otherwise the name and the button that allows it
+// (signed-in accounts only).
+.account-permissions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--fx-ink-2);
+  font-size: 12px;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .granted {
+    color: var(--fx-ink-1);
+  }
+}
+
+@keyframes select-busy {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+// The active project field (2026-11-18, `ActiveProject` in AccountView.tsx): the same card as an account row. The label
+// 'Active project' and a dropdown as wide as the field (the same look as in the settings view).
+.active-project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--fx-border);
+  border-radius: 8px;
+  background: var(--fx-surface);
+
+  .active-project-label {
+    color: var(--fx-ink-2);
+    font-size: 12px;
+  }
+
+  .select {
+    @include select-wrap;
+    width: 100%;
+
+    // While the list is being read or the project is being changed: a spinning ring in place of the arrow (no text).
+    &.busy::after {
+      right: 8px;
+      width: 10px;
+      height: 10px;
+      margin-top: -5px;
+      border: 1.5px solid var(--fx-border);
+      border-top-color: var(--fx-primary);
+      border-radius: 50%;
+      transform: none;
+      animation: select-busy 0.8s linear infinite;
+    }
+  }
+
+  select {
+    @include select-box;
+    width: 100%;
+    text-overflow: ellipsis;
+  }
+
+  // The warning before a free user switches (2026-11-20): the same `.confirm` as for deactivating a license, at the
+  // width of the field.
+  .confirm {
+    align-self: stretch;
+    margin-top: 4px;
+  }
+
+  // The one line for when the project cannot be changed because the permission to list projects is missing (2026-11-20,
+  // Basic only). Small text like the label.
+  .active-project-note {
+    margin: 0;
+    color: var(--fx-ink-2);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+// The sign-in row of the settings view (`SettingsCloudLine` in SettingsView.tsx): a single button (since 2026-11-06;
+// before that, the name of the feature with 'not saved' and 'sign in'). It used to borrow `.backup-other` from the
+// cloud save view and got its own rule when that view was removed.
+.settings-cloud {
+  display: flex;
+
+  .text-button {
+    flex: none;
+    max-width: 100%;
+  }
+}
+
+.account-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+
+  .privacy {
+    color: var(--fx-ink-2);
+    font-size: 12px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ Footer */
+
+.links {
+  padding: 12px 16px;
+  border-top: 1px solid var(--fx-border);
+  color: var(--fx-ink-2);
+
+  a {
+    color: var(--fx-primary);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  // The feedback button (2026-10-06) opens a view, so it is a <button>, but it looks like the same text as the
+  // changelog link next to it.
+  .text-button {
+    font-weight: 400;
+  }
+}
+
+/* ------------------------------------------------------------------ News */
+
+// News (2026-12-13, NewsView.tsx and utils/news.ts). One line below the header of the home view (`.news-line`, only
+// when there is unseen news) and the list of the news view (`.news-list`). Both use the dot (`.news-dot`) and the pill
+// (`.news-kind`). The color is the same primary as in the console and not red (this is news, not a warning).
+
+.news-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fx-primary);
+}
+
+.news-kind {
+  flex: none;
+  padding: 0 7px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+
+  &.feature {
+    background: color-mix(in srgb, var(--fx-primary) 16%, transparent);
+    color: var(--fx-primary);
+  }
+
+  &.notice {
+    background: var(--fx-surface-sunken);
+    color: var(--fx-ink-1);
+  }
+}
+
+.news-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--fx-border);
+  background: var(--fx-primary-wash);
+  color: var(--fx-ink-1);
+  text-align: start;
+
+  &:hover {
+    background: color-mix(in srgb, var(--fx-primary) 18%, transparent);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chevron {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-right: 2px;
+    border-right: 1.5px solid var(--fx-ink-2);
+    border-bottom: 1.5px solid var(--fx-ink-2);
+    transform: rotate(-45deg);
+  }
+}
+
+// The home view reaches 600px when the deactivation confirmation (`.confirm`) is open (see the comment on the header
+// buttons in App.tsx). During that time the line is collapsed to keep the earlier height.
+.popup:has(.confirm) .news-line {
+  display: none;
+}
+
+.news-view {
+  gap: 10px;
+}
+
+.news-list {
+  margin: 0 -16px;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 14px 9px 32px;
+  color: var(--fx-ink-1);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--fx-primary-wash);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .news-dot {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fx-ink-2);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .text {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  &.seen .text {
+    color: var(--fx-ink-2);
+    font-weight: 400;
+  }
+}
+
+.news-foot {
+  display: flex;
+}
+
+.news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fx-primary);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  .icon {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Buttons added to the console */
+
+// The buttons view (2026-11-20, FeaturesView.tsx). A title per screen (Firestore, Authentication), and for each place
+// in it a small name and the pictures of the buttons. The popup is fixed at 600px and only the body scrolls
+// (`.popup.fixed-height`, as in the settings view). The padding of the body has the same reason as in `.settings-body`.
+.features-body {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -16px;
+  padding: 0 16px 4px;
+  overflow-y: auto;
+}
+
+// The footer: `Open Firebase Console`. A thin line separates it from the body (the body scrolls under it).
+.features-actions {
+  margin: 0 -16px;
+  padding: 12px 16px 0;
+  border-top: 1px solid var(--fx-border);
+}
+
+.feature-screen {
+  & + & {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--fx-border);
+  }
+}
+
+.feature-screen-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.feature-spot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.feature-spot-label {
+  color: var(--fx-ink-2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.feature-list {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--fx-border);
+  border-radius: 8px;
+  background: var(--fx-surface);
+  list-style: none;
+  overflow: hidden;
+}
+
+// One console button per row: the name (the console's icon and text) and a switch (2026-12-20; before that they were
+// pills). Clicking the name opens the console preview below the row (FeaturePreview.tsx), and while it is open the row
+// looks pressed (blue text and background). A row that is turned off stays in its place, dimmed.
+.feature-item {
+  & + & {
+    border-top: 1px solid color-mix(in srgb, var(--fx-border) 50%, transparent);
+  }
+
+  .feature-preview {
+    margin: 0;
+    padding: 10px 12px 12px;
+  }
+}
+
+.feature-line {
+  display: flex;
+  align-items: center;
+
+  &:hover,
+  .feature-item.open > & {
+    background: var(--fx-primary-wash);
+  }
+}
+
+.feature-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--fx-ink-1);
+  font: inherit;
+  text-align: start;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: var(--fx-primary);
+  }
+
+  .logo {
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin: 1px;
+  }
+
+  .text {
+    min-width: 0;
+  }
+
+  .feature-item.open & {
+    color: var(--fx-primary);
+  }
+
+  .feature-item.off & {
+    color: var(--fx-ink-2);
+
+    .icon {
+      color: var(--fx-ink-2);
+    }
+
+    .logo {
+      filter: grayscale(1);
+      opacity: 0.6;
+    }
+  }
+}
+
+.feature-switch {
+  flex: none;
+  width: 30px;
+  height: 18px;
+  margin-right: 12px;
+  padding: 2px;
+  border: 0;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--fx-ink-1) 32%, transparent);
+  transition: background 0.12s;
+
+  span {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.12s;
+  }
+
+  &[aria-checked='true'] {
+    background: var(--fx-primary);
+
+    span {
+      background: var(--fx-on-primary);
+      transform: translateX(12px);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ Console preview */
+
+// The preview that opens below a row (2026-11-20, FeaturePreview.tsx). On top is the whole screen (the 1280×800 picture
+// scaled to the width, same ratio), and below it a box zoomed in on the place (the component gives its height). In both
+// boxes the picture (`.cm`) is scaled and moved from its top left corner.
+.feature-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.feature-preview-variants {
+  align-self: flex-start;
+  display: inline-flex;
+  border: 1px solid var(--fx-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.feature-preview-frames {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--fx-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fx-bg);
+}
+
+.feature-preview-thumb {
+  position: relative;
+  aspect-ratio: 1280 / 800;
+  overflow: hidden;
+  border-bottom: 1px solid var(--fx-border);
+}
+
+.feature-preview-zoom {
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-preview-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+// The upper picture: covers everything except the button, which stays bright.
+.feature-preview-spot {
+  position: absolute;
+  border: 2px solid var(--fx-spot);
+  border-radius: 4px;
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+
+// The lower picture: the outline around the button. A spreading glow repeats (it stops when the user prefers reduced
+// motion).
+.feature-preview-ring {
+  position: absolute;
+  border: 2px solid var(--fx-spot);
+  border-radius: 10px;
+  pointer-events: none;
+  animation: fx-spot-pulse 1.6s ease-out infinite;
+}
+
+@keyframes fx-spot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--fx-spot-glow);
+  }
+
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-preview-ring {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Console picture (consoleMock.tsx) */
+
+// The console at 1280×800. The sizes were measured in the mirror console (demo/src/styles.css of the deleted onboarding
+// tour), and the colors are the popup's tokens (see the header comment of consoleMock.tsx). The console's text is drawn
+// as bars (`.cm-t`).
+.cm {
+  --cm-divider: color-mix(in srgb, var(--fx-border) 50%, transparent);
+  --cm-hover: color-mix(in srgb, var(--fx-ink-1) 5%, transparent);
+  --cm-menu-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
+  --cm-card-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --cm-raised: var(--fx-surface);
+
+  position: relative;
+  display: flex;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  background: var(--fx-bg);
+  color: var(--fx-ink-1);
+  font-family: var(--fx-font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: normal;
+  text-align: left;
+  pointer-events: none;
+  user-select: none;
+
+  ul,
+  dl,
+  dd,
+  pre {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+}
+
+// The dark version of the console preview follows the popup theme too (the same two places as the tokens at the top).
+@mixin cm-dark {
+  --cm-card-shadow: none;
+  --cm-raised: #2b2b2b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .cm {
+    @include cm-dark;
+  }
+}
+
+:root[data-theme='dark'] .cm {
+  @include cm-dark;
+}
+
+.cm-t {
+  display: inline-block;
+  flex: none;
+  height: 8px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.22;
+  vertical-align: middle;
+}
+
+.cm-icon,
+.cm-logo {
+  display: block;
+  flex: none;
+}
+
+.cm-glyph {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.cm-push {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+// The navigation on the left (0–256) and the rail on the right (1224–1280).
+.cm-nav {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 256px;
+  height: 100%;
+  padding: 0 12px;
+  background: var(--fx-surface);
+  color: var(--fx-ink-2);
+}
+
+.cm-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 8px;
+}
+
+.cm-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--fx-surface-sunken);
+}
+
+.cm-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &.is-active {
+    background: var(--fx-primary-wash);
+    color: var(--fx-primary);
+  }
+}
+
+.cm-nav-dot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  opacity: 0.5;
+}
+
+.cm-nav-divider {
+  height: 1px;
+  margin: 8px 12px;
+  background: var(--cm-divider);
+}
+
+.cm-nav-title {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+}
+
+.cm-rail {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 56px;
+  height: 100%;
+  padding-top: 12px;
+  background: var(--fx-surface);
+  color: var(--fx-ink-2);
+}
+
+.cm-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #826359;
+}
+
+// The main area: the top row (48), the feature bar (breadcrumb, title, tabs; the tab row at y 120–160), the canvas (the
+// bar at y 196–236, the card at y 252).
+.cm-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cm-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 24px;
+}
+
+.cm-chip-bar {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--fx-primary-wash);
+  color: var(--fx-ink-2);
+}
+
+.cm-feature {
+  padding: 4px 24px 0;
+}
+
+.cm-crumb {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  color: var(--fx-ink-2);
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.cm-title-row {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-top: 4px;
+}
+
+.cm-title {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 38px;
+
+  .cm-t {
+    height: 14px;
+  }
+}
+
+.cm-context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  margin-left: 21px;
+  padding: 0 9px 0 16px;
+  border: 1px solid var(--fx-border);
+  border-radius: 100px;
+  color: var(--fx-ink-2);
+  font-weight: 500;
+}
+
+.cm-gemini {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-left: 8px;
+  padding: 0 16px;
+  // The console has a rainbow border here. In the scaled-down picture that border would look like the highlight of a
+  // place, so it is gray.
+  border: 1px solid var(--fx-border);
+  border-radius: 100px;
+  color: var(--fx-ink-2);
+}
+
+.cm-tabs {
+  display: flex;
+  height: 40px;
+  margin: 8px -24px 0 0;
+  border-bottom: 1px solid var(--fx-border);
+}
+
+.cm-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 16px;
+  color: var(--fx-ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+
+  &:first-child {
+    padding-left: 1px;
+  }
+
+  &.is-active {
+    color: var(--fx-primary);
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 16px;
+      bottom: 0;
+      left: 16px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: currentColor;
+    }
+  }
+
+  &.is-active:first-child::after {
+    left: 1px;
+  }
+}
+
+.cm-auth-feature .cm-title-row {
+  margin-top: 8px;
+}
+
+.cm-canvas {
+  min-height: 0;
+  padding: 36px 24px 24px;
+}
+
+.cm-auth-feature + .cm-canvas {
+  padding-top: 24px;
+}
+
+.cm-canvas-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  color: var(--fx-ink-2);
+}
+
+.cm-cloud {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  color: var(--fx-primary);
+}
+
+.cm-view-toggle {
+  display: flex;
+  margin-left: auto;
+
+  .cm-canvas-bar > &:first-child {
+    margin-left: 0;
+  }
+
+  > span {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--cm-divider);
+    color: var(--fx-ink-2);
+  }
+
+  > span:first-child {
+    border-right: 0;
+    border-radius: 18px 0 0 18px;
+  }
+
+  > span:last-child {
+    border-radius: 0 18px 18px 0;
+  }
+
+  // The Firexport script cell: it is attached to the end of the group and shares one divider with the cell before it.
+  // The logo is 6px away from the text (exactly as attached in the console, jsQuery/gate.tsx).
+  > span.cm-ours {
+    gap: 6px;
+    border-left: 0;
+  }
+
+  > span.is-active {
+    background: var(--fx-primary-wash);
+    color: var(--fx-primary);
+  }
+}
+
+.cm-card {
+  position: relative;
+  margin-top: 16px;
+  border-radius: 12px;
+  background: var(--fx-surface);
+  box-shadow: var(--cm-card-shadow);
+}
+
+// The console's buttons: filled (run, apply) and text.
+.cm-btn-filled,
+.cm-btn-text {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border-radius: 18px;
+}
+
+.cm-btn-filled {
+  padding: 0 24px;
+  background: var(--fx-primary);
+  color: var(--fx-on-primary);
+
+  .cm-t {
+    opacity: 0.7;
+  }
+}
+
+.cm-btn-text {
+  padding: 0 12px;
+  color: var(--fx-primary);
+}
+
+.cm-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--fx-border);
+  border-radius: 4px;
+  color: var(--fx-ink-1);
+  white-space: nowrap;
+}
+
+.cm-select {
+  justify-content: space-between;
+  width: 220px;
+  color: var(--fx-ink-2);
+}
+
+.cm-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--fx-ink-2);
+
+  &.is-pressed {
+    background: var(--cm-hover);
+  }
+}
+
+// Panel view (the card at y 252: breadcrumb 57, columns 248, 249 and the rest, header 45).
+.cm-panels {
+  display: flex;
+  flex-direction: column;
+  height: 532px;
+}
+
+.cm-crumbs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 57px;
+  padding-left: 14px;
+  border-bottom: 1px solid var(--fx-border);
+  color: var(--fx-ink-2);
+
+  span {
+    padding: 0 6px;
+  }
+
+  .is-current {
+    color: var(--fx-ink-1);
+  }
+}
+
+.cm-cols {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.cm-col {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  border-right: 1px solid var(--fx-border);
+
+  & + & {
+    width: 249px;
+  }
+}
+
+.cm-col-fields {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  border-right: 0;
+}
+
+.cm-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 45px;
+  padding: 0 6px 0 16px;
+  border-bottom: 1px solid var(--fx-border);
+  color: var(--fx-ink-2);
+  white-space: nowrap;
+}
+
+.cm-head-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cm-tools {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.cm-add {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 6px 0 14px;
+  color: var(--fx-primary);
+}
+
+.cm-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 8px 0 16px;
+  color: var(--fx-ink-1);
+
+  &.is-selected {
+    background: var(--fx-primary-wash);
+  }
+}
+
+.cm-fields dl > div {
+  display: flex;
+  gap: 8px;
+  padding: 6px 16px;
+  white-space: nowrap;
+
+  dt {
+    color: var(--fx-ink-2);
+  }
+
+  dd {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// What is open: the console's ⋮ menu and the filter card.
+.cm-menu {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 210px;
+  padding: 8px 0;
+  border-radius: 4px;
+  background: var(--cm-raised);
+  box-shadow: var(--cm-menu-shadow);
+}
+
+.cm-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 16px;
+  color: var(--fx-ink-2);
+  white-space: nowrap;
+
+  &.cm-ours {
+    color: var(--fx-ink-1);
+  }
+}
+
+.cm-filter {
+  position: absolute;
+  z-index: 2;
+  top: 44px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 400px;
+  padding: 12px 16px 16px;
+  border-radius: 12px;
+  background: var(--cm-raised);
+  box-shadow: var(--cm-menu-shadow);
+}
+
+.cm-filter-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cm-divider);
+}
+
+.cm-filter-quick-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fx-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+
+  .cm-glyph {
+    width: 16px;
+    height: 16px;
+    color: var(--fx-primary);
+  }
+}
+
+// The field for querying in plain words: the console's filled pill (`.quick-question-box` in firestore/style.scss),
+// scaled down. The field is empty, so the ↑ is dimmed.
+.cm-question {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 6px 0 14px;
+  border-radius: 20px;
+  background: var(--cm-hover);
+  color: var(--fx-ink-2);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cm-question-spark {
+  flex: none;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+
+.cm-question-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cm-question-send {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--fx-ink-2);
+  opacity: 0.6;
+
+  .cm-glyph {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.cm-filter-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.cm-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--fx-border);
+  border-radius: 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cm-pill-add {
+  padding: 0 6px;
+  color: var(--fx-primary);
+}
+
+.cm-filter-console {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--fx-ink-2);
+}
+
+.cm-filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+// What belongs to Firexport: Export (the blue pill and ⋮), the text buttons (quick queries, query builder), the read
+// meter tab.
+.cm-export {
+  display: inline-flex;
+  flex: none;
+  height: 36px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--fx-primary);
+  color: var(--fx-on-primary);
+  font-weight: 500;
+  white-space: nowrap;
+
+  .cm-glyph {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.cm-export-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 16px;
+}
+
+.cm-export-more {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-left: 1px solid color-mix(in srgb, var(--fx-on-primary) 30%, transparent);
+}
+
+.cm-text-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  color: var(--fx-primary);
+  font-weight: 500;
+  white-space: nowrap;
+
+  .cm-glyph {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.cm-read-meter .cm-icon {
+  opacity: 0.8;
+}
+
+// The query builder (the card at y 252) and the result card.
+.cm-query {
+  padding: 0 24px 16px;
+}
+
+.cm-qb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+  color: var(--fx-ink-2);
+}
+
+.cm-qb-fields {
+  display: flex;
+  gap: 24px;
+}
+
+.cm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--fx-ink-2);
+}
+
+.cm-path {
+  width: 360px;
+  font-family: var(--fx-mono);
+}
+
+.cm-qb-clauses {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--fx-ink-2);
+}
+
+.cm-clause {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .cm-input {
+    min-width: 160px;
+  }
+}
+
+.cm-results-tabs {
+  display: flex;
+  height: 48px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--cm-divider);
+  border-radius: 12px 12px 0 0;
+  background: var(--cm-hover);
+
+  > span {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    color: var(--fx-ink-2);
+  }
+
+  > span.is-active {
+    color: var(--fx-primary);
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 16px;
+      bottom: 0;
+      left: 16px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: currentColor;
+    }
+  }
+}
+
+.cm-results-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 16px 0 24px;
+  color: var(--fx-ink-2);
+}
+
+// The Firexport chart button: it sits 8px from Export (measured in the console; it pulls in half of the 16px gap of the
+// header row).
+.cm-results-head .cm-icon-button.cm-ours {
+  margin-left: -8px;
+}
+
+.cm-results-title {
+  color: var(--fx-ink-1);
+
+  .cm-t {
+    height: 10px;
+  }
+}
+
+.cm-table {
+  font-size: 13px;
+
+  th,
+  td {
+    height: 40px;
+    padding: 0 24px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    border-bottom: 1px solid var(--fx-border);
+    color: var(--fx-ink-2);
+    font-weight: 500;
+  }
+
+  td {
+    border-bottom: 1px solid var(--cm-divider);
+  }
+}
+
+.cm-explain {
+  position: relative;
+  min-height: 240px;
+  margin: 16px 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--cm-hover);
+}
+
+.cm-explain-tools {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+
+  .cm-icon-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.cm-explain-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  padding: 16px;
+  border: 1px solid var(--fx-border);
+  border-radius: 8px;
+  background: var(--fx-surface);
+}
+
+.cm-explain-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fx-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cm-explain-stats {
+  display: flex;
+  gap: 40px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+
+  span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  small {
+    color: var(--fx-ink-2);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+}
+
+// The query editor (Enterprise).
+.cm-editor {
+  padding-bottom: 8px;
+}
+
+.cm-editor-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+  padding: 0 16px 0 24px;
+  border-bottom: 1px solid var(--cm-divider);
+  color: var(--fx-ink-2);
+}
+
+.cm-editor-buttons {
+  gap: 4px;
+}
+
+.cm-code {
+  padding: 16px 24px;
+  color: var(--fx-ink-1);
+  font-family: var(--fx-mono);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: pre;
+}
+
+// Rules: the list of versions on the left, the action row and the editor on the right.
+.cm-rules {
+  display: flex;
+  height: 520px;
+  overflow: hidden;
+}
+
+.cm-rules-versions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  padding: 8px 0;
+  border-right: 1px solid var(--fx-border);
+  color: var(--fx-ink-2);
+}
+
+.cm-rules-version {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px;
+
+  &.is-selected {
+    background: var(--fx-primary-wash);
+    color: var(--fx-primary);
+  }
+}
+
+.cm-rules-mark {
+  width: 12px;
+}
+
+.cm-rules-playground {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: auto 16px 8px;
+  padding: 12px;
+  border: 1px solid var(--cm-divider);
+  border-radius: 8px;
+}
+
+.cm-rules-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cm-rules-actions {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--cm-divider);
+}
+
+.cm-code-numbered {
+  padding-left: 0;
+}
+
+.cm-code-line {
+  display: block;
+}
+
+.cm-code-number {
+  display: inline-block;
+  width: 48px;
+  margin-right: 16px;
+  color: var(--fx-ink-2);
+  text-align: right;
+}
+
+// Indexes and query insights.
+.cm-card-actions {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 16px;
+  color: var(--fx-ink-2);
+}
+
+.cm-insights-bar .cm-select {
+  width: 180px;
+}
+
+.cm-chart {
+  height: 170px;
+  padding: 12px 16px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  polyline {
+    fill: none;
+    stroke: var(--fx-primary);
+    stroke-width: 2.5;
+  }
+}
+
+// Authentication > Users: the action row (search, Add user | ⋮, Export, Refresh, ⋮) and the users table.
+.cm-auth {
+  margin-top: 0;
+}
+
+.cm-auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--cm-divider);
+  color: var(--fx-ink-2);
+}
+
+.cm-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  background: var(--cm-hover);
+}
+
+.cm-split-wrap {
+  position: relative;
+  flex: none;
+}
+
+.cm-split {
+  display: inline-flex;
+  height: 36px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--fx-primary);
+  color: var(--fx-on-primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cm-split-main {
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 16px;
+}
+
+.cm-split-more {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  border-left: 1px solid color-mix(in srgb, var(--fx-on-primary) 30%, transparent);
+
+  &.is-pressed {
+    background: color-mix(in srgb, var(--fx-on-primary) 18%, transparent);
+  }
+}
+
+.cm-dropdown {
+  position: absolute;
+  z-index: 2;
+  top: 44px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 300px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--cm-raised);
+  box-shadow: var(--cm-menu-shadow);
+}
+
+.cm-dropdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.cm-dropdown-title {
+  color: var(--fx-ink-1);
+  font-weight: 500;
+}
+
+.cm-dropdown-hint {
+  color: var(--fx-ink-2);
+  font-size: 12px;
+}
+
+.cm-auth-table {
+  th,
+  td {
+    padding: 0 16px;
+  }
+
+  tr.is-hovered td {
+    background: var(--cm-hover);
+  }
+
+  td .cm-icon {
+    color: var(--fx-ink-2);
+  }
+}
+
+.cm-uid {
+  color: var(--fx-ink-2);
+  font-family: var(--fx-mono);
+  font-size: 12px;
+}
+
+.cm-row-actions {
+  position: relative;
+  width: 120px;
+}
+
+.cm-row-icons {
+  display: flex;
+  justify-content: flex-end;
+}

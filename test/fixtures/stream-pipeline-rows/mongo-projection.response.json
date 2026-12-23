@@ -1,0 +1,45 @@
+[{
+  "results": [
+    {
+      "data": {
+        "streamPipelineRows": []
+      },
+      "path": []
+    }
+  ],
+  "responseContext": {
+    "eti": "<removed>"
+  }
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": [
+          {
+            "name": "projects/firexport-test/databases/enter-mongo/documents/fx_bson/__none__",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "s"
+            ],
+            "rowCells": "{\n  \"s\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"str\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          }
+        ],
+        "explainStats": {
+          "data": {
+            "@type": "type.googleapis.com/google.protobuf.StringValue",
+            "value": "Execution:\n results returned: 1\n data bytes read: 388 B\n entity row scanned: 1\n\nBilling:\n read units: 1\n\nTree:\n• Compute\n|  $out_1: toBson(map(\"s\", $s_1))\n|  is query result: true\n|\n|  Execution:\n|   records returned: 1\n|   latency: 6.66 ms (local 1.01 ms)\n|\n└── • Compute\n    |  $s_1: $s_2\n    |\n    |  Execution:\n    |   records returned: 1\n    |   latency: 5.64 ms (local \u003c1 ms)\n    |\n    └── • TableScan\n           source: **/fx_bson\n           order: PRIMARY_KEY_ORDER\n           output bindings: {$s_2=row().s}\n           output: [$s_2]\n\n           Execution:\n            records returned: 1\n            latency: 5.63 ms\n            records scanned: 1\n            data bytes read: 388 B\n"
+          }
+        }
+      },
+      "path": [
+        "streamPipelineRows",
+        0
+      ]
+    }
+  ]
+}
+]

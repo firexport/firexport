@@ -1,0 +1,10 @@
+{
+  "note": "The request body and the raw response of the :runQuery that the console sent when state == \"in\" was applied with the console's filter card in the Panel view (captured over CDP). The query string of the URL (API key) is not included.",
+  "capturedAt": "2026-12-11",
+  "project": "firexport-test (throwaway)",
+  "path": "/v1/projects/firexport-test/databases/(default)/documents:runQuery",
+  "method": "POST",
+  "requestBody": "{\"structuredQuery\":{\"select\":{\"fields\":[{\"fieldPath\":\"state\"}]},\"from\":[{\"collectionId\":\"fx_leave_probe\",\"allDescendants\":false}],\"where\":{\"fieldFilter\":{\"field\":{\"fieldPath\":\"state\"},\"op\":\"EQUAL\",\"value\":{\"stringValue\":\"in\"}}},\"orderBy\":[{\"field\":{\"fieldPath\":\"__name__\"},\"direction\":\"ASCENDING\"}],\"offset\":300,\"limit\":1}}",
+  "responseText": "[{\n  \"readTime\": \"2026-12-11T09:00:18.966027Z\",\n  \"skippedResults\": 102\n}\n]",
+  "billing": "102 documents matched. read_ops_count (QUERY) of that minute was 449 = 31 for the ID list + 103 for the document ID list + 212 for Listen + 1 for the target that became CURRENT without a document + the 102 this query skipped. For a single query of the same shape (bigcoll, 68 skipped, 2026-12-12, REST), read_ops_count was 68."
+}

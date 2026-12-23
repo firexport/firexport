@@ -1,0 +1,91 @@
+{
+  "environment": {
+    "browser": "Chrome/153.0.8010.53",
+    "protocol": "1.3",
+    "url": "https://console.firebase.google.com/project/{project}/firestore/databases/{database}/data/{path}?view=query-view&scopeType=collection&scopeName={scopeName}&query={query}",
+    "cssVarSource": "entrypoints/app.content/firestore/style.scss",
+    "cssVarReferenceCount": 208,
+    "cssVarExtensionOwned": [
+      "--_m"
+    ],
+    "cssVarHardDependencyCount": 23,
+    "warnings": []
+  },
+  "contracts": {
+    "urlGate": {
+      "hostIsFirebaseConsole": true,
+      "allSegmentsPresent": true,
+      "segmentsInExpectedOrder": true,
+      "pathTemplate": "/project/{project}/firestore/databases/{database}/data/{seg}",
+      "viewParamIsQueryView": true,
+      "hasScopeTypeParam": true,
+      "hasScopeNameParam": true,
+      "hasQueryParam": true
+    },
+    "mount": {
+      "titleAnchorCount": 1,
+      "titleVisibility": "visible",
+      "customElementCount": 1,
+      "mountedAfterTitle": true,
+      "shadowRootMode": "open"
+    },
+    "paginator": {
+      "rootCount": 1,
+      "anyPaginatorLikeElement": true,
+      "prevButtonCount": 1,
+      "nextButtonCount": 1,
+      "buttonCount": 2,
+      "buttonLabelLanguage": "english",
+      "prevAriaDisabledAttr": "present",
+      "prevDisabledAttr": "absent"
+    },
+    "table": {
+      "count": 1,
+      "tbodyCount": 1,
+      "tbodyIsInFirstTable": true,
+      "headerCellCountPositive": true,
+      "allHeaderInnerTextNonEmpty": true,
+      "headerTextPadding": "one-space",
+      "hasDocumentIdHeader": true,
+      "documentIdIsFirstHeader": true,
+      "bodyRowCountPositive": true,
+      "everyBodyRowHasAtLeastOneTd": true
+    },
+    "rangeLabel": {
+      "count": 1,
+      "anyRangeLabelLike": true,
+      "separator": "slash",
+      "parses": true
+    },
+    "extension": {
+      "fetchPatched": true,
+      "xhrPatched": true,
+      "interceptorScriptTag": true
+    },
+    "listen": {
+      "status": "observed",
+      "sawListenHost": true,
+      "sawListenPath": true,
+      "initiatorTypes": [
+        "fetch"
+      ],
+      "xhrCount": 0
+    },
+    "cssVars": {
+      "probeAnchor": "mount-element",
+      "status": "probed",
+      "probedCount": 42,
+      "missingNames": [
+        "--mat-button-protected-label-text-transform",
+        "--mat-legacy-button-toggle-height",
+        "--mat-protected-button-icon-spacing",
+        "--mdc-protected-button-label-text-font",
+        "--mdc-protected-button-label-text-size",
+        "--mdc-protected-button-label-text-tracking",
+        "--mdc-protected-button-label-text-transform",
+        "--mdc-protected-button-label-text-weight"
+      ],
+      "anchorHasThemeAttr": false
+    }
+  }
+}

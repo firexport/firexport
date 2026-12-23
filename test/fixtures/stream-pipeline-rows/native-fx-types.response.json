@@ -1,0 +1,289 @@
+[{
+  "results": [
+    {
+      "data": {
+        "streamPipelineRows": []
+      },
+      "path": []
+    }
+  ],
+  "responseContext": {
+    "eti": "<removed>"
+  }
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": [
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t23_all_in_one",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-10-15T02:44:21.317565Z",
+            "columnNames": [
+              "f_array",
+              "f_bool",
+              "f_bytes",
+              "f_double",
+              "f_geo",
+              "f_int",
+              "f_map",
+              "f_null",
+              "f_ref",
+              "f_string",
+              "f_ts"
+            ],
+            "rowCells": "{\n  \"f_ts\": {\n    \"type\": \"date\",\n    \"value\": \"2026-05-06T08:05:06Z\",\n    \"tooltip\": \"(timestamp)\",\n    \"metadata\": {}\n  },\n  \"f_null\": {\n    \"type\": \"null\",\n    \"tooltip\": \"(null)\",\n    \"metadata\": {}\n  },\n  \"f_ref\": {\n    \"type\": \"string\",\n    \"value\": \".../fx_basic/b2\",\n    \"tooltip\": \"(reference)\",\n    \"metadata\": {}\n  },\n  \"f_string\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"all11\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"f_bool\": {\n    \"type\": \"boolean\",\n    \"value\": true,\n    \"tooltip\": \"(boolean)\",\n    \"metadata\": {}\n  },\n  \"f_int\": {\n    \"type\": \"number\",\n    \"value\": 11,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f_geo\": {\n    \"type\": \"string\",\n    \"value\": \"[45.45° N, 45.45° E]\",\n    \"tooltip\": \"(geopoint)\",\n    \"metadata\": {}\n  },\n  \"f_map\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"k\\\": \\\"v123123\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  },\n  \"f_array\": {\n    \"type\": \"string\",\n    \"value\": \"[\\n  123123,\\n  456456\\n]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {}\n  },\n  \"f_bytes\": {\n    \"type\": \"download\",\n    \"value\": {\n      \"displayValue\": \"AAEC\",\n      \"base64Data\": \"AAEC\"\n    },\n    \"tooltip\": \"(blob)\",\n    \"metadata\": {}\n  },\n  \"f_double\": {\n    \"type\": \"number\",\n    \"value\": 1.567567,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "f_ref",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t07_int_big",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"number\",\n    \"value\": 9007199254740993,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t21_map_empty",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t13_timestamp",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"date\",\n    \"value\": \"2026-08-24T04:16:09Z\",\n    \"tooltip\": \"(timestamp)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t16_bytes",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"download\",\n    \"value\": {\n      \"displayValue\": \"ZmlyZXhwb3J0\",\n      \"base64Data\": \"ZmlyZXhwb3J0\"\n    },\n    \"tooltip\": \"(blob)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t19_array_of_maps",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"[\\n  {\\n    \\\"k\\\": \\\"nested\\\",\\n    \\\"n\\\": [\\n      1,\\n      2\\n    ]\\n  }\\n]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t01_string",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"보통 문자열\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t10_bool_true",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"boolean\",\n    \"value\": true,\n    \"tooltip\": \"(boolean)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t02_string_empty",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t22_map_deep",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"a\\\": {\\n    \\\"b\\\": {\\n      \\\"c\\\": \\\"deep\\\"\\n    }\\n  }\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t20_map",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"a\\\": \\\"x\\\",\\n  \\\"b\\\": 2\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t11_bool_false",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"boolean\",\n    \"value\": false,\n    \"tooltip\": \"(boolean)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t15_reference",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \".../fx_basic/b1\",\n    \"tooltip\": \"(reference)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t04_int",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"number\",\n    \"value\": 42,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t17_array_flat",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"[\\n  \\\"a\\\",\\n  1,\\n  true\\n]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t12_null",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"null\",\n    \"tooltip\": \"(null)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t08_double",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"number\",\n    \"value\": 3.14159,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t03_string_long",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t05_int_zero",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"number\",\n    \"value\": 0,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t14_geopoint",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"[37.5665° N, 126.978° E]\",\n    \"tooltip\": \"(geopoint)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t09_double_zero",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"number\",\n    \"value\": 0.0,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t18_array_empty",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"[]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t06_int_negative",
+            "createTime": "2026-09-24T13:37:24.719366Z",
+            "updateTime": "2026-09-24T13:37:24.719366Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"number\",\n    \"value\": -7,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          }
+        ],
+        "explainStats": {
+          "data": {
+            "@type": "type.googleapis.com/google.protobuf.StringValue",
+            "value": "Execution:\n results returned: 23\n query id: af6732d7680902cd\n data bytes read: 3.20 KiB (3,277 B)\n entity row scanned: 23\n\nBilling:\n read units: 1\n\nTree:\n• Compute\n|  $out_1: map_set($record_1, \"__name__\", $__name___1, \"__key__\", unset)\n|  is query result: true\n|\n|  Execution:\n|   records returned: 23\n|   latency: 3.85 ms (local \u003c1 ms)\n|\n└── • Compute\n    |  $__name___1: $__key___2\n    |\n    |  Execution:\n    |   records returned: 23\n    |   latency: 3.74 ms (local \u003c1 ms)\n    |\n    └── • TableScan\n           source: /fx_types\n           order: UNDEFINED\n           output bindings: {$__key___2=row().__key__, $record_1=row()}\n           output: [$__key___2, $record_1]\n\n           Execution:\n            records returned: 23\n            latency: 3.68 ms\n            records scanned: 23\n            data bytes read: 3.20 KiB (3,277 B)\n"
+          }
+        }
+      },
+      "path": [
+        "streamPipelineRows",
+        0
+      ]
+    }
+  ]
+}
+]

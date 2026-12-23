@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in Firexport does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Please remove project IDs, document contents, emails and license keys before you post.
+        Questions about a purchase or a license key go to jerry@firexport.dev instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Firestore > Data > query builder
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Where in the Firebase Console?
+      options:
+        - Firestore, panel view
+        - Firestore, query builder
+        - Firestore, query editor (Enterprise)
+        - Firestore, rules or indexes
+        - Firestore, query insights
+        - Authentication
+        - Extension popup or console usage page
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Firexport version
+      description: Shown in the extension popup. Say so if you built it yourself.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and console language
+      placeholder: Chrome 155, English
+    validations:
+      required: true

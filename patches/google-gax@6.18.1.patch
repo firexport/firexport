@@ -1,0 +1,46 @@
+diff --git a/build/src/fallback.js b/build/src/fallback.js
+index 9bc10fc10c71ebcb6315b95d18265fe5c48fe462..ea751991d64ae40bc9e1b9b5a980bd9803169c14 100644
+--- a/build/src/fallback.js
++++ b/build/src/fallback.js
+@@ -446,12 +446,6 @@ _fallback) {
+             throw new Error('The REST transport currently does not support client-streaming or bidi-stream calls.');
+         };
+     }
+-    if (descriptor && 'streaming' in descriptor && !(0, featureDetection_1.isNodeJS)()) {
+-        // TODO: with `fetch` this functionality is available in the browser...
+-        return () => {
+-            throw new Error('Server streaming over the REST transport is only supported in Node.js.');
+-        };
+-    }
+     return (0, createApiCall_1.createApiCall)(func, settings, descriptor, true);
+ }
+ exports.protobufMinimal = __importStar(require("protobufjs/minimal"));
+diff --git a/build/src/fallbackServiceStub.js b/build/src/fallbackServiceStub.js
+index a92ce32..939c3d5 100644
+--- a/build/src/fallbackServiceStub.js
++++ b/build/src/fallbackServiceStub.js
+@@ -337,6 +337,11 @@ function generateServiceStub(rpcs, protocol, servicePath, servicePort, auth, req
+                 fetchParameters = requestEncoder(rpc, protocol, servicePath, servicePort, request, numericEnums, minifyJson);
+             }
+             catch (err) {
++                // The caller of a streaming method reads a stream, not a canceler.
++                if (rpc.responseStream) {
++                    err.code ??= status_1.Status.INVALID_ARGUMENT;
++                    return new streamArrayParser_1.StreamArrayParser(rpc).destroy(err);
++                }
+                 // we could not encode parameters; pass error to the callback
+                 // and return a no-op canceler object.
+                 if (callback) {
+diff --git a/build/src/transcoding.js b/build/src/transcoding.js
+index 4696669..4281289 100644
+--- a/build/src/transcoding.js
++++ b/build/src/transcoding.js
+@@ -179,7 +179,7 @@ function applyPattern(pattern, fieldValue, propertyName = 'resource') {
+         escapeRegExp(pattern)
+             .replace(/\\\*\\\*/g, '(.+)')
+             .replace(/\\\*/g, '([^/]+)') +
+-        '$');
++        '$', 's');
+     const match = fieldValue.match(regex);
+     if (!match) {
+         return undefined;

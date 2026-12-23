@@ -1,0 +1,18 @@
+{
+  "note": "Raw chunks of the real Firebase console's Listen/channel back channel, captured with CDP Network.streamResourceContent. The request URLs, which carry session parameters (gsessionid/SID), were removed.",
+  "capturedAt": "2026-08-24",
+  "project": "firexport-test (throwaway)",
+  "chunkCount": 9,
+  "totalChars": 2492,
+  "chunks": [
+    "14\n[[1,[\"noop\"]]]",
+    "103\n[[2,[{\n  \"targetChange\": {\n    \"targetChangeType\": \"ADD\",\n    \"targetIds\": [\n      1002\n    ]\n  }\n}\n]]]103\n[[3,[{\n  \"targetChange\": {\n    \"targetChangeType\": \"ADD\",\n    \"targetIds\": [\n      1004\n    ]\n  }\n}\n]]]",
+    "380\n[[4,[{\n  \"documentChange\": {\n    \"document\": {\n      \"name\": \"projects/firexport-test/databases/(default)/documents/test/bz5GfWEmkOKuPoTXBkrs\",\n      \"fields\": {\n        \"a\": {\n          \"stringValue\": \"aaa\"\n        }\n      },\n      \"createTime\": \"2026-08-24T04:05:12.474381Z\",\n      \"updateTime\": \"2026-08-24T04:05:12.474381Z\"\n    },\n    \"targetIds\": [\n      1004\n    ]\n  }\n}\n]]]193\n[[5,[{\n  \"targetChange\": {\n    \"targetChangeType\": \"CURRENT\",\n    \"targetIds\": [\n      1004\n    ],\n    \"resumeToken\": \"CgkImfW2o7S4lgM=\",\n    \"readTime\": \"2026-08-24T04:17:41.800601Z\"\n  }\n}\n]]]",
+    "380\n[[6,[{\n  \"documentChange\": {\n    \"document\": {\n      \"name\": \"projects/firexport-test/databases/(default)/documents/test/bz5GfWEmkOKuPoTXBkrs\",\n      \"fields\": {\n        \"a\": {\n          \"stringValue\": \"aaa\"\n        }\n      },\n      \"createTime\": \"2026-08-24T04:05:12.474381Z\",\n      \"updateTime\": \"2026-08-24T04:05:12.474381Z\"\n    },\n    \"targetIds\": [\n      1002\n    ]\n  }\n}\n]]]193\n[[7,[{\n  \"targetChange\": {\n    \"targetChangeType\": \"CURRENT\",\n    \"targetIds\": [\n      1002\n    ],\n    \"resumeToken\": \"CgkImfW2o7S4lgM=\",\n    \"readTime\": \"2026-08-24T04:17:41.800601Z\"\n  }\n}\n]]]",
+    "121\n[[8,[{\n  \"targetChange\": {\n    \"resumeToken\": \"CgkImfW2o7S4lgM=\",\n    \"readTime\": \"2026-08-24T04:17:41.800601Z\"\n  }\n}\n]]]",
+    "106\n[[9,[{\n  \"targetChange\": {\n    \"targetChangeType\": \"REMOVE\",\n    \"targetIds\": [\n      1002\n    ]\n  }\n}\n]]]",
+    "133\n[[10,[{\n  \"targetChange\": {\n    \"targetChangeType\": \"RESET\",\n    \"targetIds\": [\n      1004\n    ],\n    \"resumeToken\": \"CgA=\"\n  }\n}\n]]]",
+    "381\n[[11,[{\n  \"documentChange\": {\n    \"document\": {\n      \"name\": \"projects/firexport-test/databases/(default)/documents/test/bz5GfWEmkOKuPoTXBkrs\",\n      \"fields\": {\n        \"a\": {\n          \"stringValue\": \"aaa\"\n        }\n      },\n      \"createTime\": \"2026-08-24T04:05:12.474381Z\",\n      \"updateTime\": \"2026-08-24T04:05:12.474381Z\"\n    },\n    \"targetIds\": [\n      1004\n    ]\n  }\n}\n]]]194\n[[12,[{\n  \"targetChange\": {\n    \"targetChangeType\": \"CURRENT\",\n    \"targetIds\": [\n      1004\n    ],\n    \"resumeToken\": \"CgkI5Pa9o7S4lgM=\",\n    \"readTime\": \"2026-08-24T04:17:41.915492Z\"\n  }\n}\n]]]122\n[[13,[{\n  \"targetChange\": {\n    \"resumeToken\": \"CgkI5Pa9o7S4lgM=\",\n    \"readTime\": \"2026-08-24T04:17:41.915492Z\"\n  }\n}\n]]]",
+    "15\n[[14,[\"noop\"]]]"
+  ]
+}

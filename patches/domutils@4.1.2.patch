@@ -1,0 +1,23 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index c55fb099d336a6ce734af89296e6e9538ceafb7b..cc24423e9b6b0f1dea4584c29f5acce6fca7f4e9 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -5,4 +5,6 @@ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
++// v3 re-exported these. cheerio-select 2 and css-select 5 still call them on this module.
++export { hasChildren, isCDATA, isComment, isDocument, isTag, isText } from "domhandler";
+ //# sourceMappingURL=index.d.ts.map
+\ No newline at end of file
+diff --git a/dist/index.js b/dist/index.js
+index 6ad123e0a01223041414bdc70c94fc6e0815e1c2..4f3d43c6c1f71f7c7e3accfcf9f268e0cade6c3c 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -5,4 +5,6 @@ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
++// v3 re-exported these. cheerio-select 2 and css-select 5 still call them on this module.
++export { hasChildren, isCDATA, isComment, isDocument, isTag, isText } from "domhandler";
+ //# sourceMappingURL=index.js.map

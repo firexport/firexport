@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Firexport：Firestore 匯出、匯入與編輯（適用於 Firebase™ 控制台）"
+  },
+  "extNameShort": {
+    "message": "Firexport：Firestore 匯出、匯入與編輯"
+  },
+  "extDescription": {
+    "message": "Firebase™ 控制台早該有的工具：匯出與匯入 CSV/JSON、編輯與還原文件、管理 Auth 使用者。提供免費方案。"
+  }
+}

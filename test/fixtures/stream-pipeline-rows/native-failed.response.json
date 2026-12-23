@@ -1,0 +1,55 @@
+[{
+  "results": [
+    {
+      "data": {
+        "streamPipelineRows": []
+      },
+      "path": []
+    }
+  ],
+  "responseContext": {
+    "eti": "<removed>"
+  }
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": null,
+        "explainStats": {
+          "data": {
+            "@type": "type.googleapis.com/google.protobuf.StringValue",
+            "value": "Execution:\n results returned: 0\n query id: 9cd88a3d831df606\n data bytes read: 122 B\n entity row scanned: 1\n\nBilling:\n read units: 1\n\nTree:\n• Compute\n|  $out_1: map_set($record_1, \"__name__\", $__name___1, \"__key__\", unset)\n|  is query result: true\n|\n|  Execution:\n|   records returned: 0\n|   latency: 9.17 ms (local 2.22 ms)\n|\n└── • Compute\n    |  $__name___1: $__key___2\n    |\n    |  Execution:\n    |   records returned: 0\n    |   latency: 6.95 ms (local \u003c1 ms)\n    |\n    └── • TableScan\n           source: /fx_basic\n           order: UNDEFINED\n           filter: regex_match(row().name, \"(?\u003cbad\")\n           output bindings: {$__key___2=row().__key__, $record_1=row()}\n           output: [$__key___2, $record_1]\n\n           Execution:\n            records returned: 0\n            latency: 6.94 ms\n            post-filtered rows: 0\n            records scanned: 1\n            data bytes read: 122 B\n"
+          }
+        }
+      },
+      "path": [
+        "streamPipelineRows",
+        0
+      ]
+    },
+    {
+      "data": null,
+      "errors": [
+        {
+          "message": "Unsupported regex syntax.",
+          "errorType": "DATA_FETCHING_EXCEPTION",
+          "path": [
+            "streamPipelineRows"
+          ],
+          "extensions": {
+            "status": {
+              "code": 3,
+              "message": "Unsupported regex syntax."
+            }
+          }
+        }
+      ],
+      "path": [
+        "streamPipelineRows"
+      ]
+    }
+  ]
+}
+]

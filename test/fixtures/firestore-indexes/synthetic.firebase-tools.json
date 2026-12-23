@@ -1,0 +1,369 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "a_cg",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "z",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "DESCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "a_cg",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "order": "ASCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "a_cg",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "n",
+          "order": "ASCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "a_cg",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "n",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "o",
+          "order": "ASCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "a_cg",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "n",
+          "order": "ASCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "a_cg",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "n",
+          "order": "ASCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "a_cg",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "z",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "DESCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "b_cg",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "a",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "ASCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "ent",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "density": "SPARSE_ANY"
+    },
+    {
+      "collectionGroup": "ent",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "apiScope": "ANY_API",
+      "density": "SPARSE_ANY"
+    },
+    {
+      "collectionGroup": "ent",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "apiScope": "DATASTORE_MODE_API",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "ent",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY"
+    },
+    {
+      "collectionGroup": "ent",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY",
+      "unique": true
+    },
+    {
+      "collectionGroup": "ent",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY",
+      "multikey": false
+    },
+    {
+      "collectionGroup": "ent",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY",
+      "multikey": true
+    },
+    {
+      "collectionGroup": "ent",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "DENSE"
+    },
+    {
+      "collectionGroup": "lower_2",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "x",
+          "order": "ASCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "lower10",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "x",
+          "order": "ASCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "Upper",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "`a b`",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "meta.score",
+          "order": "DESCENDING"
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "vec",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "c",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "e",
+          "vectorConfig": {
+            "dimension": 3,
+            "flat": {}
+          }
+        }
+      ],
+      "density": "SPARSE_ALL"
+    },
+    {
+      "collectionGroup": "vec",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "c",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "e",
+          "vectorConfig": {
+            "dimension": 8,
+            "flat": {}
+          }
+        }
+      ],
+      "density": "SPARSE_ALL"
+    }
+  ],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "a_cg",
+      "fieldPath": "alpha",
+      "ttl": false,
+      "indexes": [
+        {
+          "arrayConfig": "CONTAINS",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION",
+          "apiScope": "ANY_API",
+          "density": "SPARSE_ALL"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "a_cg",
+      "fieldPath": "beta",
+      "ttl": false,
+      "indexes": []
+    },
+    {
+      "collectionGroup": "a_cg",
+      "fieldPath": "omega",
+      "ttl": true,
+      "indexes": [
+        {
+          "order": "DESCENDING",
+          "queryScope": "COLLECTION"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "a_cg",
+      "fieldPath": "zeta",
+      "ttl": true,
+      "indexes": []
+    },
+    {
+      "collectionGroup": "b_cg",
+      "fieldPath": "y",
+      "ttl": false,
+      "indexes": [
+        {
+          "order": "DESCENDING",
+          "queryScope": "COLLECTION_GROUP"
+        },
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "c_cg",
+      "fieldPath": "k",
+      "ttl": false,
+      "indexes": [
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION_GROUP",
+          "multikey": true
+        },
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION_GROUP",
+          "unique": true
+        }
+      ]
+    }
+  ]
+}

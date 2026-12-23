@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Firexport：Firestore 导出、导入与编辑（适用于 Firebase™ 控制台）"
+  },
+  "extNameShort": {
+    "message": "Firexport：Firestore 导出、导入与编辑"
+  },
+  "extDescription": {
+    "message": "补齐 Firebase™ 控制台缺的工具：导出和导入 CSV/JSON，编辑和恢复文档，管理 Auth 用户。提供免费方案。"
+  }
+}

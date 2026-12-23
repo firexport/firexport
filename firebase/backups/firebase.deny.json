@@ -1,0 +1,3 @@
+{
+  "firestore": [{ "database": "backups", "rules": "deny.rules" }]
+}

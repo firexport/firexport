@@ -1,0 +1,67 @@
+// The user details icon on every row of Authentication > Users (2026-09-30, AuthUserDetailsButton in
+// auth/UserDetails.tsx).
+//
+// **This file goes into every single row host as a `<style>`** (auth/checkAndRender.tsx gets the text with `?inline`).
+// So it is kept small: carrying the whole content script stylesheet (firestore/style.scss) on every row added that many
+// more copies with every move to another 250-row page (review of the same day). The card is not here (`.auth-user-card`
+// in style.scss, a single host).
+//
+// **No new CSS variable names here.** The four below are names style.scss already reads (`cssVars.probedCount` in the
+// Tier 1 snapshot reads style.scss only). The console's variables are inherited past the host's `all: initial` (`all`
+// does not touch custom properties).
+
+// The host sits next to the console's buttons (inline-block 40×40) in the actions cell. `vertical-align` is **top**:
+// with middle the line box grew, the row went from 49px to 58px, and the icon sat 9px below the console's icons
+// (measured 2026-09-30; with top and baseline both were in place). `all: initial` keeps the console's font and line
+// height out (the same idea as `:host{all:initial}` of the WXT host).
+:host {
+  all: initial;
+  display: inline-flex;
+  vertical-align: top;
+}
+
+// The div that holds the React root. It makes no box: if it did, the cell would grow by the space below the baseline of
+// that line box.
+.root {
+  display: contents;
+}
+
+// The same look as the console's icons in the actions cell (`Copy UID`, `View more options`: 40×40 circles, text color
+// ink-2, measured).
+.auth-user-details-button {
+  all: unset;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--theme-color-ink-2, rgba(0, 0, 0, 0.6));
+  cursor: pointer;
+
+  &:hover,
+  &.open {
+    background-color: rgba(var(--theme-color-fg-rgb, 0, 0, 0), var(--theme-opacity-highlight, 0.06));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-color-primary, #1a73e8);
+    outline-offset: -2px;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+  }
+}
+
+// On a screen with a mouse the console hides the icons of the actions cell and shows them when the mouse is over the
+// row or focus comes in (measured: the `opacity: 0` in `@media (hover: hover)`). On a narrow screen (below 600px) they
+// are always visible. The component adds `visible` from the row's events.
+@media (hover: hover) and (min-width: 600px) {
+  .auth-user-details-button:not(.visible):not(:focus-visible) {
+    opacity: 0;
+  }
+}

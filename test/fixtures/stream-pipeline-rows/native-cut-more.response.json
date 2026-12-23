@@ -1,0 +1,341 @@
+[{
+  "results": [
+    {
+      "data": {
+        "streamPipelineRows": []
+      },
+      "path": []
+    }
+  ],
+  "responseContext": {
+    "eti": "<removed>"
+  }
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": [
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m12_plain",
+            "createTime": "2026-12-14T13:43:04.918844Z",
+            "updateTime": "2026-12-14T13:43:04.918844Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"plain\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"잘린 값 없음\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m09_long_ends_dots",
+            "createTime": "2026-12-14T13:43:04.547601Z",
+            "updateTime": "2026-12-14T13:43:04.547601Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"600자이고 500번째 뒤가 ... 이다\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m05_nested_vector",
+            "createTime": "2026-12-14T13:43:03.949061Z",
+            "updateTime": "2026-12-14T13:43:03.949061Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"맵 안의 벡터\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"label\\\": \\\"x\\\",\\n  \\\"vec\\\": \\\"vector\u003c3\u003e\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m03_array_long_strings",
+            "createTime": "2026-12-14T13:43:03.537498Z",
+            "updateTime": "2026-12-14T13:43:03.537498Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"[\\n  \\\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...\\\",\\n  \\\"short\\\",\\n  \\\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy...\\\"\\n]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {\n      \"charsTruncated\": 300\n    }\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"배열 안의 600자·짧은 글자·700자\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v[0]",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              },
+              {
+                "propertyName": "v[2]",
+                "charsTruncated": 200,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m08_dots_string",
+            "createTime": "2026-12-14T13:43:04.437635Z",
+            "updateTime": "2026-12-14T13:43:04.437635Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"정확히 500자이고 ... 로 끝난다\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m07_odd_names",
+            "createTime": "2026-12-14T13:43:04.313495Z",
+            "updateTime": "2026-12-14T13:43:04.313495Z",
+            "columnNames": [
+              "a.b",
+              "back`tick",
+              "case",
+              "nested",
+              "sp ace",
+              "한글"
+            ],
+            "rowCells": "{\n  \"한글\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  },\n  \"sp ace\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  },\n  \"nested\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"x.y\\\": \\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"점·공백·한글·백틱이 든 필드 이름\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"back`tick\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  },\n  \"a.b\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "한글",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              },
+              {
+                "propertyName": "sp ace",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              },
+              {
+                "propertyName": "nested.x.y",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              },
+              {
+                "propertyName": "back`tick",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              },
+              {
+                "propertyName": "a.b",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m15_nested_types",
+            "createTime": "2026-12-14T13:47:07.747517Z",
+            "updateTime": "2026-12-14T13:47:07.747517Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"link\\\": \\\".../fx_basic/b1\\\",\\n  \\\"list\\\": [\\n    \\\"2026-01-02T03:04:05.123456Z\\\",\\n    \\\"plain\\\"\\n  ],\\n  \\\"long\\\": \\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\",\\n  \\\"place\\\": \\\"[37.5665° N, 126.978° E]\\\",\\n  \\\"time\\\": \\\"2026-01-02T03:04:05.123456Z\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"맵 안의 시간·좌표·참조와 600자\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v.link",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              },
+              {
+                "propertyName": "v.long",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m04_map_in_array",
+            "createTime": "2026-12-14T13:43:03.666025Z",
+            "updateTime": "2026-12-14T13:43:03.666025Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"[\\n  {\\n    \\\"note\\\": \\\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz...\\\"\\n  },\\n  {\\n    \\\"note\\\": \\\"ok\\\"\\n  }\\n]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"배열 안의 맵 안의 600자\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v[0].note",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m02_surrogate_whole",
+            "createTime": "2026-12-14T13:43:03.421383Z",
+            "updateTime": "2026-12-14T13:43:03.421383Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 18\n    }\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"a 498개 뒤에 이모지 10개\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 18,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m11_newlines",
+            "createTime": "2026-12-14T13:43:04.793662Z",
+            "updateTime": "2026-12-14T13:43:04.793662Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"줄바꿈과 따옴표가 든 600자\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 288\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 288,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m13_map_two_arrays",
+            "createTime": "2026-12-14T13:47:07.145740Z",
+            "updateTime": "2026-12-14T13:47:07.145740Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"맵 안에 값 1,000개짜리 배열 둘\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"__unknown__\\\": \\\"Map is too large to display\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 0,
+                "isTruncated": true,
+                "truncationReason": "MAX_PATHS_FOR_EDITING_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m01_surrogate_split",
+            "createTime": "2026-12-14T13:43:03.089450Z",
+            "updateTime": "2026-12-14T13:43:03.089450Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 19\n    }\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"a 499개 뒤에 이모지 10개\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 19,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m06_many_cuts",
+            "createTime": "2026-12-14T13:43:04.184018Z",
+            "updateTime": "2026-12-14T13:43:04.184018Z",
+            "columnNames": [
+              "a",
+              "b",
+              "c",
+              "case",
+              "d",
+              "e",
+              "f"
+            ],
+            "rowCells": "{\n  \"c\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"__unknown__\\\": \\\"Array is too large to display\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  },\n  \"b\": {\n    \"type\": \"download\",\n    \"value\": {\n      \"displayValue\": \"QkJCQkJCQkJCQkJCQkJCQkJCQ...\",\n      \"base64Data\": \"QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkI=\"\n    },\n    \"tooltip\": \"(blob)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  },\n  \"f\": {\n    \"type\": \"date\",\n    \"value\": \"2026-01-02T03:04:05.123456Z\",\n    \"tooltip\": \"(timestamp)\",\n    \"metadata\": {}\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"잘린 값 넷과 안 잘린 값 둘\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"e\": {\n    \"type\": \"string\",\n    \"value\": \"vector\u003c4\u003e\",\n    \"tooltip\": \"(vector)\",\n    \"metadata\": {}\n  },\n  \"d\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"plain\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"a\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "c",
+                "charsTruncated": 0,
+                "isTruncated": true,
+                "truncationReason": "MAX_PATHS_FOR_EDITING_ERROR"
+              },
+              {
+                "propertyName": "b",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              },
+              {
+                "propertyName": "a",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m10_blob_in_map",
+            "createTime": "2026-12-14T13:43:04.674812Z",
+            "updateTime": "2026-12-14T13:43:04.674812Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"맵 안의 600바이트 blob\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"blob\\\": {\\n    \\\"displayValue\\\": \\\"Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ...\\\",\\n    \\\"base64Data\\\": \\\"Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0M=\\\"\\n  },\\n  \\\"n\\\": 1\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v.blob",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m14_korean_600",
+            "createTime": "2026-12-14T13:47:07.471521Z",
+            "updateTime": "2026-12-14T13:47:07.471521Z",
+            "columnNames": [
+              "case",
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  },\n  \"case\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"한글 600자\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          }
+        ],
+        "explainStats": {
+          "data": {
+            "@type": "type.googleapis.com/google.protobuf.StringValue",
+            "value": "Execution:\n results returned: 15\n query id: 3867500f7c6e64dd\n data bytes read: 45.34 KiB (46,427 B)\n entity row scanned: 15\n\nBilling:\n read units: 12\n\nTree:\n• Compute\n|  $out_1: map_set($record_1, \"__name__\", $__name___1, \"__key__\", unset)\n|  is query result: true\n|\n|  Execution:\n|   records returned: 15\n|   latency: 2.88 ms (local \u003c1 ms)\n|\n└── • Compute\n    |  $__name___1: $__key___2\n    |\n    |  Execution:\n    |   records returned: 15\n    |   latency: 2.81 ms (local \u003c1 ms)\n    |\n    └── • TableScan\n           source: /zz_cut_more\n           order: UNDEFINED\n           output bindings: {$__key___2=row().__key__, $record_1=row()}\n           output: [$__key___2, $record_1]\n\n           Execution:\n            records returned: 15\n            latency: 2.78 ms\n            records scanned: 15\n            data bytes read: 45.34 KiB (46,427 B)\n"
+          }
+        }
+      },
+      "path": [
+        "streamPipelineRows",
+        0
+      ]
+    }
+  ]
+}
+]

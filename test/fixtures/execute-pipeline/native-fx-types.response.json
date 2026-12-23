@@ -1,0 +1,353 @@
+[{
+  "results": [
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t23_all_in_one",
+      "fields": {
+        "f_geo": {
+          "geoPointValue": {}
+        },
+        "f_string": {
+          "stringValue": "all"
+        },
+        "f_array": {
+          "arrayValue": {
+            "values": [
+              {
+                "integerValue": "1"
+              },
+              {
+                "integerValue": "2"
+              }
+            ]
+          }
+        },
+        "f_bytes": {
+          "bytesValue": "AAEC"
+        },
+        "f_map": {
+          "mapValue": {
+            "fields": {
+              "k": {
+                "stringValue": "v"
+              }
+            }
+          }
+        },
+        "f_ts": {
+          "timestampValue": "2026-01-02T03:04:05Z"
+        },
+        "f_double": {
+          "doubleValue": 1.5
+        },
+        "f_bool": {
+          "booleanValue": false
+        },
+        "f_int": {
+          "integerValue": "1"
+        },
+        "f_ref": {
+          "referenceValue": "projects/firexport-test/databases/enerprise-mode/documents/fx_basic/b2"
+        },
+        "f_null": {
+          "nullValue": null
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t07_int_big",
+      "fields": {
+        "v": {
+          "integerValue": "9007199254740993"
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t21_map_empty",
+      "fields": {
+        "v": {
+          "mapValue": {}
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t13_timestamp",
+      "fields": {
+        "v": {
+          "timestampValue": "2026-08-24T04:16:09Z"
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t16_bytes",
+      "fields": {
+        "v": {
+          "bytesValue": "ZmlyZXhwb3J0"
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t19_array_of_maps",
+      "fields": {
+        "v": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "n": {
+                      "arrayValue": {
+                        "values": [
+                          {
+                            "integerValue": "1"
+                          },
+                          {
+                            "integerValue": "2"
+                          }
+                        ]
+                      }
+                    },
+                    "k": {
+                      "stringValue": "nested"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t01_string",
+      "fields": {
+        "v": {
+          "stringValue": "보통 문자열"
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t10_bool_true",
+      "fields": {
+        "v": {
+          "booleanValue": true
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t02_string_empty",
+      "fields": {
+        "v": {
+          "stringValue": ""
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t22_map_deep",
+      "fields": {
+        "v": {
+          "mapValue": {
+            "fields": {
+              "a": {
+                "mapValue": {
+                  "fields": {
+                    "b": {
+                      "mapValue": {
+                        "fields": {
+                          "c": {
+                            "stringValue": "deep"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t20_map",
+      "fields": {
+        "v": {
+          "mapValue": {
+            "fields": {
+              "b": {
+                "integerValue": "2"
+              },
+              "a": {
+                "stringValue": "x"
+              }
+            }
+          }
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t11_bool_false",
+      "fields": {
+        "v": {
+          "booleanValue": false
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t15_reference",
+      "fields": {
+        "v": {
+          "referenceValue": "projects/firexport-test/databases/enerprise-mode/documents/fx_basic/b1"
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t04_int",
+      "fields": {
+        "v": {
+          "integerValue": "42"
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t17_array_flat",
+      "fields": {
+        "v": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "a"
+              },
+              {
+                "integerValue": "1"
+              },
+              {
+                "booleanValue": true
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t12_null",
+      "fields": {
+        "v": {
+          "nullValue": null
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t08_double",
+      "fields": {
+        "v": {
+          "doubleValue": 3.14159
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t03_string_long",
+      "fields": {
+        "v": {
+          "stringValue": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t05_int_zero",
+      "fields": {
+        "v": {
+          "integerValue": "0"
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t14_geopoint",
+      "fields": {
+        "v": {
+          "geoPointValue": {
+            "latitude": 37.5665,
+            "longitude": 126.978
+          }
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t09_double_zero",
+      "fields": {
+        "v": {
+          "doubleValue": 0
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t18_array_empty",
+      "fields": {
+        "v": {
+          "arrayValue": {}
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    },
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/documents/fx_types/t06_int_negative",
+      "fields": {
+        "v": {
+          "integerValue": "-7"
+        }
+      },
+      "createTime": "2026-09-24T13:37:24.719366Z",
+      "updateTime": "2026-09-24T13:37:24.719366Z"
+    }
+  ],
+  "executionTime": "2026-09-24T13:38:31.801244Z",
+  "explainStats": {
+    "data": {
+      "@type": "type.googleapis.com/google.protobuf.StringValue",
+      "value": "Execution:\n results returned: 23\n query id: 726a3a61c54fd26e\n data bytes read: 3.19 KiB (3,269 B)\n entity row scanned: 23\n\nBilling:\n read units: 1\n\nTree:\n• Compute\n|  $out_1: map_set($record_1, \"__name__\", $__name___1, \"__key__\", unset)\n|  is query result: true\n|\n|  Execution:\n|   records returned: 23\n|   latency: 65.60 ms (local 1.22 ms)\n|\n└── • Compute\n    |  $__name___1: $__key___2\n    |\n    |  Execution:\n    |   records returned: 23\n    |   latency: 64.37 ms (local \u003c1 ms)\n    |\n    └── • TableScan\n           source: /fx_types\n           order: UNDEFINED\n           output bindings: {$__key___2=get_field(row(), \"__key__\"), $record_1=row()}\n           output: [$__key___2, $record_1]\n\n           Execution:\n            records returned: 23\n            latency: 64.28 ms\n            records scanned: 23\n            data bytes read: 3.19 KiB (3,269 B)\n"
+    }
+  }
+}
+]

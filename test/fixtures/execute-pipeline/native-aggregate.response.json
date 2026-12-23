@@ -1,0 +1,38 @@
+[{
+  "results": [
+    {
+      "fields": {
+        "n": {
+          "integerValue": "3"
+        },
+        "total": {
+          "integerValue": "36"
+        },
+        "active": {
+          "booleanValue": true
+        }
+      }
+    },
+    {
+      "fields": {
+        "total": {
+          "integerValue": "27"
+        },
+        "active": {
+          "booleanValue": false
+        },
+        "n": {
+          "integerValue": "3"
+        }
+      }
+    }
+  ],
+  "executionTime": "2026-09-24T13:42:05.132620Z",
+  "explainStats": {
+    "data": {
+      "@type": "type.googleapis.com/google.protobuf.StringValue",
+      "value": "Execution:\n results returned: 2\n query id: 64ad76fa45edb172\n request peak memory usage: 4.00 KiB (4,096 B)\n data bytes read: 732 B\n entity row scanned: 6\n\nBilling:\n read units: 1\n\nTree:\n• Compute\n|  $out_1: map(\"active\", $active_1, \"total\", $total_1, \"n\", $n_1)\n|  is query result: true\n|\n|  Execution:\n|   records returned: 2\n|   latency: 9.44 ms (local \u003c1 ms)\n|\n└── • HashAggregate\n    |\n    |  groups:\n    |   $active_1: if_absent($active_2, null)\n    |\n    |  accumulators:\n    |   $total_1: sum($qty_1)\n    |   $n_1: count()\n    |\n    |  Execution:\n    |   records returned: 2\n    |   latency: 9.42 ms (local \u003c1 ms)\n    |   peak memory usage: 4.00 KiB (4,096 B)\n    |   short-circuiting: false\n    |\n    └── • TableScan\n           source: /fx_basic\n           order: UNDEFINED\n           output bindings: {$active_2=get_field(row(), \"active\"), $qty_1=get_field(row(), \"qty\")}\n           output: [$active_2, $qty_1]\n\n           Execution:\n            records returned: 6\n            latency: 9.14 ms\n            records scanned: 6\n            data bytes read: 732 B\n"
+    }
+  }
+}
+]

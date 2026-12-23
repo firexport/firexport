@@ -1,0 +1,11 @@
+{
+  "query": "query StreamPipelineRows($projectId: String!, $databaseId: String!, $structuredPipeline: String!, $newTransactionReadWrite: Boolean, $autoCommitTransaction: Boolean) @NullProto @allowMissingFields @Signature(bytes: \"<removed>\") { streamPipelineRows(projectId: $projectId, databaseId: $databaseId, structuredPipeline: $structuredPipeline, newTransactionReadWrite: $newTransactionReadWrite, autoCommitTransaction: $autoCommitTransaction) @stream { documents { name createTime updateTime columnNames rowCells metadata { propertyName charsTruncated isTruncated truncationReason } } explainStats { data } } }",
+  "operationName": "StreamPipelineRows",
+  "variables": {
+    "projectId": "firexport-test",
+    "databaseId": "enerprise-mode",
+    "structuredPipeline": "{\"pipeline\":{\"stages\":[{\"name\":\"collection\",\"options\":{},\"args\":[{\"referenceValue\":\"/zz_cut_more\"}]}]},\"options\":{\"explain_options\":{\"mapValue\":{\"fields\":{\"mode\":{\"stringValue\":\"analyze\"}}}},\"read_only\":{\"booleanValue\":true}}}",
+    "newTransactionReadWrite": true,
+    "autoCommitTransaction": true
+  }
+}

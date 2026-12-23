@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Firexport: Firestore export, import & edit for the Firebase™ Console"
+  },
+  "extNameShort": {
+    "message": "Firexport: Firestore export, import & edit"
+  },
+  "extDescription": {
+    "message": "The missing toolkit for the Firebase™ Console: export & import CSV/JSON, edit and restore documents, manage Auth users. Free plan."
+  }
+}

@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// For the emulator only (demo-firexport). Never deployed.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if true;
+    }
+  }
+}

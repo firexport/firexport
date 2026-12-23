@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.output
+stats.html
+stats-*.json
+.wxt
+.env
+# Also covers `.env.*`. `.env.development` holds the token of the Mixpanel dev project used by the
+# development browser (`pnpm dev`, mode=development). WXT reads `.env.<mode>` after `.env`, and the later file wins.
+# The projects are separate so that development installs and test activations stay out of the production cohorts.
+# Coding agents neither read nor write these files.
+.env.*
+# Only this file is committed: a template without values.
+!.env.example
+
+# The Chrome profile of the development browser that `pnpm dev` starts, and its downloads folder.
+# It holds the Google session of the test account. Never commit it.
+# It is inside the repository, so a single `git clean -fdx` deletes that sign-in.
+.dev-profile
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+# Adds the final newline on save. The built-in JSON formatter of VS Code and Cursor removes the one in package.json
+# (formatOnSave), and Biome (`pnpm check`, CI) reports that as an error.
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+coverage
+
+# Local settings that Claude Code writes on this machine (granted permissions, preview server)
+.claude/

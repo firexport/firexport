@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Firexport: Firestore-Export, -Import und -Bearbeitung (Firebase™ Console)"
+  },
+  "extNameShort": {
+    "message": "Firexport: Firestore-Export & -Import"
+  },
+  "extDescription": {
+    "message": "Was der Firebase™ Console fehlt: CSV/JSON ex- und importieren, Dokumente bearbeiten und wiederherstellen, Auth-Nutzer. Kostenlos."
+  }
+}

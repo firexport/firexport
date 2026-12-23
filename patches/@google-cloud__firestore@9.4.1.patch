@@ -1,0 +1,14 @@
+diff --git a/build/src/pipelines/pipeline-util.js b/build/src/pipelines/pipeline-util.js
+index 0f4d581..feb7757 100644
+--- a/build/src/pipelines/pipeline-util.js
++++ b/build/src/pipelines/pipeline-util.js
+@@ -145,6 +145,9 @@ class ExecutionUtil {
+                     if (proto.executionTime) {
+                         output.executionTime = index_1.Timestamp.fromProto(proto.executionTime);
+                     }
++                    if (proto.explainStats?.data?.value) {
++                        output.explainStats = new pipelines_1.ExplainStats(proto.explainStats.data);
++                    }
+                     callback(undefined, [output]);
+                 }
+                 else {

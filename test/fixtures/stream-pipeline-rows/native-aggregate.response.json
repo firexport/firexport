@@ -1,0 +1,45 @@
+[{
+  "results": [
+    {
+      "data": {
+        "streamPipelineRows": []
+      },
+      "path": []
+    }
+  ],
+  "responseContext": {
+    "eti": "<removed>"
+  }
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": [
+          {
+            "name": "",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "n"
+            ],
+            "rowCells": "{\n  \"n\": {\n    \"type\": \"number\",\n    \"value\": 6,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          }
+        ],
+        "explainStats": {
+          "data": {
+            "@type": "type.googleapis.com/google.protobuf.StringValue",
+            "value": "Execution:\n results returned: 1\n query id: 74932ba8dbfcfc42\n entity row scanned: 6\n data bytes read: 192 B\n\nBilling:\n read units: 1\n\nTree:\n• Compute\n|  $out_1: map(\"n\", $n_1)\n|  is query result: true\n|\n|  Execution:\n|   records returned: 1\n|   latency: 32.66 ms (local \u003c1 ms)\n|\n└── • TableCount\n       source: PartitionedSource[kind=fx_basic, namespace=, partition=/]\n       count: $n_1\n\n       Execution:\n        records returned: 1\n        latency: 32.56 ms\n        data bytes read: 192 B\n        records scanned: 6\n"
+          }
+        }
+      },
+      "path": [
+        "streamPipelineRows",
+        0
+      ]
+    }
+  ]
+}
+]

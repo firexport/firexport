@@ -1,0 +1,35 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "fx_bson",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "sku",
+          "order": "ASCENDING"
+        }
+      ],
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY",
+      "unique": true
+    },
+    {
+      "collectionGroup": "fx_bson",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "total",
+          "order": "DESCENDING"
+        }
+      ],
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "DENSE",
+      "multikey": true
+    }
+  ],
+  "fieldOverrides": []
+}

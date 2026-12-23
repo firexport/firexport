@@ -1,0 +1,34 @@
+[{
+  "results": [
+    {
+      "data": {
+        "streamPipelineRows": []
+      },
+      "path": []
+    }
+  ],
+  "responseContext": {
+    "eti": "<removed>"
+  }
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": null,
+        "explainStats": {
+          "data": {
+            "@type": "type.googleapis.com/google.protobuf.StringValue",
+            "value": "Execution:\n results returned: 0\n query id: 85683e9a1689eb7\n entity row scanned: 0\n\nBilling:\n read units: 0\n\nTree:\n• Compute\n|  $out_1: map_set($record_1, \"__name__\", $__name___1, \"__key__\", unset)\n|  is query result: true\n|\n|  Execution:\n|   records returned: 0\n|   latency: 15.30 ms (local \u003c1 ms)\n|\n└── • Compute\n    |  $__name___1: $__key___2\n    |\n    |  Execution:\n    |   records returned: 0\n    |   latency: 15.29 ms (local \u003c1 ms)\n    |\n    └── • TableScan\n           source: /no_such_collection_zz\n           order: UNDEFINED\n           output bindings: {$__key___2=row().__key__, $record_1=row()}\n           output: [$__key___2, $record_1]\n\n           Execution:\n            records returned: 0\n            latency: 15.28 ms\n            records scanned: 0\n"
+          }
+        }
+      },
+      "path": [
+        "streamPipelineRows",
+        0
+      ]
+    }
+  ]
+}
+]

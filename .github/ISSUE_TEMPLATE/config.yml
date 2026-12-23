@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Purchase or license key
+    url: https://firexport.dev/feedback/
+    about: Please do not post keys or order details in a public issue. You can also write to jerry@firexport.dev.

@@ -1,0 +1,273 @@
+[{
+  "results": [
+    {
+      "data": {
+        "streamPipelineRows": []
+      },
+      "path": []
+    }
+  ],
+  "responseContext": {
+    "eti": "<removed>"
+  }
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": [
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m12_plain",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"plain\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m09_long_ends_dots",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m05_nested_vector",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"label\\\": \\\"x\\\",\\n  \\\"vec\\\": \\\"vector\u003c3\u003e\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m03_array_long_strings",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"[\\n  \\\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...\\\",\\n  \\\"short\\\",\\n  \\\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy...\\\"\\n]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {\n      \"charsTruncated\": 300\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v[0]",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              },
+              {
+                "propertyName": "v[2]",
+                "charsTruncated": 200,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m08_dots_string",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m07_odd_names",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [],
+            "rowCells": "{}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m15_nested_types",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"link\\\": \\\".../fx_basic/b1\\\",\\n  \\\"list\\\": [\\n    \\\"2026-01-02T03:04:05.123456Z\\\",\\n    \\\"plain\\\"\\n  ],\\n  \\\"long\\\": \\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\",\\n  \\\"place\\\": \\\"[37.5665° N, 126.978° E]\\\",\\n  \\\"time\\\": \\\"2026-01-02T03:04:05.123456Z\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v.link",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              },
+              {
+                "propertyName": "v.long",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m04_map_in_array",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"[\\n  {\\n    \\\"note\\\": \\\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz...\\\"\\n  },\\n  {\\n    \\\"note\\\": \\\"ok\\\"\\n  }\\n]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v[0].note",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m02_surrogate_whole",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 18\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 18,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m11_newlines",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"quoted\\\" \\\\ back\\n\\ttab line \\\"...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 288\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 288,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m13_map_two_arrays",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"__unknown__\\\": \\\"Map is too large to display\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 0,
+                "isTruncated": true,
+                "truncationReason": "MAX_PATHS_FOR_EDITING_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m01_surrogate_split",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 19\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 19,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m06_many_cuts",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "a",
+              "e"
+            ],
+            "rowCells": "{\n  \"e\": {\n    \"type\": \"string\",\n    \"value\": \"vector\u003c4\u003e\",\n    \"tooltip\": \"(vector)\",\n    \"metadata\": {}\n  },\n  \"a\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "a",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m10_blob_in_map",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"blob\\\": {\\n    \\\"displayValue\\\": \\\"Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ...\\\",\\n    \\\"base64Data\\\": \\\"Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0M=\\\"\\n  },\\n  \\\"n\\\": 1\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v.blob",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cut_more/m14_korean_600",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 100\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "v",
+                "charsTruncated": 100,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          }
+        ],
+        "explainStats": {
+          "data": {
+            "@type": "type.googleapis.com/google.protobuf.StringValue",
+            "value": "Execution:\n results returned: 15\n query id: 66613be489c07691\n data bytes read: 45.34 KiB (46,427 B)\n entity row scanned: 15\n\nBilling:\n read units: 12\n\nTree:\n• Compute\n|  $out_1: map(\"__name__\", $__name___2, \"v\", $v_1, \"a\", $a_1, \"e\", $e_1)\n|  is query result: true\n|\n|  Execution:\n|   records returned: 15\n|   latency: 12.41 ms (local \u003c1 ms)\n|\n└── • Compute\n    |  $__name___2: $__name___1\n    |  $v_1: $v_2\n    |  $a_1: $a_2\n    |  $e_1: $e_2\n    |\n    |  Execution:\n    |   records returned: 15\n    |   latency: 12.35 ms (local \u003c1 ms)\n    |\n    └── • Compute\n        |  $__name___1: $__key___2\n        |\n        |  Execution:\n        |   records returned: 15\n        |   latency: 12.33 ms (local \u003c1 ms)\n        |\n        └── • TableScan\n               source: /zz_cut_more\n               order: UNDEFINED\n               output bindings: {$__key___2=row().__key__, $a_2=row().a, $e_2=row().e, $v_2=row().v}\n               output: [$__key___2, $a_2, $e_2, $v_2]\n\n               Execution:\n                records returned: 15\n                latency: 12.27 ms\n                records scanned: 15\n                data bytes read: 45.34 KiB (46,427 B)\n"
+          }
+        }
+      },
+      "path": [
+        "streamPipelineRows",
+        0
+      ]
+    }
+  ]
+}
+]

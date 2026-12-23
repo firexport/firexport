@@ -1,0 +1,36 @@
+{
+  "indexes": [
+    {
+      "name": "projects/firexport-test/databases/enter-mongo/collectionGroups/fx_bson/indexes/CICAgOjXh4EK",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "total",
+          "order": "DESCENDING"
+        }
+      ],
+      "state": "READY",
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "DENSE",
+      "multikey": true
+    },
+    {
+      "name": "projects/firexport-test/databases/enter-mongo/collectionGroups/fx_bson/indexes/CICAgJiUpoMK",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "sku",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY",
+      "unique": true
+    }
+  ]
+}

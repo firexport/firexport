@@ -1,0 +1,8 @@
+{
+  "fields": [
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/collectionGroups/__default__/fields/*",
+      "indexConfig": {}
+    }
+  ]
+}

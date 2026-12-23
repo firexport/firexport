@@ -1,0 +1,41 @@
+[{
+  "results": [
+    {
+      "data": {
+        "streamPipelineRows": []
+      },
+      "path": []
+    }
+  ],
+  "responseContext": {
+    "eti": "<removed>"
+  }
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": [
+          {
+            "name": "",
+            "createTime": "1970-01-01T00:00:00Z",
+            "updateTime": "1970-01-01T00:00:00Z",
+            "columnNames": [
+              "acknowledged",
+              "insertedId"
+            ],
+            "rowCells": "{\n  \"insertedId\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"probe1\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"acknowledged\": {\n    \"type\": \"boolean\",\n    \"value\": true,\n    \"tooltip\": \"(boolean)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          }
+        ],
+        "explainStats": null
+      },
+      "path": [
+        "streamPipelineRows",
+        0
+      ]
+    }
+  ]
+}
+]

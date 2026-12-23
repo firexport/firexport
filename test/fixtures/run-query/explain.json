@@ -1,0 +1,116 @@
+{
+  "source": "Measured on 2026-10-22: firexport-test (default), query builder, Chrome 155.0.8059.86, Korean console. For each run, only the explainMetrics of the last element of the response was copied (CDP Network.getResponseBody, key order unchanged). There are no documents, request headers, URL query strings or request bodies. count is a :runAggregationQuery response, which the interceptor does not carry, so stage 1 of the card does not draw it (docs/query-explain-visualization.md §2.2).",
+  "runs": {
+    "bigcoll": {
+      "explainMetrics": {
+        "planSummary": {
+          "indexesUsed": [
+            {
+              "properties": "(__name__ ASC)",
+              "query_scope": "Collection"
+            }
+          ]
+        },
+        "executionStats": {
+          "resultsReturned": "67",
+          "executionDuration": "0.007278s",
+          "readOperations": "67",
+          "debugStats": {
+            "billing_details": {
+              "index_entries_billable": "0",
+              "documents_billable": "67",
+              "min_query_cost": "0",
+              "small_ops": "0"
+            },
+            "documents_scanned": "67",
+            "index_entries_scanned": "67"
+          }
+        }
+      }
+    },
+    "merge": {
+      "explainMetrics": {
+        "planSummary": {
+          "indexesUsed": [
+            {
+              "properties": "(bucket ASC, __name__ ASC)",
+              "query_scope": "Collection"
+            },
+            {
+              "properties": "(n ASC, __name__ ASC)",
+              "query_scope": "Collection"
+            }
+          ]
+        },
+        "executionStats": {
+          "resultsReturned": "1",
+          "executionDuration": "0.026981s",
+          "readOperations": "1",
+          "debugStats": {
+            "billing_details": {
+              "index_entries_billable": "0",
+              "documents_billable": "1",
+              "min_query_cost": "0",
+              "small_ops": "0"
+            },
+            "index_entries_scanned": "3",
+            "documents_scanned": "1"
+          }
+        }
+      }
+    },
+    "empty": {
+      "explainMetrics": {
+        "planSummary": {
+          "indexesUsed": [
+            {
+              "properties": "(bucket ASC, __name__ ASC)",
+              "query_scope": "Collection"
+            }
+          ]
+        },
+        "executionStats": {
+          "executionDuration": "0.006524s",
+          "readOperations": "1",
+          "debugStats": {
+            "index_entries_scanned": "0",
+            "billing_details": {
+              "index_entries_billable": "0",
+              "documents_billable": "0",
+              "min_query_cost": "1",
+              "small_ops": "0"
+            },
+            "documents_scanned": "0"
+          }
+        }
+      }
+    },
+    "count": {
+      "explainMetrics": {
+        "planSummary": {
+          "indexesUsed": [
+            {
+              "properties": "(bucket ASC, __name__ ASC)",
+              "query_scope": "Collection"
+            }
+          ]
+        },
+        "executionStats": {
+          "resultsReturned": "1",
+          "executionDuration": "0.006224s",
+          "readOperations": "1",
+          "debugStats": {
+            "documents_scanned": "0",
+            "index_entries_scanned": "1000",
+            "billing_details": {
+              "index_entries_billable": "1000",
+              "documents_billable": "0",
+              "min_query_cost": "0",
+              "small_ops": "0"
+            }
+          }
+        }
+      }
+    }
+  }
+}

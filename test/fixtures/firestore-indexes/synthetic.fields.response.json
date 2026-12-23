@@ -1,0 +1,161 @@
+{
+  "fields": [
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/__default__/fields/*",
+      "indexConfig": {
+        "indexes": [
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "order": "ASCENDING"
+              }
+            ],
+            "state": "READY"
+          },
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "order": "DESCENDING"
+              }
+            ],
+            "state": "READY"
+          },
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "arrayConfig": "CONTAINS"
+              }
+            ],
+            "state": "READY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/b_cg/fields/y",
+      "indexConfig": {
+        "indexes": [
+          {
+            "queryScope": "COLLECTION_GROUP",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "order": "DESCENDING"
+              }
+            ],
+            "state": "READY"
+          },
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "order": "ASCENDING"
+              }
+            ],
+            "state": "READY"
+          }
+        ],
+        "usesAncestorConfig": false
+      }
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/fields/zeta",
+      "indexConfig": {
+        "indexes": []
+      },
+      "ttlConfig": {
+        "state": "ACTIVE"
+      }
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/fields/alpha",
+      "indexConfig": {
+        "indexes": [
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "arrayConfig": "CONTAINS"
+              }
+            ],
+            "state": "READY"
+          },
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "order": "ASCENDING"
+              }
+            ],
+            "state": "READY",
+            "apiScope": "ANY_API",
+            "density": "SPARSE_ALL"
+          }
+        ],
+        "ancestorField": "projects/fx-synthetic/databases/orders/collectionGroups/__default__/fields/*"
+      }
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/fields/beta",
+      "indexConfig": {}
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/fields/omega",
+      "indexConfig": {
+        "indexes": [
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "order": "DESCENDING"
+              }
+            ],
+            "state": "READY"
+          }
+        ]
+      },
+      "ttlConfig": {
+        "state": "CREATING"
+      }
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/c_cg/fields/k",
+      "indexConfig": {
+        "indexes": [
+          {
+            "queryScope": "COLLECTION_GROUP",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "order": "ASCENDING"
+              }
+            ],
+            "state": "READY",
+            "multikey": true
+          },
+          {
+            "queryScope": "COLLECTION_GROUP",
+            "fields": [
+              {
+                "fieldPath": "x",
+                "order": "ASCENDING"
+              }
+            ],
+            "state": "READY",
+            "unique": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+// Security rules of the cloud backup (2026-11-03), deployed to the named database `backups` of the Firebase project.
+// Development builds use firexport---dev and production uses firexport---prod, with this same file
+// (`firebase deploy --config firebase/backups/firebase.json --only firestore:backups --project <project>`). The table of what is
+// allowed and denied is scripts/cloud-backup-rules-table.mjs (emulator).
+//
+// - The email in the path must be the email of the Firebase token (Google sign-in, verified email only). Someone who later gets
+//   the same address cannot read it, because their `owner` (the Google `sub`) differs.
+// - These rules check the shape and size of one document.
+// - `expireAt` must be 730 days (24 months) after the write, ±5 days. The TTL policy deletes documents by that field.
+// - A project document can be created only if the settings document exists (`exists()` sees the state before the commit, so
+//   creating both in one commit is denied; measured on the emulator on 2026-11-03).
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function googleSub() {
+      return request.auth.token.firebase.identities['google.com'][0];
+    }
+    function isEmail(email) {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == email;
+    }
+    // `resource == null` is allowed so that a missing document reads as NOT_FOUND, not as PERMISSION_DENIED.
+    function readable(email) {
+      return isEmail(email) && (resource == null || resource.data.owner == googleSub());
+    }
+    function validBackup(field, extra) {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['schema', 'owner', field, 'updatedAt', 'expireAt', 'appVersion'].concat(extra))
+        && data.schema == 1
+        && data.owner == googleSub()
+        && data[field] is string && data[field].size() <= 900000
+        && data.appVersion is string && data.appVersion.size() <= 32
+        && data.updatedAt == request.time
+        && data.expireAt is timestamp
+        && data.expireAt > request.time + duration.value(725, 'd')
+        && data.expireAt < request.time + duration.value(735, 'd');
+    }
+    match /backups/{email} {
+      allow get: if readable(email);
+      allow delete: if isEmail(email);
+      allow create, update: if isEmail(email)
+        && validBackup('settings', ['disabledAt'])
+        && (!('disabledAt' in request.resource.data) || request.resource.data.disabledAt == request.time);
+      match /projects/{project} {
+        allow get: if readable(email);
+        allow list: if isEmail(email) && resource.data.owner == googleSub();
+        allow delete: if isEmail(email);
+        // Requires the settings document, so that a device that is still on cannot bring back a backup deleted on another
+        // device by adding a new project.
+        allow create: if isEmail(email) && validBackup('quickQueries', [])
+          && exists(/databases/$(database)/documents/backups/$(email));
+        allow update: if isEmail(email) && validBackup('quickQueries', []);
+      }
+    }
+  }
+}

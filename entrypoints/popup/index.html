@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Firexport</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="manifest.type" content="browser_action" />
+  </head>
+
+  <body style="width: 400px">
+    <div id="root">
+      <div class="popup">
+        <header class="brand">
+          <img class="logo" src="/icon/128.png" alt="" aria-hidden="true" width="20" height="20">
+          <span class="name">Firexport</span>
+        </header>
+        <main class="view">
+          <ol class="steps">
+            <li>Open a Firestore database in the Firebase Console and switch to the query builder or query editor.</li>
+            <li>Run your query, then click Export for CSV or JSON.</li>
+          </ol>
+        </main>
+        <footer class="links">
+          <div class="row">
+            <a href="https://firexport.dev/changelog/" target="_blank" rel="noopener">Changelog</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

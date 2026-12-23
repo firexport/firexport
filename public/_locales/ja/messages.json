@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Firexport: Firestore のエクスポート・インポート・編集（Firebase™ コンソール用）"
+  },
+  "extNameShort": {
+    "message": "Firexport: Firestore エクスポート・インポート・編集"
+  },
+  "extDescription": {
+    "message": "Firebase™ コンソールに、足りなかったツールを。CSV・JSON のエクスポートとインポート、ドキュメントの編集と復元、Auth ユーザー管理。無料プランあり。"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "recordsCount": "17",
+  "userInfo": [
+    {
+      "localId": "fx-seed-p49",
+      "email": "p49@fx-seed.invalid",
+      "displayName": "페이징 49",
+      "emailVerified": true,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-p50",
+      "email": "p50@fx-seed.invalid",
+      "displayName": "페이징 50",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u01-verified",
+      "email": "u01@fx-seed.invalid",
+      "displayName": "검증된 사용자",
+      "emailVerified": true,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u02-unverified",
+      "email": "u02@fx-seed.invalid",
+      "displayName": "미검증 사용자",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u03-disabled",
+      "email": "u03@fx-seed.invalid",
+      "displayName": "정지된 사용자",
+      "emailVerified": true,
+      "validSince": "1790666620",
+      "disabled": true,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u04-phone-only",
+      "displayName": "전화번호만",
+      "emailVerified": false,
+      "providerUserInfo": [
+        {
+          "providerId": "phone",
+          "rawId": "+15005550401",
+          "phoneNumber": "+15005550401"
+        }
+      ],
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000",
+      "phoneNumber": "+15005550401"
+    },
+    {
+      "localId": "fx-seed-u05-google",
+      "email": "u05@fx-seed.invalid",
+      "displayName": "Google 제공업체",
+      "emailVerified": true,
+      "providerUserInfo": [
+        {
+          "providerId": "google.com",
+          "federatedId": "fx-seed-u05-raw",
+          "email": "u05@fx-seed.invalid",
+          "rawId": "fx-seed-u05-raw"
+        }
+      ],
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u06-multi",
+      "email": "u06@fx-seed.invalid",
+      "displayName": "제공업체 둘",
+      "emailVerified": true,
+      "providerUserInfo": [
+        {
+          "providerId": "google.com",
+          "federatedId": "fx-seed-u06-raw",
+          "email": "u06@fx-seed.invalid",
+          "rawId": "fx-seed-u06-raw"
+        },
+        {
+          "providerId": "github.com",
+          "federatedId": "fx-seed-u06-gh",
+          "email": "u06@fx-seed.invalid",
+          "rawId": "fx-seed-u06-gh"
+        }
+      ],
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u07-comma",
+      "email": "u07@fx-seed.invalid",
+      "displayName": "홍길동, \"길동\" 님",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u08-unicode",
+      "email": "u08@fx-seed.invalid",
+      "displayName": "🔥 이모지 · مرحبا",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u09-long",
+      "email": "u09@fx-seed.invalid",
+      "displayName": "긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름긴이름",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u10-no-name",
+      "email": "u10@fx-seed.invalid",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u11-photo",
+      "email": "u11@fx-seed.invalid",
+      "displayName": "사진 있음",
+      "photoUrl": "https://example.invalid/p.png",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000"
+    },
+    {
+      "localId": "fx-seed-u13-claims",
+      "email": "u13@fx-seed.invalid",
+      "displayName": "custom claims",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000",
+      "customAttributes": "{\"role\":\"admin\",\"tier\":2}"
+    },
+    {
+      "localId": "fx-seed-u14-mfa",
+      "email": "u14@fx-seed.invalid",
+      "displayName": "2단계 인증",
+      "emailVerified": true,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000",
+      "mfaInfo": [
+        {
+          "phoneInfo": "+15005550414",
+          "mfaEnrollmentId": "fx-seed-u14-factor",
+          "displayName": "업무 전화",
+          "enrolledAt": "2026-08-24T04:16:09Z"
+        }
+      ]
+    },
+    {
+      "localId": "fx-seed-u15-anonymous",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1788166800000",
+      "createdAt": "1787544969000",
+      "expireTime": "2026-10-29T07:23:40.089Z"
+    },
+    {
+      "localId": "fx-seed-u12-old",
+      "email": "u12@fx-seed.invalid",
+      "displayName": "오래된 계정",
+      "emailVerified": false,
+      "validSince": "1790666620",
+      "disabled": false,
+      "lastLoginAt": "1577923200000",
+      "createdAt": "1577836800000"
+    }
+  ]
+}

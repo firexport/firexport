@@ -1,0 +1,145 @@
+{
+  "topQueries": {
+    "queries": [
+      {
+        "id": "2403333242379348293",
+        "text": "COLLECTION /fx_sort_probe SELECT _none_ PageSize 1000",
+        "avgExecutionDuration": "0.283615s",
+        "execCount": "1",
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents\",\"collectionId\":\"fx_sort_probe\",\"pageSize\":1000,\"mask\":{\"fieldPaths\":[\"_none_\"]},\"readTime\":\"2026-11-02T13:35:00Z\"}"
+      },
+      {
+        "id": "-4981989204366266269",
+        "text": "KIND __kind__",
+        "avgExecutionDuration": "0.132294s",
+        "totalReadOperations": "154",
+        "execCount": "2",
+        "avgResultsReturned": 42,
+        "avgDocumentsScanned": 77,
+        "avgIndexEntriesScanned": 77,
+        "api": "API_DATASTORE",
+        "queryJson": "{\"query\":{\"kind\":[{\"name\":\"__kind__\"}]},\"projectId\":\"firexport-test\"}"
+      },
+      {
+        "id": "-8238509974482257805",
+        "text": "COLLECTION * SELECT __collection__ PageSize 300",
+        "avgExecutionDuration": "0.042373s",
+        "totalReadOperations": "2909",
+        "execCount": "57",
+        "avgResultsReturned": 27.017543859649123,
+        "avgDocumentsScanned": 51.03508771929825,
+        "avgIndexEntriesScanned": 51.03508771929825,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents\",\"pageSize\":300}"
+      },
+      {
+        "id": "620173281423552755",
+        "text": "COLLECTION /fx_crename_parent/*/bulk PageSize 251",
+        "avgExecutionDuration": "0.024652s",
+        "totalReadOperations": "554",
+        "execCount": "4",
+        "avgResultsReturned": 138,
+        "avgDocumentsScanned": 138.5,
+        "avgIndexEntriesScanned": 138.5,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents/fx_crename_parent/p1\",\"collectionId\":\"bulk\",\"pageSize\":251,\"showMissing\":true}"
+      },
+      {
+        "id": "-503624982407211589",
+        "text": "COLLECTION /fx_bulk_1k SELECT _none_ PageSize 300",
+        "avgExecutionDuration": "0.023607s",
+        "totalReadOperations": "602",
+        "execCount": "2",
+        "avgResultsReturned": 300,
+        "avgDocumentsScanned": 301,
+        "avgIndexEntriesScanned": 301,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents\",\"collectionId\":\"fx_bulk_1k\",\"pageSize\":300,\"mask\":{\"fieldPaths\":[\"_none_\"]},\"showMissing\":true}"
+      },
+      {
+        "id": "6372062698968184825",
+        "text": "COLLECTION /fx_crename_parent/*/bulk2 SELECT _none_ PageSize 300",
+        "avgExecutionDuration": "0.022886s",
+        "totalReadOperations": "300",
+        "execCount": "1",
+        "avgResultsReturned": 300,
+        "avgDocumentsScanned": 300,
+        "avgIndexEntriesScanned": 300,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents/fx_crename_parent/p1\",\"collectionId\":\"bulk2\",\"pageSize\":300,\"mask\":{\"fieldPaths\":[\"_none_\"]},\"showMissing\":true}"
+      },
+      {
+        "id": "-6356452078333465218",
+        "text": "COLLECTION /fx_crename_parent/*/bulk2 PageSize 300",
+        "avgExecutionDuration": "0.021076s",
+        "totalReadOperations": "300",
+        "execCount": "1",
+        "avgResultsReturned": 300,
+        "avgDocumentsScanned": 300,
+        "avgIndexEntriesScanned": 300,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents/fx_crename_parent/p1\",\"collectionId\":\"bulk2\",\"pageSize\":300,\"showMissing\":true}"
+      },
+      {
+        "id": "-7902248456354085926",
+        "text": "COLLECTION /fx_bulk_5k SELECT _none_ PageSize 300",
+        "avgExecutionDuration": "0.019247s",
+        "totalReadOperations": "903",
+        "execCount": "3",
+        "avgResultsReturned": 300,
+        "avgDocumentsScanned": 301,
+        "avgIndexEntriesScanned": 301,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents\",\"collectionId\":\"fx_bulk_5k\",\"pageSize\":300,\"mask\":{\"fieldPaths\":[\"_none_\"]},\"showMissing\":true}"
+      },
+      {
+        "id": "3916603441349694347",
+        "text": "COLLECTION /fx_crename_parent SELECT _none_ PageSize 300",
+        "avgExecutionDuration": "0.019115s",
+        "totalReadOperations": "1",
+        "execCount": "1",
+        "avgResultsReturned": 1,
+        "avgDocumentsScanned": 1,
+        "avgIndexEntriesScanned": 1,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents\",\"collectionId\":\"fx_crename_parent\",\"pageSize\":300,\"mask\":{\"fieldPaths\":[\"_none_\"]},\"showMissing\":true}"
+      },
+      {
+        "id": "1614820483707812326",
+        "text": "COLLECTION /fx_bulk_1k SELECT _none_ PageSize 1000",
+        "avgExecutionDuration": "0.017217s",
+        "totalReadOperations": "1003",
+        "execCount": "4",
+        "avgResultsReturned": 250,
+        "avgDocumentsScanned": 250.75,
+        "avgIndexEntriesScanned": 250.75,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents\",\"collectionId\":\"fx_bulk_1k\",\"pageSize\":1000,\"pageToken\":\"AFTOeJyGGjj8y1eahSUFAs8VzOHFqyzC5Ld_uWvTAVqMIjnXrQ3XHuH011Yuee5G4uMv9w6hWFlcI7UHexU37Z2fMBZnS6QtDvcXQ91MIx1I08P8salrfR5XDC74T1jDOkuKrt6Ugc1Fl4ktYmK_rWDZXbde5ZnFG28wHA\",\"mask\":{\"fieldPaths\":[\"_none_\"]},\"showMissing\":true}"
+      },
+      {
+        "id": "5196699065831306323",
+        "text": "COLLECTION /fx_bulk_5k AGGREGATE COUNT(*) AS n",
+        "avgExecutionDuration": "0.011083s",
+        "totalReadOperations": "5",
+        "execCount": "1",
+        "avgResultsReturned": 1,
+        "avgIndexEntriesScanned": 5000,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents\",\"structuredAggregationQuery\":{\"structuredQuery\":{\"from\":[{\"collectionId\":\"fx_bulk_5k\"}]},\"aggregations\":[{\"count\":{},\"alias\":\"n\"}]}}"
+      },
+      {
+        "id": "-9059808697909293971",
+        "text": "COLLECTION /bigcoll ORDER_BY __name__ ASC LIMIT 100",
+        "avgExecutionDuration": "0.005196s",
+        "totalReadOperations": "272",
+        "execCount": "4",
+        "avgResultsReturned": 68,
+        "avgDocumentsScanned": 68,
+        "avgIndexEntriesScanned": 68,
+        "api": "API_FIRESTORE",
+        "queryJson": "{\"parent\":\"projects/firexport-test/databases/(default)/documents\",\"structuredQuery\":{\"from\":[{\"collectionId\":\"bigcoll\"}],\"orderBy\":[{\"field\":{\"fieldPath\":\"__name__\"},\"direction\":\"ASCENDING\"}],\"limit\":100},\"explainOptions\":{\"analyze\":true}}"
+      }
+    ]
+  }
+}

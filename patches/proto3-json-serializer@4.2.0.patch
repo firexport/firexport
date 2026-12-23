@@ -1,0 +1,33 @@
+diff --git a/build/src/any.js b/build/src/any.js
+index 699950d74a4e0b03141254b0f094cc533b585ede..419a48defdb3d463c8fbc948e070cece225cee6d 100644
+--- a/build/src/any.js
++++ b/build/src/any.js
+@@ -26,6 +26,15 @@ const specialJSON = new Set([
+     'google.protobuf.Struct',
+     'google.protobuf.Timestamp',
+     'google.protobuf.Value',
++    'google.protobuf.BoolValue',
++    'google.protobuf.BytesValue',
++    'google.protobuf.DoubleValue',
++    'google.protobuf.FloatValue',
++    'google.protobuf.Int32Value',
++    'google.protobuf.Int64Value',
++    'google.protobuf.StringValue',
++    'google.protobuf.UInt32Value',
++    'google.protobuf.UInt64Value',
+ ]);
+ function googleProtobufAnyToProto3JSON(obj, options) {
+     // https://developers.google.com/protocol-buffers/docs/proto3#json
+diff --git a/build/src/bytes.js b/build/src/bytes.js
+index d1c5c7508fe584552c13f256ec0746c610c61a0f..2ee116ed584eda934c56fe88a7ad0b3e12f25fe6 100644
+--- a/build/src/bytes.js
++++ b/build/src/bytes.js
+@@ -20,7 +20,7 @@ function bytesToProto3JSON(obj) {
+         return obj.toString('base64');
+     }
+     else {
+-        return Buffer.from(obj.buffer, 0, obj.byteLength).toString('base64');
++        return Buffer.from(obj.buffer, obj.byteOffset, obj.byteLength).toString('base64');
+     }
+ }
+ function bytesFromProto3JSON(json) {

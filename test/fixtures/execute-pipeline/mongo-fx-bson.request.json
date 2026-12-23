@@ -1,0 +1,1 @@
+{"structuredPipeline":{"pipeline":{"stages":[{"name":"iql","args":[{"stringValue":"db.fx_bson.find({})"}]}]},"options":{"explain_options":{"mapValue":{"fields":{"mode":{"stringValue":"analyze"}}}},"read_only":{"booleanValue":true}}}}

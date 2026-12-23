@@ -1,0 +1,1 @@
+{"structuredPipeline":{"pipeline":{"stages":[{"name":"collection","options":{},"args":[{"referenceValue":"/fx_paging"}]}]},"options":{"explain_options":{"mapValue":{"fields":{"mode":{"stringValue":"analyze"}}}},"read_only":{"booleanValue":true}}}}

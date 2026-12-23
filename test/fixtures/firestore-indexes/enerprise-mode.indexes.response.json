@@ -1,0 +1,20 @@
+{
+  "indexes": [
+    {
+      "name": "projects/firexport-test/databases/enerprise-mode/collectionGroups/fx_basic/indexes/CICAgOjXh4EK",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "total",
+          "order": "DESCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ANY"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "fields": [
+    {
+      "name": "projects/firexport-test/databases/enter-mongo/collectionGroups/__default__/fields/*",
+      "indexConfig": {}
+    }
+  ]
+}

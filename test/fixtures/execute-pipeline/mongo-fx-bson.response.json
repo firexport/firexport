@@ -1,0 +1,191 @@
+[{
+  "results": [
+    {
+      "name": "projects/firexport-test/databases/enter-mongo/documents/fx_bson/__oid66f2a1b2c3d4e5f607182930__",
+      "fields": {
+        "oid": {
+          "mapValue": {
+            "fields": {
+              "__oid__": {
+                "stringValue": "66f2a1b2c3d4e5f607182931"
+              }
+            }
+          }
+        },
+        "b": {
+          "booleanValue": true
+        },
+        "i64": {
+          "integerValue": "9007199254740993"
+        },
+        "__id__": {
+          "mapValue": {
+            "fields": {
+              "__oid__": {
+                "stringValue": "66f2a1b2c3d4e5f607182930"
+              }
+            }
+          }
+        },
+        "s": {
+          "stringValue": "str"
+        },
+        "m": {
+          "mapValue": {
+            "fields": {
+              "x": {
+                "mapValue": {
+                  "fields": {
+                    "y": {
+                      "mapValue": {
+                        "fields": {
+                          "__int__": {
+                            "integerValue": "1"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "mx": {
+          "mapValue": {
+            "fields": {
+              "__max__": {
+                "nullValue": null
+              }
+            }
+          }
+        },
+        "ts": {
+          "mapValue": {
+            "fields": {
+              "__request_timestamp__": {
+                "mapValue": {
+                  "fields": {
+                    "seconds": {
+                      "integerValue": "1727139723"
+                    },
+                    "increment": {
+                      "integerValue": "5"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "mn": {
+          "mapValue": {
+            "fields": {
+              "__min__": {
+                "nullValue": null
+              }
+            }
+          }
+        },
+        "d": {
+          "timestampValue": "2026-09-24T01:02:03.456Z"
+        },
+        "i32": {
+          "mapValue": {
+            "fields": {
+              "__int__": {
+                "integerValue": "7"
+              }
+            }
+          }
+        },
+        "bin": {
+          "bytesValue": "AAEC"
+        },
+        "nul": {
+          "nullValue": null
+        },
+        "dec": {
+          "mapValue": {
+            "fields": {
+              "__decimal128__": {
+                "stringValue": "12.345"
+              }
+            }
+          }
+        },
+        "arr": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "__int__": {
+                      "integerValue": "1"
+                    }
+                  }
+                }
+              },
+              {
+                "stringValue": "a"
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "k": {
+                      "mapValue": {
+                        "fields": {
+                          "__int__": {
+                            "integerValue": "2"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "re": {
+          "mapValue": {
+            "fields": {
+              "__regex__": {
+                "mapValue": {
+                  "fields": {
+                    "options": {
+                      "stringValue": "i"
+                    },
+                    "pattern": {
+                      "stringValue": "ab+c"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dbl": {
+          "doubleValue": 1.5
+        },
+        "uuid": {
+          "mapValue": {
+            "fields": {
+              "__binary__": {
+                "bytesValue": "BDskEQHiu0JVjK9BNsVmqWI="
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "executionTime": "2026-09-24T13:39:55.569030Z",
+  "explainStats": {
+    "data": {
+      "@type": "type.googleapis.com/google.protobuf.StringValue",
+      "value": "Execution:\n results returned: 1\n data bytes read: 388 B\n entity row scanned: 1\n\nBilling:\n read units: 1\n\nTree:\n• Compute\n|  $out_1: $bson_1\n|  is query result: true\n|\n|  Execution:\n|   records returned: 1\n|   latency: 19.98 ms (local 5.17 ms)\n|\n└── • TableScan\n       source: **/fx_bson\n       order: PRIMARY_KEY_ORDER\n       output: [$bson_1]\n\n       Execution:\n        records returned: 1\n        latency: 14.81 ms\n        records scanned: 1\n        data bytes read: 388 B\n"
+    }
+  }
+}
+]

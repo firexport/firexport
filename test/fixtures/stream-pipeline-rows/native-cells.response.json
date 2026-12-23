@@ -1,0 +1,569 @@
+[{
+  "results": [
+    {
+      "data": {
+        "streamPipelineRows": []
+      },
+      "path": []
+    }
+  ],
+  "responseContext": {
+    "eti": "<removed>"
+  }
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": [
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c07_string_500k",
+            "createTime": "2026-12-14T09:36:08.317033Z",
+            "updateTime": "2026-12-14T09:36:08.317033Z",
+            "columnNames": [
+              "s"
+            ],
+            "rowCells": "{\n  \"s\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 499500\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "s",
+                "charsTruncated": 499500,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          }
+        ],
+        "explainStats": null
+      },
+      "path": [
+        "streamPipelineRows",
+        0
+      ]
+    }
+  ]
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": [
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c14_big_containers",
+            "createTime": "2026-12-14T09:36:08.510657Z",
+            "updateTime": "2026-12-14T09:36:08.510657Z",
+            "columnNames": [
+              "a",
+              "m"
+            ],
+            "rowCells": "{\n  \"m\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"k000\\\": 0,\\n  \\\"k001\\\": 1,\\n  \\\"k002\\\": 2,\\n  \\\"k003\\\": 3,\\n  \\\"k004\\\": 4,\\n  \\\"k005\\\": 5,\\n  \\\"k006\\\": 6,\\n  \\\"k007\\\": 7,\\n  \\\"k008\\\": 8,\\n  \\\"k009\\\": 9,\\n  \\\"k010\\\": 10,\\n  \\\"k011\\\": 11,\\n  \\\"k012\\\": 12,\\n  \\\"k013\\\": 13,\\n  \\\"k014\\\": 14,\\n  \\\"k015\\\": 15,\\n  \\\"k016\\\": 16,\\n  \\\"k017\\\": 17,\\n  \\\"k018\\\": 18,\\n  \\\"k019\\\": 19,\\n  \\\"k020\\\": 20,\\n  \\\"k021\\\": 21,\\n  \\\"k022\\\": 22,\\n  \\\"k023\\\": 23,\\n  \\\"k024\\\": 24,\\n  \\\"k025\\\": 25,\\n  \\\"k026\\\": 26,\\n  \\\"k027\\\": 27,\\n  \\\"k028\\\": 28,\\n  \\\"k029\\\": 29,\\n  \\\"k030\\\": 30,\\n  \\\"k031\\\": 31,\\n  \\\"k032\\\": 32,\\n  \\\"k033\\\": 33,\\n  \\\"k034\\\": 34,\\n  \\\"k035\\\": 35,\\n  \\\"k036\\\": 36,\\n  \\\"k037\\\": 37,\\n  \\\"k038\\\": 38,\\n  \\\"k039\\\": 39,\\n  \\\"k040\\\": 40,\\n  \\\"k041\\\": 41,\\n  \\\"k042\\\": 42,\\n  \\\"k043\\\": 43,\\n  \\\"k044\\\": 44,\\n  \\\"k045\\\": 45,\\n  \\\"k046\\\": 46,\\n  \\\"k047\\\": 47,\\n  \\\"k048\\\": 48,\\n  \\\"k049\\\": 49,\\n  \\\"k050\\\": 50,\\n  \\\"k051\\\": 51,\\n  \\\"k052\\\": 52,\\n  \\\"k053\\\": 53,\\n  \\\"k054\\\": 54,\\n  \\\"k055\\\": 55,\\n  \\\"k056\\\": 56,\\n  \\\"k057\\\": 57,\\n  \\\"k058\\\": 58,\\n  \\\"k059\\\": 59,\\n  \\\"k060\\\": 60,\\n  \\\"k061\\\": 61,\\n  \\\"k062\\\": 62,\\n  \\\"k063\\\": 63,\\n  \\\"k064\\\": 64,\\n  \\\"k065\\\": 65,\\n  \\\"k066\\\": 66,\\n  \\\"k067\\\": 67,\\n  \\\"k068\\\": 68,\\n  \\\"k069\\\": 69,\\n  \\\"k070\\\": 70,\\n  \\\"k071\\\": 71,\\n  \\\"k072\\\": 72,\\n  \\\"k073\\\": 73,\\n  \\\"k074\\\": 74,\\n  \\\"k075\\\": 75,\\n  \\\"k076\\\": 76,\\n  \\\"k077\\\": 77,\\n  \\\"k078\\\": 78,\\n  \\\"k079\\\": 79,\\n  \\\"k080\\\": 80,\\n  \\\"k081\\\": 81,\\n  \\\"k082\\\": 82,\\n  \\\"k083\\\": 83,\\n  \\\"k084\\\": 84,\\n  \\\"k085\\\": 85,\\n  \\\"k086\\\": 86,\\n  \\\"k087\\\": 87,\\n  \\\"k088\\\": 88,\\n  \\\"k089\\\": 89,\\n  \\\"k090\\\": 90,\\n  \\\"k091\\\": 91,\\n  \\\"k092\\\": 92,\\n  \\\"k093\\\": 93,\\n  \\\"k094\\\": 94,\\n  \\\"k095\\\": 95,\\n  \\\"k096\\\": 96,\\n  \\\"k097\\\": 97,\\n  \\\"k098\\\": 98,\\n  \\\"k099\\\": 99,\\n  \\\"k100\\\": 100,\\n  \\\"k101\\\": 101,\\n  \\\"k102\\\": 102,\\n  \\\"k103\\\": 103,\\n  \\\"k104\\\": 104,\\n  \\\"k105\\\": 105,\\n  \\\"k106\\\": 106,\\n  \\\"k107\\\": 107,\\n  \\\"k108\\\": 108,\\n  \\\"k109\\\": 109,\\n  \\\"k110\\\": 110,\\n  \\\"k111\\\": 111,\\n  \\\"k112\\\": 112,\\n  \\\"k113\\\": 113,\\n  \\\"k114\\\": 114,\\n  \\\"k115\\\": 115,\\n  \\\"k116\\\": 116,\\n  \\\"k117\\\": 117,\\n  \\\"k118\\\": 118,\\n  \\\"k119\\\": 119,\\n  \\\"k120\\\": 120,\\n  \\\"k121\\\": 121,\\n  \\\"k122\\\": 122,\\n  \\\"k123\\\": 123,\\n  \\\"k124\\\": 124,\\n  \\\"k125\\\": 125,\\n  \\\"k126\\\": 126,\\n  \\\"k127\\\": 127,\\n  \\\"k128\\\": 128,\\n  \\\"k129\\\": 129,\\n  \\\"k130\\\": 130,\\n  \\\"k131\\\": 131,\\n  \\\"k132\\\": 132,\\n  \\\"k133\\\": 133,\\n  \\\"k134\\\": 134,\\n  \\\"k135\\\": 135,\\n  \\\"k136\\\": 136,\\n  \\\"k137\\\": 137,\\n  \\\"k138\\\": 138,\\n  \\\"k139\\\": 139,\\n  \\\"k140\\\": 140,\\n  \\\"k141\\\": 141,\\n  \\\"k142\\\": 142,\\n  \\\"k143\\\": 143,\\n  \\\"k144\\\": 144,\\n  \\\"k145\\\": 145,\\n  \\\"k146\\\": 146,\\n  \\\"k147\\\": 147,\\n  \\\"k148\\\": 148,\\n  \\\"k149\\\": 149,\\n  \\\"k150\\\": 150,\\n  \\\"k151\\\": 151,\\n  \\\"k152\\\": 152,\\n  \\\"k153\\\": 153,\\n  \\\"k154\\\": 154,\\n  \\\"k155\\\": 155,\\n  \\\"k156\\\": 156,\\n  \\\"k157\\\": 157,\\n  \\\"k158\\\": 158,\\n  \\\"k159\\\": 159,\\n  \\\"k160\\\": 160,\\n  \\\"k161\\\": 161,\\n  \\\"k162\\\": 162,\\n  \\\"k163\\\": 163,\\n  \\\"k164\\\": 164,\\n  \\\"k165\\\": 165,\\n  \\\"k166\\\": 166,\\n  \\\"k167\\\": 167,\\n  \\\"k168\\\": 168,\\n  \\\"k169\\\": 169,\\n  \\\"k170\\\": 170,\\n  \\\"k171\\\": 171,\\n  \\\"k172\\\": 172,\\n  \\\"k173\\\": 173,\\n  \\\"k174\\\": 174,\\n  \\\"k175\\\": 175,\\n  \\\"k176\\\": 176,\\n  \\\"k177\\\": 177,\\n  \\\"k178\\\": 178,\\n  \\\"k179\\\": 179,\\n  \\\"k180\\\": 180,\\n  \\\"k181\\\": 181,\\n  \\\"k182\\\": 182,\\n  \\\"k183\\\": 183,\\n  \\\"k184\\\": 184,\\n  \\\"k185\\\": 185,\\n  \\\"k186\\\": 186,\\n  \\\"k187\\\": 187,\\n  \\\"k188\\\": 188,\\n  \\\"k189\\\": 189,\\n  \\\"k190\\\": 190,\\n  \\\"k191\\\": 191,\\n  \\\"k192\\\": 192,\\n  \\\"k193\\\": 193,\\n  \\\"k194\\\": 194,\\n  \\\"k195\\\": 195,\\n  \\\"k196\\\": 196,\\n  \\\"k197\\\": 197,\\n  \\\"k198\\\": 198,\\n  \\\"k199\\\": 199,\\n  \\\"k200\\\": 200,\\n  \\\"k201\\\": 201,\\n  \\\"k202\\\": 202,\\n  \\\"k203\\\": 203,\\n  \\\"k204\\\": 204,\\n  \\\"k205\\\": 205,\\n  \\\"k206\\\": 206,\\n  \\\"k207\\\": 207,\\n  \\\"k208\\\": 208,\\n  \\\"k209\\\": 209,\\n  \\\"k210\\\": 210,\\n  \\\"k211\\\": 211,\\n  \\\"k212\\\": 212,\\n  \\\"k213\\\": 213,\\n  \\\"k214\\\": 214,\\n  \\\"k215\\\": 215,\\n  \\\"k216\\\": 216,\\n  \\\"k217\\\": 217,\\n  \\\"k218\\\": 218,\\n  \\\"k219\\\": 219,\\n  \\\"k220\\\": 220,\\n  \\\"k221\\\": 221,\\n  \\\"k222\\\": 222,\\n  \\\"k223\\\": 223,\\n  \\\"k224\\\": 224,\\n  \\\"k225\\\": 225,\\n  \\\"k226\\\": 226,\\n  \\\"k227\\\": 227,\\n  \\\"k228\\\": 228,\\n  \\\"k229\\\": 229,\\n  \\\"k230\\\": 230,\\n  \\\"k231\\\": 231,\\n  \\\"k232\\\": 232,\\n  \\\"k233\\\": 233,\\n  \\\"k234\\\": 234,\\n  \\\"k235\\\": 235,\\n  \\\"k236\\\": 236,\\n  \\\"k237\\\": 237,\\n  \\\"k238\\\": 238,\\n  \\\"k239\\\": 239,\\n  \\\"k240\\\": 240,\\n  \\\"k241\\\": 241,\\n  \\\"k242\\\": 242,\\n  \\\"k243\\\": 243,\\n  \\\"k244\\\": 244,\\n  \\\"k245\\\": 245,\\n  \\\"k246\\\": 246,\\n  \\\"k247\\\": 247,\\n  \\\"k248\\\": 248,\\n  \\\"k249\\\": 249,\\n  \\\"k250\\\": 250,\\n  \\\"k251\\\": 251,\\n  \\\"k252\\\": 252,\\n  \\\"k253\\\": 253,\\n  \\\"k254\\\": 254,\\n  \\\"k255\\\": 255,\\n  \\\"k256\\\": 256,\\n  \\\"k257\\\": 257,\\n  \\\"k258\\\": 258,\\n  \\\"k259\\\": 259,\\n  \\\"k260\\\": 260,\\n  \\\"k261\\\": 261,\\n  \\\"k262\\\": 262,\\n  \\\"k263\\\": 263,\\n  \\\"k264\\\": 264,\\n  \\\"k265\\\": 265,\\n  \\\"k266\\\": 266,\\n  \\\"k267\\\": 267,\\n  \\\"k268\\\": 268,\\n  \\\"k269\\\": 269,\\n  \\\"k270\\\": 270,\\n  \\\"k271\\\": 271,\\n  \\\"k272\\\": 272,\\n  \\\"k273\\\": 273,\\n  \\\"k274\\\": 274,\\n  \\\"k275\\\": 275,\\n  \\\"k276\\\": 276,\\n  \\\"k277\\\": 277,\\n  \\\"k278\\\": 278,\\n  \\\"k279\\\": 279,\\n  \\\"k280\\\": 280,\\n  \\\"k281\\\": 281,\\n  \\\"k282\\\": 282,\\n  \\\"k283\\\": 283,\\n  \\\"k284\\\": 284,\\n  \\\"k285\\\": 285,\\n  \\\"k286\\\": 286,\\n  \\\"k287\\\": 287,\\n  \\\"k288\\\": 288,\\n  \\\"k289\\\": 289,\\n  \\\"k290\\\": 290,\\n  \\\"k291\\\": 291,\\n  \\\"k292\\\": 292,\\n  \\\"k293\\\": 293,\\n  \\\"k294\\\": 294,\\n  \\\"k295\\\": 295,\\n  \\\"k296\\\": 296,\\n  \\\"k297\\\": 297,\\n  \\\"k298\\\": 298,\\n  \\\"k299\\\": 299\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  },\n  \"a\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"__unknown__\\\": \\\"Array is too large to display\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "a",
+                "charsTruncated": 0,
+                "isTruncated": true,
+                "truncationReason": "MAX_PATHS_FOR_EDITING_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c17_nested_deep",
+            "createTime": "2026-12-14T09:36:08.565994Z",
+            "updateTime": "2026-12-14T09:36:08.565994Z",
+            "columnNames": [
+              "m"
+            ],
+            "rowCells": "{\n  \"m\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"n\\\": {\\n    \\\"n\\\": {\\n      \\\"n\\\": {\\n        \\\"n\\\": {\\n          \\\"n\\\": {\\n            \\\"n\\\": {\\n              \\\"n\\\": {\\n                \\\"n\\\": {\\n                  \\\"n\\\": {\\n                    \\\"n\\\": {\\n                      \\\"n\\\": {\\n                        \\\"n\\\": {\\n                          \\\"n\\\": {\\n                            \\\"n\\\": {\\n                              \\\"n\\\": {\\n                                \\\"n\\\": {\\n                                  \\\"n\\\": {\\n                                    \\\"n\\\": {\\n                                      \\\"n\\\": {\\n                                        \\\"leaf\\\": \\\"2026-01-02T03:04:05Z\\\"\\n                                      }\\n                                    }\\n                                  }\\n                                }\\n                              }\\n                            }\\n                          }\\n                        }\\n                      }\\n                    }\\n                  }\\n                }\\n              }\\n            }\\n          }\\n        }\\n      }\\n    }\\n  }\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c20_empty_doc",
+            "createTime": "2026-12-14T09:36:08.632194Z",
+            "updateTime": "2026-12-14T09:36:08.632194Z",
+            "columnNames": [],
+            "rowCells": "{}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c03_string_1k",
+            "createTime": "2026-12-14T09:36:08.101247Z",
+            "updateTime": "2026-12-14T09:36:08.101247Z",
+            "columnNames": [
+              "s"
+            ],
+            "rowCells": "{\n  \"s\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 500\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "s",
+                "charsTruncated": 500,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c02_array_typed",
+            "createTime": "2026-12-14T09:36:08.065049Z",
+            "updateTime": "2026-12-14T09:36:08.065049Z",
+            "columnNames": [
+              "a"
+            ],
+            "rowCells": "{\n  \"a\": {\n    \"type\": \"string\",\n    \"value\": \"[\\n  \\\"2026-01-02T03:04:05.500Z\\\",\\n  \\\".../fx_basic/b1\\\",\\n  \\\"[33.8688° S, 70.6693° W]\\\",\\n  {\\n    \\\"displayValue\\\": \\\"ZmlyZXhwb3J0\\\",\\n    \\\"base64Data\\\": \\\"ZmlyZXhwb3J0\\\"\\n  },\\n  9007199254740993,\\n  2.0,\\n  null,\\n  \\\"s\\\",\\n  {\\n    \\\"x\\\": \\\"[1.5° N, 2.5° E]\\\"\\n  },\\n  false\\n]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "a[1]",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c06_string_100k",
+            "createTime": "2026-12-14T09:36:08.252468Z",
+            "updateTime": "2026-12-14T09:36:08.252468Z",
+            "columnNames": [
+              "s"
+            ],
+            "rowCells": "{\n  \"s\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 99500\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "s",
+                "charsTruncated": 99500,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          }
+        ],
+        "explainStats": null
+      },
+      "path": [
+        "streamPipelineRows",
+        1
+      ]
+    }
+  ]
+}
+,
+{
+  "results": [
+    {
+      "data": {
+        "documents": [
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c04_string_5k",
+            "createTime": "2026-12-14T09:36:08.136871Z",
+            "updateTime": "2026-12-14T09:36:08.136871Z",
+            "columnNames": [
+              "s"
+            ],
+            "rowCells": "{\n  \"s\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 4500\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "s",
+                "charsTruncated": 4500,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c01_nested_map",
+            "createTime": "2026-12-14T09:36:07.901948Z",
+            "updateTime": "2026-12-14T09:36:07.901948Z",
+            "columnNames": [
+              "m"
+            ],
+            "rowCells": "{\n  \"m\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"arr\\\": [\\n    \\\"2026-01-02T03:04:05Z\\\",\\n    \\\".../fx_basic/b2\\\",\\n    1,\\n    1.0,\\n    {\\n      \\\"k\\\": \\\"2026-01-02T03:04:05Z\\\"\\n    }\\n  ],\\n  \\\"b\\\": true,\\n  \\\"big\\\": 9007199254740993,\\n  \\\"bytes\\\": {\\n    \\\"displayValue\\\": \\\"AAEC\\\",\\n    \\\"base64Data\\\": \\\"AAEC\\\"\\n  },\\n  \\\"d\\\": 1.5,\\n  \\\"d_int\\\": 2.0,\\n  \\\"ea\\\": [],\\n  \\\"em\\\": {},\\n  \\\"geo\\\": \\\"[37.5665° N, 126.978° E]\\\",\\n  \\\"i\\\": 2,\\n  \\\"n\\\": null,\\n  \\\"nan\\\": \\\"NaN\\\",\\n  \\\"ref\\\": \\\".../fx_basic/b1\\\",\\n  \\\"s\\\": \\\"str\\\",\\n  \\\"ts\\\": \\\"2026-01-02T03:04:05.123456Z\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "m.arr[1]",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              },
+              {
+                "propertyName": "m.ref",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c12_bytes",
+            "createTime": "2026-12-14T09:36:08.466699Z",
+            "updateTime": "2026-12-14T09:36:08.466699Z",
+            "columnNames": [
+              "empty",
+              "k10",
+              "small"
+            ],
+            "rowCells": "{\n  \"k10\": {\n    \"type\": \"download\",\n    \"value\": {\n      \"displayValue\": \"AAECAwQFBgcICQoLDA0ODxARE...\",\n      \"base64Data\": \"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+foAAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4/QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/g=\"\n    },\n    \"tooltip\": \"(blob)\",\n    \"metadata\": {\n      \"charsTruncated\": 9500\n    }\n  },\n  \"small\": {\n    \"type\": \"download\",\n    \"value\": {\n      \"displayValue\": \"AAEC\",\n      \"base64Data\": \"AAEC\"\n    },\n    \"tooltip\": \"(blob)\",\n    \"metadata\": {}\n  },\n  \"empty\": {\n    \"type\": \"download\",\n    \"value\": {\n      \"displayValue\": \"\",\n      \"base64Data\": \"\"\n    },\n    \"tooltip\": \"(blob)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "k10",
+                "charsTruncated": 9500,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c08_double_special",
+            "createTime": "2026-12-14T09:36:08.344800Z",
+            "updateTime": "2026-12-14T09:36:08.344800Z",
+            "columnNames": [
+              "big",
+              "inf",
+              "int_like",
+              "max",
+              "nan",
+              "ninf",
+              "nzero",
+              "small",
+              "sum",
+              "whole"
+            ],
+            "rowCells": "{\n  \"int_like\": {\n    \"type\": \"number\",\n    \"value\": 1.0E20,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  },\n  \"nzero\": {\n    \"type\": \"number\",\n    \"value\": 0.0,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  },\n  \"ninf\": {\n    \"type\": \"number\",\n    \"value\": \"-Infinity\",\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  },\n  \"inf\": {\n    \"type\": \"number\",\n    \"value\": \"Infinity\",\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  },\n  \"max\": {\n    \"type\": \"number\",\n    \"value\": 1.7976931348623157E308,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  },\n  \"whole\": {\n    \"type\": \"number\",\n    \"value\": 5.0,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  },\n  \"small\": {\n    \"type\": \"number\",\n    \"value\": 1.0E-7,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  },\n  \"nan\": {\n    \"type\": \"number\",\n    \"value\": \"NaN\",\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  },\n  \"sum\": {\n    \"type\": \"number\",\n    \"value\": 0.30000000000000004,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  },\n  \"big\": {\n    \"type\": \"number\",\n    \"value\": 1.0E21,\n    \"tooltip\": \"(double)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c13_vector",
+            "createTime": "2026-12-14T09:36:08.484688Z",
+            "updateTime": "2026-12-14T09:36:08.484688Z",
+            "columnNames": [
+              "v"
+            ],
+            "rowCells": "{\n  \"v\": {\n    \"type\": \"string\",\n    \"value\": \"vector\u003c3\u003e\",\n    \"tooltip\": \"(vector)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c11_ref_shapes",
+            "createTime": "2026-12-14T09:36:08.420012Z",
+            "updateTime": "2026-12-14T09:36:08.420012Z",
+            "columnNames": [
+              "deep",
+              "missing",
+              "odd_id",
+              "other_db",
+              "other_project"
+            ],
+            "rowCells": "{\n  \"missing\": {\n    \"type\": \"string\",\n    \"value\": \".../no_such_collection/no_such_doc\",\n    \"tooltip\": \"(reference)\",\n    \"metadata\": {}\n  },\n  \"other_db\": {\n    \"type\": \"string\",\n    \"value\": \".../fx_basic/b1\",\n    \"tooltip\": \"(reference)\",\n    \"metadata\": {}\n  },\n  \"deep\": {\n    \"type\": \"string\",\n    \"value\": \".../fx_parent/p1/sub/s1\",\n    \"tooltip\": \"(reference)\",\n    \"metadata\": {}\n  },\n  \"odd_id\": {\n    \"type\": \"string\",\n    \"value\": \".../fx_idshapes/a b\",\n    \"tooltip\": \"(reference)\",\n    \"metadata\": {}\n  },\n  \"other_project\": {\n    \"type\": \"string\",\n    \"value\": \".../x/y\",\n    \"tooltip\": \"(reference)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "missing",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              },
+              {
+                "propertyName": "other_db",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              },
+              {
+                "propertyName": "deep",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              },
+              {
+                "propertyName": "odd_id",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              },
+              {
+                "propertyName": "other_project",
+                "charsTruncated": 0,
+                "isTruncated": false,
+                "truncationReason": null
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c05_string_20k",
+            "createTime": "2026-12-14T09:36:08.161527Z",
+            "updateTime": "2026-12-14T09:36:08.161527Z",
+            "columnNames": [
+              "s"
+            ],
+            "rowCells": "{\n  \"s\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {\n      \"charsTruncated\": 19500\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "s",
+                "charsTruncated": 19500,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c09_ts_precision",
+            "createTime": "2026-12-14T09:36:08.360301Z",
+            "updateTime": "2026-12-14T09:36:08.360301Z",
+            "columnNames": [
+              "max",
+              "micro",
+              "milli",
+              "min",
+              "sec",
+              "tenth"
+            ],
+            "rowCells": "{\n  \"tenth\": {\n    \"type\": \"date\",\n    \"value\": \"2026-01-02T03:04:05.100Z\",\n    \"tooltip\": \"(timestamp)\",\n    \"metadata\": {}\n  },\n  \"max\": {\n    \"type\": \"date\",\n    \"value\": \"9999-12-31T23:59:59.999999Z\",\n    \"tooltip\": \"(timestamp)\",\n    \"metadata\": {}\n  },\n  \"milli\": {\n    \"type\": \"date\",\n    \"value\": \"2026-01-02T03:04:05.123Z\",\n    \"tooltip\": \"(timestamp)\",\n    \"metadata\": {}\n  },\n  \"min\": {\n    \"type\": \"date\",\n    \"value\": \"0001-01-01T00:00:00Z\",\n    \"tooltip\": \"(timestamp)\",\n    \"metadata\": {}\n  },\n  \"micro\": {\n    \"type\": \"date\",\n    \"value\": \"2026-01-02T03:04:05.123456Z\",\n    \"tooltip\": \"(timestamp)\",\n    \"metadata\": {}\n  },\n  \"sec\": {\n    \"type\": \"date\",\n    \"value\": \"2026-01-02T03:04:05Z\",\n    \"tooltip\": \"(timestamp)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c16_many_fields",
+            "createTime": "2026-12-14T09:36:08.549598Z",
+            "updateTime": "2026-12-14T09:36:08.549598Z",
+            "columnNames": [
+              "f000",
+              "f001",
+              "f002",
+              "f003",
+              "f004",
+              "f005",
+              "f006",
+              "f007",
+              "f008",
+              "f009",
+              "f010",
+              "f011",
+              "f012",
+              "f013",
+              "f014",
+              "f015",
+              "f016",
+              "f017",
+              "f018",
+              "f019",
+              "f020",
+              "f021",
+              "f022",
+              "f023",
+              "f024",
+              "f025",
+              "f026",
+              "f027",
+              "f028",
+              "f029",
+              "f030",
+              "f031",
+              "f032",
+              "f033",
+              "f034",
+              "f035",
+              "f036",
+              "f037",
+              "f038",
+              "f039",
+              "f040",
+              "f041",
+              "f042",
+              "f043",
+              "f044",
+              "f045",
+              "f046",
+              "f047",
+              "f048",
+              "f049",
+              "f050",
+              "f051",
+              "f052",
+              "f053",
+              "f054",
+              "f055",
+              "f056",
+              "f057",
+              "f058",
+              "f059",
+              "f060",
+              "f061",
+              "f062",
+              "f063",
+              "f064",
+              "f065",
+              "f066",
+              "f067",
+              "f068",
+              "f069",
+              "f070",
+              "f071",
+              "f072",
+              "f073",
+              "f074",
+              "f075",
+              "f076",
+              "f077",
+              "f078",
+              "f079",
+              "f080",
+              "f081",
+              "f082",
+              "f083",
+              "f084",
+              "f085",
+              "f086",
+              "f087",
+              "f088",
+              "f089",
+              "f090",
+              "f091",
+              "f092",
+              "f093",
+              "f094",
+              "f095",
+              "f096",
+              "f097",
+              "f098",
+              "f099",
+              "f100",
+              "f101",
+              "f102",
+              "f103",
+              "f104",
+              "f105",
+              "f106",
+              "f107",
+              "f108",
+              "f109",
+              "f110",
+              "f111",
+              "f112",
+              "f113",
+              "f114",
+              "f115",
+              "f116",
+              "f117",
+              "f118",
+              "f119",
+              "f120",
+              "f121",
+              "f122",
+              "f123",
+              "f124",
+              "f125",
+              "f126",
+              "f127",
+              "f128",
+              "f129",
+              "f130",
+              "f131",
+              "f132",
+              "f133",
+              "f134",
+              "f135",
+              "f136",
+              "f137",
+              "f138",
+              "f139",
+              "f140",
+              "f141",
+              "f142",
+              "f143",
+              "f144",
+              "f145",
+              "f146",
+              "f147",
+              "f148",
+              "f149"
+            ],
+            "rowCells": "{\n  \"f064\": {\n    \"type\": \"number\",\n    \"value\": 64,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f066\": {\n    \"type\": \"number\",\n    \"value\": 66,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f003\": {\n    \"type\": \"number\",\n    \"value\": 3,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f115\": {\n    \"type\": \"number\",\n    \"value\": 115,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f146\": {\n    \"type\": \"number\",\n    \"value\": 146,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f110\": {\n    \"type\": \"number\",\n    \"value\": 110,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f105\": {\n    \"type\": \"number\",\n    \"value\": 105,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f139\": {\n    \"type\": \"number\",\n    \"value\": 139,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f126\": {\n    \"type\": \"number\",\n    \"value\": 126,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f128\": {\n    \"type\": \"number\",\n    \"value\": 128,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f092\": {\n    \"type\": \"number\",\n    \"value\": 92,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f033\": {\n    \"type\": \"number\",\n    \"value\": 33,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f078\": {\n    \"type\": \"number\",\n    \"value\": 78,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f063\": {\n    \"type\": \"number\",\n    \"value\": 63,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f116\": {\n    \"type\": \"number\",\n    \"value\": 116,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f099\": {\n    \"type\": \"number\",\n    \"value\": 99,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f091\": {\n    \"type\": \"number\",\n    \"value\": 91,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f056\": {\n    \"type\": \"number\",\n    \"value\": 56,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f081\": {\n    \"type\": \"number\",\n    \"value\": 81,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f094\": {\n    \"type\": \"number\",\n    \"value\": 94,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f086\": {\n    \"type\": \"number\",\n    \"value\": 86,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f025\": {\n    \"type\": \"number\",\n    \"value\": 25,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f143\": {\n    \"type\": \"number\",\n    \"value\": 143,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f135\": {\n    \"type\": \"number\",\n    \"value\": 135,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f059\": {\n    \"type\": \"number\",\n    \"value\": 59,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f103\": {\n    \"type\": \"number\",\n    \"value\": 103,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f051\": {\n    \"type\": \"number\",\n    \"value\": 51,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f073\": {\n    \"type\": \"number\",\n    \"value\": 73,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f072\": {\n    \"type\": \"number\",\n    \"value\": 72,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f031\": {\n    \"type\": \"number\",\n    \"value\": 31,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f080\": {\n    \"type\": \"number\",\n    \"value\": 80,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f127\": {\n    \"type\": \"number\",\n    \"value\": 127,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f124\": {\n    \"type\": \"number\",\n    \"value\": 124,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f106\": {\n    \"type\": \"number\",\n    \"value\": 106,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f042\": {\n    \"type\": \"number\",\n    \"value\": 42,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f096\": {\n    \"type\": \"number\",\n    \"value\": 96,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f017\": {\n    \"type\": \"number\",\n    \"value\": 17,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f111\": {\n    \"type\": \"number\",\n    \"value\": 111,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f102\": {\n    \"type\": \"number\",\n    \"value\": 102,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f027\": {\n    \"type\": \"number\",\n    \"value\": 27,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f009\": {\n    \"type\": \"number\",\n    \"value\": 9,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f008\": {\n    \"type\": \"number\",\n    \"value\": 8,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f138\": {\n    \"type\": \"number\",\n    \"value\": 138,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f061\": {\n    \"type\": \"number\",\n    \"value\": 61,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f016\": {\n    \"type\": \"number\",\n    \"value\": 16,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f137\": {\n    \"type\": \"number\",\n    \"value\": 137,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f097\": {\n    \"type\": \"number\",\n    \"value\": 97,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f007\": {\n    \"type\": \"number\",\n    \"value\": 7,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f065\": {\n    \"type\": \"number\",\n    \"value\": 65,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f037\": {\n    \"type\": \"number\",\n    \"value\": 37,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f006\": {\n    \"type\": \"number\",\n    \"value\": 6,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f142\": {\n    \"type\": \"number\",\n    \"value\": 142,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f057\": {\n    \"type\": \"number\",\n    \"value\": 57,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f002\": {\n    \"type\": \"number\",\n    \"value\": 2,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f079\": {\n    \"type\": \"number\",\n    \"value\": 79,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f089\": {\n    \"type\": \"number\",\n    \"value\": 89,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f140\": {\n    \"type\": \"number\",\n    \"value\": 140,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f133\": {\n    \"type\": \"number\",\n    \"value\": 133,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f053\": {\n    \"type\": \"number\",\n    \"value\": 53,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f098\": {\n    \"type\": \"number\",\n    \"value\": 98,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f022\": {\n    \"type\": \"number\",\n    \"value\": 22,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f087\": {\n    \"type\": \"number\",\n    \"value\": 87,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f109\": {\n    \"type\": \"number\",\n    \"value\": 109,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f011\": {\n    \"type\": \"number\",\n    \"value\": 11,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f071\": {\n    \"type\": \"number\",\n    \"value\": 71,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f041\": {\n    \"type\": \"number\",\n    \"value\": 41,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f117\": {\n    \"type\": \"number\",\n    \"value\": 117,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f132\": {\n    \"type\": \"number\",\n    \"value\": 132,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f070\": {\n    \"type\": \"number\",\n    \"value\": 70,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f034\": {\n    \"type\": \"number\",\n    \"value\": 34,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f035\": {\n    \"type\": \"number\",\n    \"value\": 35,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f038\": {\n    \"type\": \"number\",\n    \"value\": 38,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f000\": {\n    \"type\": \"number\",\n    \"value\": 0,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f004\": {\n    \"type\": \"number\",\n    \"value\": 4,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f076\": {\n    \"type\": \"number\",\n    \"value\": 76,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f121\": {\n    \"type\": \"number\",\n    \"value\": 121,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f075\": {\n    \"type\": \"number\",\n    \"value\": 75,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f131\": {\n    \"type\": \"number\",\n    \"value\": 131,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f049\": {\n    \"type\": \"number\",\n    \"value\": 49,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f108\": {\n    \"type\": \"number\",\n    \"value\": 108,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f039\": {\n    \"type\": \"number\",\n    \"value\": 39,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f100\": {\n    \"type\": \"number\",\n    \"value\": 100,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f083\": {\n    \"type\": \"number\",\n    \"value\": 83,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f068\": {\n    \"type\": \"number\",\n    \"value\": 68,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f014\": {\n    \"type\": \"number\",\n    \"value\": 14,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f136\": {\n    \"type\": \"number\",\n    \"value\": 136,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f019\": {\n    \"type\": \"number\",\n    \"value\": 19,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f012\": {\n    \"type\": \"number\",\n    \"value\": 12,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f058\": {\n    \"type\": \"number\",\n    \"value\": 58,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f130\": {\n    \"type\": \"number\",\n    \"value\": 130,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f084\": {\n    \"type\": \"number\",\n    \"value\": 84,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f046\": {\n    \"type\": \"number\",\n    \"value\": 46,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f021\": {\n    \"type\": \"number\",\n    \"value\": 21,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f148\": {\n    \"type\": \"number\",\n    \"value\": 148,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f001\": {\n    \"type\": \"number\",\n    \"value\": 1,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f101\": {\n    \"type\": \"number\",\n    \"value\": 101,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f045\": {\n    \"type\": \"number\",\n    \"value\": 45,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f013\": {\n    \"type\": \"number\",\n    \"value\": 13,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f047\": {\n    \"type\": \"number\",\n    \"value\": 47,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f023\": {\n    \"type\": \"number\",\n    \"value\": 23,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f054\": {\n    \"type\": \"number\",\n    \"value\": 54,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f030\": {\n    \"type\": \"number\",\n    \"value\": 30,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f032\": {\n    \"type\": \"number\",\n    \"value\": 32,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f120\": {\n    \"type\": \"number\",\n    \"value\": 120,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f020\": {\n    \"type\": \"number\",\n    \"value\": 20,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f067\": {\n    \"type\": \"number\",\n    \"value\": 67,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f144\": {\n    \"type\": \"number\",\n    \"value\": 144,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f052\": {\n    \"type\": \"number\",\n    \"value\": 52,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f060\": {\n    \"type\": \"number\",\n    \"value\": 60,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f050\": {\n    \"type\": \"number\",\n    \"value\": 50,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f118\": {\n    \"type\": \"number\",\n    \"value\": 118,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f005\": {\n    \"type\": \"number\",\n    \"value\": 5,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f113\": {\n    \"type\": \"number\",\n    \"value\": 113,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f024\": {\n    \"type\": \"number\",\n    \"value\": 24,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f026\": {\n    \"type\": \"number\",\n    \"value\": 26,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f048\": {\n    \"type\": \"number\",\n    \"value\": 48,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f044\": {\n    \"type\": \"number\",\n    \"value\": 44,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f074\": {\n    \"type\": \"number\",\n    \"value\": 74,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f149\": {\n    \"type\": \"number\",\n    \"value\": 149,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f119\": {\n    \"type\": \"number\",\n    \"value\": 119,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f112\": {\n    \"type\": \"number\",\n    \"value\": 112,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f062\": {\n    \"type\": \"number\",\n    \"value\": 62,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f134\": {\n    \"type\": \"number\",\n    \"value\": 134,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f123\": {\n    \"type\": \"number\",\n    \"value\": 123,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f028\": {\n    \"type\": \"number\",\n    \"value\": 28,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f055\": {\n    \"type\": \"number\",\n    \"value\": 55,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f029\": {\n    \"type\": \"number\",\n    \"value\": 29,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f104\": {\n    \"type\": \"number\",\n    \"value\": 104,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f018\": {\n    \"type\": \"number\",\n    \"value\": 18,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f145\": {\n    \"type\": \"number\",\n    \"value\": 145,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f122\": {\n    \"type\": \"number\",\n    \"value\": 122,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f125\": {\n    \"type\": \"number\",\n    \"value\": 125,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f077\": {\n    \"type\": \"number\",\n    \"value\": 77,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f015\": {\n    \"type\": \"number\",\n    \"value\": 15,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f129\": {\n    \"type\": \"number\",\n    \"value\": 129,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f141\": {\n    \"type\": \"number\",\n    \"value\": 141,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f114\": {\n    \"type\": \"number\",\n    \"value\": 114,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f043\": {\n    \"type\": \"number\",\n    \"value\": 43,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f095\": {\n    \"type\": \"number\",\n    \"value\": 95,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f069\": {\n    \"type\": \"number\",\n    \"value\": 69,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f093\": {\n    \"type\": \"number\",\n    \"value\": 93,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f082\": {\n    \"type\": \"number\",\n    \"value\": 82,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f107\": {\n    \"type\": \"number\",\n    \"value\": 107,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f085\": {\n    \"type\": \"number\",\n    \"value\": 85,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f010\": {\n    \"type\": \"number\",\n    \"value\": 10,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f036\": {\n    \"type\": \"number\",\n    \"value\": 36,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f147\": {\n    \"type\": \"number\",\n    \"value\": 147,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f090\": {\n    \"type\": \"number\",\n    \"value\": 90,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f088\": {\n    \"type\": \"number\",\n    \"value\": 88,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"f040\": {\n    \"type\": \"number\",\n    \"value\": 40,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c19_nested_long_string",
+            "createTime": "2026-12-14T09:36:08.614290Z",
+            "updateTime": "2026-12-14T09:36:08.614290Z",
+            "columnNames": [
+              "a",
+              "m"
+            ],
+            "rowCells": "{\n  \"m\": {\n    \"type\": \"string\",\n    \"value\": \"{\\n  \\\"s\\\": \\\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff...\\\"\\n}\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(map)\",\n    \"metadata\": {\n      \"charsTruncated\": 19500\n    }\n  },\n  \"a\": {\n    \"type\": \"string\",\n    \"value\": \"[\\n  \\\"gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg...\\\"\\n]\",\n    \"subtype\": \"JSON\",\n    \"tooltip\": \"(array)\",\n    \"metadata\": {\n      \"charsTruncated\": 19500\n    }\n  }\n}",
+            "metadata": [
+              {
+                "propertyName": "m.s",
+                "charsTruncated": 19500,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              },
+              {
+                "propertyName": "a[0]",
+                "charsTruncated": 19500,
+                "isTruncated": true,
+                "truncationReason": "MAX_STRING_LENGTH_ERROR"
+              }
+            ]
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c18_int_bounds",
+            "createTime": "2026-12-14T09:36:08.597277Z",
+            "updateTime": "2026-12-14T09:36:08.597277Z",
+            "columnNames": [
+              "max",
+              "min",
+              "neg_big",
+              "safe_max"
+            ],
+            "rowCells": "{\n  \"max\": {\n    \"type\": \"number\",\n    \"value\": 9223372036854775807,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"safe_max\": {\n    \"type\": \"number\",\n    \"value\": 9007199254740991,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"neg_big\": {\n    \"type\": \"number\",\n    \"value\": -9007199254740993,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  },\n  \"min\": {\n    \"type\": \"number\",\n    \"value\": -9223372036854775808,\n    \"tooltip\": \"(int64)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c15_string_looks",
+            "createTime": "2026-12-14T09:36:08.532389Z",
+            "updateTime": "2026-12-14T09:36:08.532389Z",
+            "columnNames": [
+              "bool_like",
+              "empty",
+              "geo_like",
+              "json_like",
+              "null_like",
+              "num_like",
+              "oid_like",
+              "quoted",
+              "ref_like",
+              "spaces",
+              "ts_like",
+              "unicode"
+            ],
+            "rowCells": "{\n  \"json_like\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"{\\\"a\\\": 1}\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"ref_like\": {\n    \"type\": \"string\",\n    \"value\": \"\\\".../fx_basic/b2\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"geo_like\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"[45.45° N, 45.45° E]\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"null_like\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"null\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"ts_like\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"2026-05-06T08:05:06Z\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"oid_like\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"ObjectId('66f2a1b2c3d4e5f607182930')\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"quoted\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"he said \\\"hi\\\"\\nnew\\tline \\\\ back\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"bool_like\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"true\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"num_like\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"123\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"empty\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"spaces\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"  two  spaces  \\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  },\n  \"unicode\": {\n    \"type\": \"string\",\n    \"value\": \"\\\"한글 😀 é\\\"\",\n    \"tooltip\": \"(string)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          },
+          {
+            "name": "projects/firexport-test/databases/enerprise-mode/documents/zz_cell_probe/c10_geo_precision",
+            "createTime": "2026-12-14T09:36:08.403434Z",
+            "updateTime": "2026-12-14T09:36:08.403434Z",
+            "columnNames": [
+              "equator",
+              "origin",
+              "pole_ne",
+              "pole_sw",
+              "precise",
+              "south_west",
+              "tiny"
+            ],
+            "rowCells": "{\n  \"origin\": {\n    \"type\": \"string\",\n    \"value\": \"[0.0° N, 0.0° E]\",\n    \"tooltip\": \"(geopoint)\",\n    \"metadata\": {}\n  },\n  \"precise\": {\n    \"type\": \"string\",\n    \"value\": \"[37.123456789012344° N, 126.98765432109876° W]\",\n    \"tooltip\": \"(geopoint)\",\n    \"metadata\": {}\n  },\n  \"tiny\": {\n    \"type\": \"string\",\n    \"value\": \"[1.0E-7° N, 1.0E-7° W]\",\n    \"tooltip\": \"(geopoint)\",\n    \"metadata\": {}\n  },\n  \"pole_sw\": {\n    \"type\": \"string\",\n    \"value\": \"[90.0° S, 180.0° W]\",\n    \"tooltip\": \"(geopoint)\",\n    \"metadata\": {}\n  },\n  \"pole_ne\": {\n    \"type\": \"string\",\n    \"value\": \"[90.0° N, 180.0° E]\",\n    \"tooltip\": \"(geopoint)\",\n    \"metadata\": {}\n  },\n  \"equator\": {\n    \"type\": \"string\",\n    \"value\": \"[0.0° N, 127.0° E]\",\n    \"tooltip\": \"(geopoint)\",\n    \"metadata\": {}\n  },\n  \"south_west\": {\n    \"type\": \"string\",\n    \"value\": \"[33.8688° S, 70.6693° W]\",\n    \"tooltip\": \"(geopoint)\",\n    \"metadata\": {}\n  }\n}",
+            "metadata": []
+          }
+        ],
+        "explainStats": {
+          "data": {
+            "@type": "type.googleapis.com/google.protobuf.StringValue",
+            "value": "Execution:\n results returned: 20\n query id: 5eb1ba91df3609ab\n data bytes read: 693.38 KiB (710,020 B)\n entity row scanned: 20\n\nBilling:\n read units: 174\n\nTree:\n• Compute\n|  $out_1: map_set($record_1, \"__name__\", $__name___1, \"__key__\", unset)\n|  is query result: true\n|\n|  Execution:\n|   records returned: 20\n|   latency: 67.73 ms (local \u003c1 ms)\n|\n└── • Compute\n    |  $__name___1: $__key___2\n    |\n    |  Execution:\n    |   records returned: 20\n    |   latency: 66.81 ms (local \u003c1 ms)\n    |\n    └── • TableScan\n           source: /zz_cell_probe\n           order: UNDEFINED\n           output bindings: {$__key___2=row().__key__, $record_1=row()}\n           output: [$__key___2, $record_1]\n\n           Execution:\n            records returned: 20\n            latency: 66.76 ms\n            records scanned: 20\n            data bytes read: 693.38 KiB (710,020 B)\n"
+          }
+        }
+      },
+      "path": [
+        "streamPipelineRows",
+        2
+      ]
+    }
+  ]
+}
+]

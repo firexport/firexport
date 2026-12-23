@@ -1,0 +1,104 @@
+{
+  "fields": [
+    {
+      "name": "projects/firexport-test/databases/(default)/collectionGroups/__default__/fields/*",
+      "indexConfig": {
+        "indexes": [
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "*",
+                "order": "ASCENDING"
+              }
+            ],
+            "state": "READY"
+          },
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "*",
+                "order": "DESCENDING"
+              }
+            ],
+            "state": "READY"
+          },
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "*",
+                "arrayConfig": "CONTAINS"
+              }
+            ],
+            "state": "READY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "projects/firexport-test/databases/(default)/collectionGroups/fx_basic/fields/note",
+      "indexConfig": {
+        "ancestorField": "projects/firexport-test/databases/(default)/collectionGroups/__default__/fields/*"
+      }
+    },
+    {
+      "name": "projects/firexport-test/databases/(default)/collectionGroups/fx_group/fields/kind",
+      "indexConfig": {
+        "indexes": [
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "kind",
+                "order": "ASCENDING"
+              }
+            ],
+            "state": "READY"
+          },
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "kind",
+                "order": "DESCENDING"
+              }
+            ],
+            "state": "READY"
+          },
+          {
+            "queryScope": "COLLECTION",
+            "fields": [
+              {
+                "fieldPath": "kind",
+                "arrayConfig": "CONTAINS"
+              }
+            ],
+            "state": "READY"
+          },
+          {
+            "queryScope": "COLLECTION_GROUP",
+            "fields": [
+              {
+                "fieldPath": "kind",
+                "order": "ASCENDING"
+              }
+            ],
+            "state": "READY"
+          }
+        ],
+        "ancestorField": "projects/firexport-test/databases/(default)/collectionGroups/__default__/fields/*"
+      }
+    },
+    {
+      "name": "projects/firexport-test/databases/(default)/collectionGroups/fx_ttl/fields/expireAt",
+      "indexConfig": {
+        "ancestorField": "projects/firexport-test/databases/(default)/collectionGroups/__default__/fields/*"
+      },
+      "ttlConfig": {
+        "state": "ACTIVE"
+      }
+    }
+  ]
+}

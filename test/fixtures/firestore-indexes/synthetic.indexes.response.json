@@ -1,0 +1,316 @@
+{
+  "indexes": [
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/b_cg/indexes/SYN001",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "a",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/indexes/SYN002",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "z",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "DESCENDING"
+        }
+      ],
+      "state": "CREATING",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/indexes/SYN003",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "z",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "DESCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/indexes/SYN004",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "n",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/indexes/SYN005",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "n",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/indexes/SYN006",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "n",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/indexes/SYN007",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/a_cg/indexes/SYN008",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "m",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "n",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "o",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/vec/indexes/SYN009",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "c",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "e",
+          "vectorConfig": {
+            "dimension": 8,
+            "flat": {}
+          }
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/vec/indexes/SYN010",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "c",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "e",
+          "vectorConfig": {
+            "dimension": 3,
+            "flat": {}
+          }
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/ent/indexes/SYN011",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "DENSE"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/ent/indexes/SYN012",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ANY"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/ent/indexes/SYN013",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "apiScope": "ANY_API",
+      "density": "SPARSE_ANY"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/ent/indexes/SYN014",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY",
+      "unique": true
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/ent/indexes/SYN015",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY",
+      "multikey": true
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/ent/indexes/SYN016",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY",
+      "multikey": false
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/ent/indexes/SYN017",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "apiScope": "MONGODB_COMPATIBLE_API",
+      "density": "SPARSE_ANY"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/ent/indexes/SYN018",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "s",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "apiScope": "DATASTORE_MODE_API",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/Upper/indexes/SYN019",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "`a b`",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "meta.score",
+          "order": "DESCENDING"
+        }
+      ],
+      "state": "NEEDS_REPAIR",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/lower_2/indexes/SYN020",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "x",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    },
+    {
+      "name": "projects/fx-synthetic/databases/orders/collectionGroups/lower10/indexes/SYN021",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "x",
+          "order": "ASCENDING"
+        }
+      ],
+      "state": "READY",
+      "density": "SPARSE_ALL"
+    }
+  ]
+}
