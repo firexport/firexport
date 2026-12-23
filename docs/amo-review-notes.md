@@ -469,7 +469,7 @@ The declared `data_collection_permissions` reflect these destinations:
    `websiteContent` (quick query values, chosen field names) and `browsingActivity` (project IDs).
 8. `https://asia-northeast3-firexport---prod.cloudfunctions.net/reportConsoleMiss` — **console change reports** (since
    2.0.8, `utils/consoleMiss.ts`, `entrypoints/background/consoleMiss.ts`; described in
-   `docs/console-change-alerts.md`).
+   `docs/console-change-alerts.md`; the function's source is at https://github.com/firexport/functions).
    When the add-on can no longer read something it relies on in the Firebase console — a response it captures has
    changed shape, or an element it attaches to never appears — the background page sends one small report to our own
    Cloud Function: the name of the point that failed (a fixed list,
