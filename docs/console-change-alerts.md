@@ -1,6 +1,6 @@
 # Console change reports
 
-Built on 2026-12-21, shipped since 2.0.8. When the Firebase console changes something the extension relies on (the shape of a response, an element of the page, a piece of text), the extension in the browser of the first user who meets the change sends the name of one check point to the Firexport server. This document says **what counts as a mismatch, what is sent, and what is not sent**. The receiving server is not in this repository.
+Built on 2026-12-21, shipped since 2.0.8. When the Firebase console changes something the extension relies on (the shape of a response, an element of the page, a piece of text), the extension in the browser of the first user who meets the change sends the name of one check point to the Firexport server. This document says **what counts as a mismatch, what is sent, and what is not sent**. The server that receives the reports is in [firexport/functions](https://github.com/firexport/functions).
 
 ## Why it is detected in users' browsers
 

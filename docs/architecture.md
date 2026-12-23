@@ -300,7 +300,7 @@ Most of these pairs are not connected by an import or a type. If you change one 
 | Record shape and retention in [`utils/cloudBackup.ts`](../utils/cloudBackup.ts) and [`remote.ts`](../entrypoints/background/cloudBackup/remote.ts) | [`firebase/backups/firestore.rules`](../firebase/backups/firestore.rules) | The server refuses every save |
 | `data_collection_permissions` in [`wxt.config.ts`](../wxt.config.ts) | [`dataCollection.ts`](../entrypoints/background/dataCollection.ts) and what is really sent | The consent shown in Firefox is wrong |
 | Event and property names in [`views.ts`](../entrypoints/background/analytics/views.ts) and the export code | [analytics.md](analytics.md), and saved reports | The documentation is wrong, and reports lose data |
-| Place names in [`utils/consoleMiss.ts`](../utils/consoleMiss.ts) | The server that receives them, which is not in this repository | Reports are refused |
+| Place names in [`utils/consoleMiss.ts`](../utils/consoleMiss.ts) | The server that receives them, in [firexport/functions](https://github.com/firexport/functions) | Reports are refused |
 | URL parameters in [`onboarding.ts`](../entrypoints/background/onboarding.ts) and [`uninstall.ts`](../entrypoints/background/uninstall.ts) | The website | The page cannot tell which install it is |
 | Extension key in [`wxt.config.ts`](../wxt.config.ts), which sets the extension ID | The redirect address registered for the OAuth client in [`clientId.ts`](../entrypoints/background/google/clientId.ts) | Google refuses the sign-in |
 | Storage keys in [`devLicense.ts`](../entrypoints/background/devLicense.ts) | [`dev-advanced.mjs`](../scripts/dev-advanced.mjs) | `pnpm dev:advanced` does nothing |
