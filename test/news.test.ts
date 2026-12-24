@@ -70,8 +70,8 @@ describe('NEWS: the promises of the list', () => {
 
   it('versions and dates have the right shape', () => {
     for (const item of NEWS) {
-      expect(item.since, item.id).toMatch(/^\d+\.\d+\.\d+$/)
-      expect(item.changelog ?? item.since, item.id).toMatch(/^\d+\.\d+\.\d+$/)
+      expect(item.since, item.id).toMatch(/^\d+\.\d+\.\d+(\.\d+)?$/)
+      expect(item.changelog ?? item.since, item.id).toMatch(/^\d+\.\d+\.\d+(\.\d+)?$/)
       expect(item.date, item.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     }
   })
@@ -124,6 +124,8 @@ describe('compareVersions', () => {
     expect(compareVersions('1.9.9', '2.0.0')).toBeLessThan(0)
     expect(compareVersions('2.1', '2.0.9')).toBeGreaterThan(0)
     expect(compareVersions('2.0', '2.0.0')).toBe(0)
+    expect(compareVersions('2.1.0.1', '2.1.0')).toBeGreaterThan(0)
+    expect(compareVersions('2.1.0.1', '2.1.1')).toBeLessThan(0)
   })
 })
 

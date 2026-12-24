@@ -76,11 +76,10 @@ export type NewsItem = {
  */
 export const NEWS: readonly NewsItem[] = [
   {
-    // Firexport is open source (the repositories went public on 2026-12-23). `since` is the first release after that,
-    // assumed to be 2.1.1: set it to the version that really ships. The landing site has to carry the post by then.
+    // Firexport is open source (the repositories went public on 2026-12-23). `since` is the first release after that.
     id: 'open-source',
     kind: 'notice',
-    since: '2.1.1',
+    since: '2.1.0.1',
     post: 'firexport-is-open-source',
     date: '2026-12-24',
     text: (t) => t.news.items.openSource,
