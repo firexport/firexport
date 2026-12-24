@@ -71,6 +71,7 @@ import type { GatedLicense } from '../../../utils'
 import { liveLicense, useLicenseGate } from '../licenseGate'
 import { allowInProject, hasAllFeatures } from '../plan/projectPlan'
 import { useExportOptions } from '../ui/useExportOptions'
+import { alertFailure } from '../reportFailure'
 import { showExportNewsToast } from '../newsToast'
 
 /**
@@ -784,7 +785,7 @@ export function useFirestoreApp(surface: ExportSurface = 'query-builder') {
         }
 
         console.log(e)
-        alert(getMessages().alert.failed)
+        alertFailure(getMessages().alert.failed, 'Firestore, query builder', 'Export', e)
 
         trackExport({
           success: false,
@@ -1149,7 +1150,7 @@ async function exportPipelineResult({
       // has changed the shape of the response. Mixed up with 'run it again', that breakage would be invisible in the
       // events (it would have the same value as the common case that a rerun fixes).
       if (run?.ok && run.results === null) {
-        alert(getMessages().alert.failed)
+        alertFailure(getMessages().alert.failed, 'Firestore, query editor (Enterprise)', 'Export', 'unreadable_capture')
         trackExport({ success: false, failure_reason: 'unreadable_capture' })
         return
       }
@@ -1467,7 +1468,7 @@ async function exportPipelineResult({
     }
 
     console.log(e)
-    alert(getMessages().alert.failed)
+    alertFailure(getMessages().alert.failed, 'Firestore, query editor (Enterprise)', 'Export', e)
 
     trackExport({
       success: false,

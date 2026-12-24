@@ -90,8 +90,23 @@ describe('NEWS: the promises of the list', () => {
   it('`View` goes to that version in the changelog of the landing site (the same shape as its entryAnchor)', () => {
     const item: NewsItem = { id: 'x', kind: 'feature', since: '2.0.10', date: '2026-12-13', text: () => 'x' }
 
-    expect(newsHref(item)).toBe('https://firexport.dev/changelog/#v2-0-10')
-    expect(newsHref({ ...item, changelog: '2.0.3' })).toBe('https://firexport.dev/changelog/#v2-0-3')
+    expect(newsHref(item, 'en')).toBe('https://firexport.dev/changelog/#v2-0-10')
+    expect(newsHref({ ...item, changelog: '2.0.3' }, 'en')).toBe('https://firexport.dev/changelog/#v2-0-3')
+  })
+
+  it('`View` of an item with a blog post goes to the post in that language (the prefixes of the landing site)', () => {
+    const item: NewsItem = {
+      id: 'x',
+      kind: 'notice',
+      since: '2.1.1',
+      post: 'a-post',
+      date: '2026-12-24',
+      text: () => 'x',
+    }
+
+    expect(newsHref(item, 'en')).toBe('https://firexport.dev/blog/a-post/')
+    expect(newsHref(item, 'ko')).toBe('https://firexport.dev/ko/blog/a-post/')
+    expect(newsHref(item, 'zh-TW')).toBe('https://firexport.dev/zh-tw/blog/a-post/')
   })
 
   it('the date is month and day in that language, without the year', () => {

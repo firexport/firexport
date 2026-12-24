@@ -4,7 +4,6 @@ import { flushIfPending } from '../analytics/queue'
 import { analyticsHandler } from './analytics.message'
 import { cloudBackupHandler } from './cloudBackup.message'
 import { consoleMissHandler } from './consoleMiss.message'
-import { feedbackHandler } from './feedback.message'
 import { googleHandler } from './google.message'
 import { licenseHandler } from './license.message'
 import { readMeterHandler } from './readMeter.message'
@@ -14,7 +13,6 @@ const handler = {
   ...analyticsHandler,
   ...cloudBackupHandler,
   ...consoleMissHandler,
-  ...feedbackHandler,
   ...googleHandler,
   ...licenseHandler,
   ...readMeterHandler,

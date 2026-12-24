@@ -23,7 +23,6 @@ import type { GoogleCall } from './rest'
 // **No host permission was added.** The preflight was measured on 2026-10-12: for
 // `Origin: chrome-extension://jffbbophhgjoholadeeehbkecddgajhc` (and Firefox's `moz-extension://…`) with
 // `Access-Control-Request-Headers: authorization,content-type`, it answers 200 with that origin and those headers.
-// feedback.api.ts calls the same host without a permission for the same reason.
 //
 // **The quota was charged to the project of the database** (measured 2026-10-13, the `consumed_api` request count in
 // Cloud Monitoring). `batchWrite`, `commit` and `listDocuments` sent without the header were counted as consumption of

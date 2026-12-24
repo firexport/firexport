@@ -20,7 +20,7 @@ In short:
 - [Mixpanel profile](#mixpanel-profile)
 - [IP address lookup](#ip-address-lookup)
 - [Console-change report](#console-change-report)
-- [Feedback form](#feedback-form)
+- [Feedback](#feedback)
 - [Cloud save](#cloud-save)
 - [License checks](#license-checks)
 - [Welcome and uninstall pages](#welcome-and-uninstall-pages)
@@ -37,7 +37,7 @@ A copy built without that token:
 
 - sends no analytics events and no profile
 - does not look up the IP address
-- has no feedback form, console-change report, cloud save, welcome page or uninstall page
+- has no console-change report, cloud save, welcome page or uninstall page
 - has no Google sign-in, unless you add your own OAuth client ([CONTRIBUTING.md](../CONTRIBUTING.md#forks))
 
 Such a copy contacts Lemon Squeezy only if someone enters a Firexport license key.
@@ -50,11 +50,11 @@ Such a copy contacts Lemon Squeezy only if someone enters a Firexport license ke
 
 - no Mixpanel event and no profile is sent, and the IP address is not looked up
 - no console-change report is sent
-- the install ID is left out of the welcome page, the uninstall page and the feedback form
+- the install ID is left out of the welcome page and the uninstall page
 
 The check is `isTechnicalDataAllowed()` in [`dataCollection.ts`](../entrypoints/background/dataCollection.ts). The other categories in the Firefox prompt are required, so Firefox does not let you refuse them one by one. They are declared in [`wxt.config.ts`](../wxt.config.ts).
 
-This setting does not stop cloud save, license checks or a feedback message you choose to send. Those are features, and each has its own section below.
+This setting does not stop cloud save or license checks. Those are features, and each has its own section below.
 
 ## Who receives what
 
@@ -63,7 +63,6 @@ This setting does not stop cloud save, license checks or a feedback message you 
 | Mixpanel | `api.mixpanel.com` | On the events below |
 | ipify | `api.ipify.org` | Before an event is queued, unless a recent answer is still in memory |
 | Firexport, console-change report | `asia-northeast3-firexport---prod.cloudfunctions.net` | When Firexport can no longer read part of the console |
-| Firexport, feedback | `firestore.googleapis.com`, project `firexport---prod` | When you press Send in the feedback form |
 | Firexport, cloud save | `firestore.googleapis.com` and `identitytoolkit.googleapis.com`, project `firexport---prod` | While a Google account is signed in |
 | Lemon Squeezy | `api.lemonsqueezy.com` | When you enter, use or remove a license key |
 | Firexport website | `firexport.dev` | After a new install and after uninstalling |
@@ -205,17 +204,15 @@ It does not contain the install ID, email, address, project ID or any document c
 
 Code: [`background/consoleMiss.ts`](../entrypoints/background/consoleMiss.ts), [`utils/consoleMiss.ts`](../utils/consoleMiss.ts). More in [console-change-alerts.md](console-change-alerts.md).
 
-## Feedback form
+## Feedback
 
-Nothing is sent until you press Send in the popup. Then the project's Firestore receives:
+Firexport sends no feedback itself. **Send feedback** in the popup has links to the issue forms on GitHub. The link for a bug report carries the Firexport version, the browser with its major version, and the language Firexport is shown in. GitHub gets them when you open the link, and you can change them in the form before you post.
 
-- your message and the topic you picked
-- your email address, only if you typed one
-- the Firexport version, browser and popup language
-- the install ID, unless Firefox refused technical data. With it, a message can be linked to that install's Mixpanel events
-- the time, set by the server
+When something fails that Firexport did not expect, a notice in the console has the same link. It also carries which screen it was, from a fixed list, what failed (an export, a copy) and the reason, either a code or message of Firexport's own or only the name of the error. It does not carry the error message of anything else, the project, or the address of the page. Nothing is sent unless you click it.
 
-The account email, the console address and the license key are not attached. An unsent draft stays on the device. Code: [`feedback.message.ts`](../entrypoints/background/message/feedback.message.ts), [`feedback.api.ts`](../entrypoints/background/api/feedback.api.ts).
+Code: [`utils/github.ts`](../utils/github.ts), [`FeedbackView.tsx`](../entrypoints/popup/FeedbackView.tsx), [`reportFailure.tsx`](../entrypoints/app.content/reportFailure.tsx).
+
+Version 2.1.0 and earlier had a form in the popup instead: see [What earlier versions sent](#what-earlier-versions-sent).
 
 ## Cloud save
 
@@ -295,6 +292,8 @@ Up to version 2.0.8, the events also carried these. They were removed or replace
 - the first affected row and its full document, when an export failed its check (`integrity_row`, `integrity_document`)
 
 Events that such a version had not sent yet when it was updated go out as they were made, for up to 7 days.
+
+Up to version 2.1.0, the popup had a feedback form. When you pressed Send, the project's own Firestore received the message, the topic, the email address if you typed one, the Firexport version, the browser, the popup language, the time and, unless Firefox refused technical data, the install ID. An unsent draft stayed on the device; updating deletes it.
 
 ## Changing what is sent
 

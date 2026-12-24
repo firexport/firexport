@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Issues are public. Please remove project IDs, document contents, emails and license keys before you post.
+        You can write in any language. Issues are public. Please remove project IDs, document contents, emails and license keys before you post.
         Questions about a purchase or a license key go to jerry@firexport.dev instead.
   - type: textarea
     id: what
@@ -30,6 +30,7 @@ body:
         - Firestore, panel view
         - Firestore, query builder
         - Firestore, query editor (Enterprise)
+        - Firestore, script
         - Firestore, rules or indexes
         - Firestore, query insights
         - Authentication

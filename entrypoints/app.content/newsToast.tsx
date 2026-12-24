@@ -2,10 +2,11 @@ import { createShadowRootUi } from '#imports'
 import type { ContentScriptContext, ShadowRootContentScriptUi } from '#imports'
 import { createRoot } from 'react-dom/client'
 import type { Root } from 'react-dom/client'
+import type { ReactElement } from 'react'
 
 import { toastNews } from '../../utils/news'
 import { currentNewsState } from '../../utils/newsStore'
-import { NewsToast, afterToast, noteNewsToasted } from './ui/DoneToast'
+import { DONE_TOAST_MS, NewsToast, afterToast, noteNewsToasted } from './ui/DoneToast'
 
 // News after an export (2026-12-13, utils/news.ts). An export has no completion toast: the file being downloaded is the
 // sign that it finished. So a line of news appears as a toast **only when there is unseen news** (`NewsToast` in
@@ -15,7 +16,8 @@ import { NewsToast, afterToast, noteNewsToasted } from './ui/DoneToast'
 // The host works the same way as the cloud save toast (cloudBackupToast.tsx): one closed shadow root at the end of
 // `<body>`, taken down when the toast goes away. It is not kept in the host of the Export button because there are five
 // screens (Firestore, Authentication, rules, query insights, indexes): this way a single `showExportNewsToast()` line
-// is enough for the export of any screen.
+// is enough for the export of any screen. The toast after an unexpected failure (reportFailure.tsx) uses the same host,
+// so only one of the two is ever on screen.
 
 export const NEWS_TOAST_HOST_NAME = 'firexport-news-toast'
 
@@ -37,11 +39,24 @@ export function showExportNewsToast(): void {
 }
 
 async function showNewsToast(): Promise<void> {
-  const ctx = context
   const item = toastNews(currentNewsState())
 
-  if (ctx === null || ctx.isInvalid || item === null) {
-    return
+  if (item !== null && (await renderToast(<NewsToast item={item} />, DONE_TOAST_MS))) {
+    noteNewsToasted(item)
+  }
+}
+
+/** Shows one toast in this host, in place of the one that is there. It does not throw. */
+export function showBodyToast(toast: ReactElement, ms: number): void {
+  renderToast(toast, ms).catch((e) => console.log(e))
+}
+
+/** Whether it was shown: not when the content script's context is missing or invalid. */
+async function renderToast(toast: ReactElement, ms: number): Promise<boolean> {
+  const ctx = context
+
+  if (ctx === null || ctx.isInvalid) {
+    return false
   }
 
   if (!host?.shadowHost?.isConnected) {
@@ -65,13 +80,14 @@ async function showNewsToast(): Promise<void> {
     host.mount()
   }
 
-  host.mounted?.root.render(<NewsToast item={item} />)
-  noteNewsToasted(item)
+  host.mounted?.root.render(toast)
 
   cancelTimer?.()
   cancelTimer = afterToast(() => {
     cancelTimer = null
     host?.remove()
     host = null
-  })
+  }, ms)
+
+  return true
 }

@@ -423,19 +423,11 @@ The declared `data_collection_permissions` reflect these destinations:
    site) removes the query string from the address bar, shows a picture of the console and one card per feature,
    and links to the user's own console. It sends `welcome_view` and `welcome_cta` events to Mixpanel under the
    same UUID, and nothing when the URL carries no UUID.
-6. `https://firestore.googleapis.com` — the feedback form in the toolbar popup
-   (`entrypoints/popup/FeedbackView.tsx`). Nothing is sent until the user writes a message and presses Send. The
-   background page then creates one document in our own Firestore database (Google Cloud project
-   `firexport---prod`, the same database as the uninstall survey) through the REST API
-   (`entrypoints/background/api/feedback.api.ts`, `message/feedback.message.ts`): the message, the topic the user
-   picked (if any), the e-mail address the user typed (only if they want a reply), the add-on version, the
-   browser, the popup's language and the per-installation UUID — the UUID **only when `technicalAndInteraction`
-   is granted**. No console account e-mail, console URL or license key. The database's security rules let nobody
-   read these documents without the owner's credentials. It is not listed in `permissions` either: an ordinary
-   cross-origin `fetch` that Firestore answers with CORS headers for the add-on's origin. The popup tells the
-   user what goes with the message. While the user is still writing, the unsent text is kept in
-   `browser.storage.local` (`feedbackDraft`) so it survives the popup closing, and is removed once the message is
-   saved.
+6. `https://github.com/firexport/firexport` — links in the toolbar popup to the public repository and to its issue
+   forms (`utils/github.ts`, `entrypoints/popup/FeedbackView.tsx`). The add-on makes no request here itself: a page
+   opens in a new tab when the user clicks. The link to the bug form carries the add-on version, the browser with its
+   major version, and the language the add-on is shown in, as answers filled in ahead that the user sees and can change
+   before posting. Up to version 2.1.0 the popup had a feedback form that wrote to our own Firestore; it was removed.
 7. `https://identitytoolkit.googleapis.com` and `https://firestore.googleapis.com` — **Google sign-in and cloud
    save** (one Google sign-in shared with the Google API features under item 9 —
    `entrypoints/background/google/oauth.ts`, `google/firebaseAuth.ts`, `entrypoints/background/cloudBackup/`).
@@ -558,7 +550,7 @@ The license key and instance id are stored in `browser.storage.sync`. For analyt
 add-on stores, in `browser.storage.local` only, an install record (the random UUID used as
 `distinct_id`, when it was created, the last e-mail written to the profile, and the order ids
 already reported) and the outgoing event queue. The Console usage counts (described above) are kept in
-`browser.storage.local` too and never leave the device, and so is an unsent feedback draft until it is sent.
+`browser.storage.local` too and never leave the device.
 
 ### Honouring the optional `technicalAndInteraction` permission
 

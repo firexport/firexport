@@ -25,6 +25,7 @@
 // ship**: changing one makes seen news appear again. It is in this device's `storage.local` and is not included in
 // cloud save (what was seen is per device; a new device is a new install, so it has no past news).
 
+import type { Locale } from './i18n/locale'
 import type { Messages } from './i18n/messages/en'
 
 export const NEWS_KEY = 'news'
@@ -54,8 +55,10 @@ export type NewsItem = {
    * feature. Without it, `since` is used.
    */
   changelog?: string
+  /** The slug of the landing site's blog post that `View` goes to instead of the changelog. */
+  post?: string
   /**
-   * `YYYY-MM-DD`: the date of that changelog entry (the same as `date` in the landing site). The news view shows it.
+   * `YYYY-MM-DD`: the date of that changelog entry or post (the same as in the landing site). The news view shows it.
    */
   date: string
   text: (t: Messages) => string
@@ -72,6 +75,16 @@ export type NewsItem = {
  * it, 2.0.3, are new, and those of 2.0.2 are past news that appear only in the list.
  */
 export const NEWS: readonly NewsItem[] = [
+  {
+    // Firexport is open source (the repositories went public on 2026-12-23). `since` is the first release after that,
+    // assumed to be 2.1.1: set it to the version that really ships. The landing site has to carry the post by then.
+    id: 'open-source',
+    kind: 'notice',
+    since: '2.1.1',
+    post: 'firexport-is-open-source',
+    date: '2026-12-24',
+    text: (t) => t.news.items.openSource,
+  },
   {
     // Turning each feature on or off (2026-12-20, utils/featureSwitches.ts, the switches in the popup's buttons view).
     // It is not a button in the console, so it has no spot for a dot or mark: the toast, the popup and the badge
@@ -244,10 +257,15 @@ export function spotNews(spot: NewsSpot, state: NewsState): { dot: NewsItem | nu
 }
 
 /**
- * Where `View` goes: the entry of that version in the landing site's changelog (`/changelog/#v2-0-3`, the same shape as
- * the landing site's `entryAnchor`).
+ * Where `View` goes: the blog post in that language if the item has one, otherwise the entry of that version in the
+ * landing site's changelog (`/changelog/#v2-0-3`, the same shape as the landing site's `entryAnchor`).
  */
-export function newsHref(item: NewsItem): string {
+export function newsHref(item: NewsItem, locale: Locale): string {
+  if (item.post !== undefined) {
+    // The landing site's own prefixes: English has none, the others are the language in lower case (`/zh-tw/`).
+    return `https://firexport.dev/${locale === 'en' ? '' : `${locale.toLowerCase()}/`}blog/${item.post}/`
+  }
+
   return `https://firexport.dev/changelog/#v${(item.changelog ?? item.since).replaceAll('.', '-')}`
 }
 

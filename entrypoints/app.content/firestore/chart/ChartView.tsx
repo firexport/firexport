@@ -1,8 +1,10 @@
 import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 
+import type { BugScreen } from '../../../../utils/github'
 import { getMessages, useMessages } from '../../../../utils/i18n/current'
 import type { Messages } from '../../../../utils/i18n/messages/en'
+import { alertFailure } from '../../reportFailure'
 import { useConsoleDark } from '../../ui/dialog'
 import { FirexportBrand, useLogoHidden } from '../../ui/FirexportLogo'
 import { DownloadIcon, GeminiSparkIcon, RestartIcon, TuneIcon } from '../../ui/icons'
@@ -54,6 +56,14 @@ import type { ChartExportFormat } from './track'
 // A result with no field to chart (only identifiers, long text and arrays) shows a single line: "No fields to chart".
 //
 // Attaching and removing this, and hiding the table, is the gate's job (gate.tsx).
+
+/** The screen of the bug form (utils/github.ts) for each place that has a chart. */
+const REPORT_SCREENS: { [K in ChartSource['screen']]: BugScreen } = {
+  firestore: 'Firestore, query builder',
+  firestore_editor: 'Firestore, query editor (Enterprise)',
+  firestore_mongo: 'Firestore, query editor (Enterprise)',
+  firestore_script: 'Firestore, script',
+}
 
 /**
  * The table model and the suggestions of the run. null if they cannot be built (looks the same as having nothing to
@@ -330,8 +340,14 @@ function ChartArea({ source }: { source: ChartSource }) {
       console.log(e)
 
       const texts = getMessages()
+      const isCopy = format === 'png_copy' || format === 'data_copy'
 
-      alert(format === 'png_copy' || format === 'data_copy' ? texts.panelDoc.copyFailed : texts.alert.failed)
+      alertFailure(
+        isCopy ? texts.panelDoc.copyFailed : texts.alert.failed,
+        REPORT_SCREENS[source.screen],
+        isCopy ? 'Chart copy' : 'Chart export',
+        e,
+      )
 
       return false
     }

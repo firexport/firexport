@@ -1729,6 +1729,7 @@ export const en = {
     view: 'View',
     unseen: 'Unread',
     items: {
+      openSource: 'Firexport is now open source',
       featureSwitches: 'Turn each feature on or off',
       explainGemini: 'Ask Gemini about a query explain',
       scriptExplain: 'See each Script query’s reads and indexes',
@@ -1763,30 +1764,12 @@ export const en = {
      * texts are the same as the landing site's `nav.feedback` and `feedback.*`.
      */
     feedback: 'Send feedback',
-    feedbackLead: 'A bug, an idea or a question? It goes straight to the developer.',
-    feedbackKindLegend: 'Topic',
-    /** By the code that is stored (FEEDBACK_KINDS in utils/feedback.ts). */
-    feedbackKinds: { bug: 'Bug', idea: 'Idea', question: 'Question', other: 'Other' },
-    feedbackMessage: 'Message',
-    feedbackMessagePlaceholder: 'What happened, or what would help?',
-    feedbackEmailLabel: 'Your email, only if you’d like a reply',
-    feedbackEmailPlaceholder: 'you@example.com',
-    /**
-     * Says what is sent along (background/message/feedback.message.ts). If technical data was declined in Firefox, the
-     * install ID is left out but the text is the same: that is better than saying too little.
-     */
-    feedbackAttached: 'Your Firexport version, browser and install ID are sent with it.',
-    feedbackSend: 'Send',
-    feedbackSending: 'Sending…',
-    feedbackThanksTitle: 'Thank you',
-    feedbackThanksBody: 'Your message went to the developer. If you left an email, you’ll hear back there.',
+    /** The other languages add that an issue can be written in them: the forms on GitHub are in English. */
+    feedbackLead: 'A bug, an idea or a question? Open an issue on GitHub.',
+    feedbackKinds: { bug: 'Report a bug', idea: 'Suggest an idea', question: 'Ask a question' },
+    feedbackBrowse: 'Browse existing issues',
     /** The address is shown as a mail link in place of `{email}`. */
-    feedbackFailed: 'Your message wasn’t sent. Try again, or email {email}.',
-    /**
-     * The address is shown as a mail link in place of `{email}`. The last line of the feedback view: email is still a
-     * way to reach us.
-     */
-    feedbackOrEmail: 'Prefer email? {email}',
+    feedbackPrivate: 'Issues are public. For a purchase, a license key or anything private, email {email}.',
     /**
      * The buttons added to the console (2026-11-20, popup/consoleFeatures.tsx): the title above the rows on the first
      * screen, and the title of the view those rows open. The button texts use the same text keys that appear in the

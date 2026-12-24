@@ -213,7 +213,7 @@ describe('the news line of the completion toast', () => {
     expect(query('.news-kind', row).classList.contains(item.kind)).toBe(true)
     expect(query('.news-text', row).textContent).toBe(item.text(en))
     expect(link.textContent).toBe(en.news.view)
-    expect(link.getAttribute('href')).toBe(newsHref(item))
+    expect(link.getAttribute('href')).toBe(newsHref(item, 'en'))
     expect(link.target).toBe('_blank')
     expect(link.rel).toBe('noopener')
   })
@@ -610,7 +610,7 @@ describe('popup: the line and the news view', () => {
 
       expect(query('.text', row).textContent).toBe(item.text(en))
       expect(query('.news-kind', row).textContent).toBe(en.news.kinds[item.kind])
-      expect(row.getAttribute('href')).toBe(newsHref(item))
+      expect(row.getAttribute('href')).toBe(newsHref(item, 'en'))
       expect(row.target).toBe('_blank')
       expect(row.querySelector('.news-dot') !== null, item.id).toBe(isFresh)
       expect(row.classList.contains('unseen'), item.id).toBe(isFresh)

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeBrowser } from 'wxt/testing/fake-browser'
-import { sendFeedback } from '../entrypoints/background/api/feedback.api'
 import { reportConsoleMiss } from '../entrypoints/background/consoleMiss'
 import { isTechnicalDataAllowed } from '../entrypoints/background/dataCollection'
 import { GOOGLE_OAUTH_CLIENT_ID } from '../entrypoints/background/google/clientId'
@@ -43,11 +42,6 @@ afterEach(() => {
 })
 
 describe('an unofficial build', () => {
-  it("does not write feedback to Firexport's Firestore", async () => {
-    await expect(sendFeedback({})).rejects.toThrow('unofficial build')
-    expect(fetchSpy).not.toHaveBeenCalled()
-  })
-
   it('does not report console changes', async () => {
     await expect(reportConsoleMiss({ point: 'selftest' })).resolves.toBe('not_allowed')
     expect(fetchSpy).not.toHaveBeenCalled()

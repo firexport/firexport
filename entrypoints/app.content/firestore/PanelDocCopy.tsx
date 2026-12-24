@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 
+import { alertFailure } from '../reportFailure'
 import { getMessages, useMessages } from '../../../utils/i18n/current'
 import { langProps } from '../i18n'
 import { CheckIcon, CopyIcon } from '../ui/icons'
@@ -165,7 +166,7 @@ export function PanelDocCopy({ target }: { target: PanelDocument }) {
       track({ success: true, source: cached ? 'cache' : 'dom', count_fields: Object.keys(document_).length })
     } catch (e) {
       console.log(e)
-      alert(getMessages().panelDoc.copyFailed)
+      alertFailure(getMessages().panelDoc.copyFailed, 'Firestore, panel view', 'Copy', e)
 
       track({ success: false, failure_reason: e instanceof Error ? `${e.name}: ${e.message}` : String(e) })
     }

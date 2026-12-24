@@ -703,6 +703,7 @@ describe('popup: the Console usage button (formerly the read meter) (regression)
 
     expect(meterButton().title).toBe('Console usage')
     expect([...container.querySelectorAll('.header-button')].map((b) => b.getAttribute('aria-label'))).toEqual([
+      'GitHub',
       'Console usage',
       'Settings',
     ])
@@ -760,7 +761,8 @@ describe('popup: export settings (2026-09-23)', () => {
 
     expect(query('.view-header .title').textContent).toBe('Settings')
     expect(container.querySelector('.links')).toBeNull()
-    expect(container.querySelectorAll('a[href^="http"]')).toHaveLength(0)
+    // The one link is the repository in the header, which is on every view.
+    expect(container.querySelectorAll('.view a[href^="http"]')).toHaveLength(0)
 
     click(query('button[aria-label="Back"]'))
 
@@ -1513,122 +1515,77 @@ describe('popup: cut value settings (2026-12-14)', () => {
   })
 })
 
-describe('popup: feedback (2026-10-06)', () => {
-  // Feedback and questions are taken both in the extension and on the landing site; in the extension it is the popup.
-  // The button in the footer opens the view, and the only thing sent is `submitFeedback` to the background (the shape
-  // that goes to Firestore is in background.feedback.test.ts). It sends no analytics events.
-  async function openFeedback() {
-    click(byText('.links button', 'Send feedback'))
-    await flushAsync()
+describe('popup: the repository on GitHub (2026-12-24)', () => {
+  const REPOSITORY = 'https://github.com/firexport/firexport'
+
+  beforeEach(() => {
+    vi.stubEnv('BROWSER', 'chrome')
+    vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({
+      manifest_version: 3,
+      name: 'Firexport',
+      version: '2.1.1',
+    } as ReturnType<typeof fakeBrowser.runtime.getManifest>)
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  function issueLinks() {
+    return [...container.querySelectorAll<HTMLAnchorElement>('.issue-rows a')]
   }
 
-  function sendButton() {
-    return query<HTMLButtonElement>('.feedback button[type="submit"]')
-  }
-
-  it('Send feedback in the footer opens the feedback view: no footer, and the back button returns to the first screen', async () => {
+  it('the header has a link to the repository, and it stays on the other views', async () => {
     stubBackground({ getActivationInfo: () => ({ data: null }) })
     await mount()
 
-    await openFeedback()
+    const link = () => query<HTMLAnchorElement>('.brand a[aria-label="GitHub"]')
+
+    expect(link().getAttribute('href')).toBe(REPOSITORY)
+    // Without it the page would open inside the popup (the footer links of App.tsx).
+    expect(link().target).toBe('_blank')
+
+    click(byText('.links button', 'Send feedback'))
+    expect(link().getAttribute('href')).toBe(REPOSITORY)
+  })
+
+  it('Send feedback opens three links to the issue forms: no form, no footer, and Back returns to the first screen', async () => {
+    const sent = stubBackground({ getActivationInfo: () => ({ data: null }) })
+    await mount()
+    const sentBefore = sent.length
+
+    click(byText('.links button', 'Send feedback'))
+    await flushAsync()
 
     expect(query('.view-header .title').textContent).toBe('Send feedback')
     expect(container.querySelector('.links')).toBeNull()
-    expect([...container.querySelectorAll('.kinds .kind')].map((el) => el.textContent)).toEqual([
-      'Bug',
-      'Idea',
-      'Question',
-      'Other',
-    ])
-    // Email is still a way to reach us: the address that was in the footer moved to the last line of this view.
-    expect(query('.view > .note').textContent).toBe('Prefer email? jerry@firexport.dev')
-    expect(query<HTMLAnchorElement>('.view > .note a').getAttribute('href')).toBe('mailto:jerry@firexport.dev')
+    expect(container.querySelector('form')).toBeNull()
+    expect(issueLinks().map((a) => a.textContent)).toEqual(['Report a bug', 'Suggest an idea', 'Ask a question'])
+    expect(issueLinks().every((a) => a.target === '_blank')).toBe(true)
+    // Issues are public, so the address stays for what should not be.
+    expect(container.querySelector('a[href="mailto:jerry@firexport.dev"]')).not.toBeNull()
+    expect(container.querySelector(`a[href="${REPOSITORY}/issues"]`)).not.toBeNull()
+    // Opening the view sends nothing.
+    expect(sent.length).toBe(sentBefore)
 
     click(query('button[aria-label="Back"]'))
-
     expect(container.querySelector('.links')).not.toBeNull()
   })
 
-  it('Send cannot be clicked while the message is empty or only spaces: the topic and the email are optional', async () => {
+  it('only the bug form is filled in ahead: the version and the browser', async () => {
     stubBackground({ getActivationInfo: () => ({ data: null }) })
     await mount()
-    await openFeedback()
-
-    expect(sendButton().disabled).toBe(true)
-
-    typeInto('#feedbackMessage', '   ')
-    expect(sendButton().disabled).toBe(true)
-
-    typeInto('#feedbackMessage', 'Export to JSONL please')
-    expect(sendButton().disabled).toBe(false)
-  })
-
-  it('choosing, writing and sending sends one submitFeedback to the background and says thanks, with no analytics events', async () => {
-    const sent = stubBackground({
-      getActivationInfo: () => ({ data: null }),
-      submitFeedback: () => ({ data: { sent: true } }),
-    })
-    await mount()
-    await openFeedback()
-    const sentBefore = sent.length
-
-    click(query('.kinds input[value="idea"]'))
-    typeInto('#feedbackMessage', 'Export to JSONL please')
-    typeInto('#feedbackEmail', 'me@example.com')
-    click(sendButton())
+    click(byText('.links button', 'Send feedback'))
     await flushAsync()
 
-    expect(sent.slice(sentBefore)).toEqual([
-      {
-        type: 'submitFeedback',
-        data: { kind: 'idea', message: 'Export to JSONL please', email: 'me@example.com', lang: 'en' },
-      },
-    ])
-    expect(query('.feedback-sent').textContent).toContain('Thank you')
-    expect(container.querySelector('.feedback')).toBeNull()
-  })
+    const params = issueLinks().map((a) => Object.fromEntries(new URL(a.href).searchParams))
 
-  it('on failure it says so with the email address, and keeps the text so it can be sent again', async () => {
-    stubBackground({
-      getActivationInfo: () => ({ data: null }),
-      submitFeedback: () => ({ data: null, error: { name: 'Error', message: 'feedback not saved: 403' } }),
+    expect(params[0]).toEqual({
+      template: 'bug_report.yml',
+      version: '2.1.1',
+      browser: expect.stringMatching(/, English$/),
     })
-    vi.spyOn(console, 'log').mockImplementation(() => {})
-    await mount()
-    await openFeedback()
-
-    typeInto('#feedbackMessage', 'It froze')
-    click(sendButton())
-    await flushAsync()
-
-    expect(query('.error-row').textContent).toBe('Your message wasn’t sent. Try again, or email jerry@firexport.dev.')
-    expect(query<HTMLTextAreaElement>('#feedbackMessage').value).toBe('It froze')
-    expect(sendButton().disabled).toBe(false)
-  })
-
-  it('an unfinished text stays on this device and is there on reopening: the popup closes when it loses focus', async () => {
-    stubBackground({ getActivationInfo: () => ({ data: null }) })
-    await mount()
-    await openFeedback()
-
-    click(query('.kinds input[value="bug"]'))
-    typeInto('#feedbackMessage', 'The Export button is gone')
-    await flushAsync()
-
-    await expect(fakeBrowser.storage.local.get('feedbackDraft')).resolves.toEqual({
-      feedbackDraft: { kind: 'bug', message: 'The Export button is gone', email: '' },
-    })
-
-    // Closes the popup and opens it again.
-    await act(async () => {
-      root.unmount()
-    })
-    root = createRoot(container)
-    await mount()
-    await openFeedback()
-
-    expect(query<HTMLTextAreaElement>('#feedbackMessage').value).toBe('The Export button is gone')
-    expect(query<HTMLInputElement>('.kinds input[value="bug"]').checked).toBe(true)
+    expect(params.slice(1)).toEqual([{ template: 'feature_request.yml' }, { template: 'question.yml' }])
   })
 })
 
@@ -2015,6 +1972,7 @@ describe('popup: Google account screen (2026-11-06)', () => {
     await mount()
 
     expect([...container.querySelectorAll('.header-button')].map((b) => b.getAttribute('aria-label'))).toEqual([
+      'GitHub',
       'Console usage',
       'Google account',
       'Settings',

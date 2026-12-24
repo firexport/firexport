@@ -12,7 +12,8 @@
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/jffbbophhgjoholadeeehbkecddgajhc">Chrome Web Store</a> ·
   <a href="https://firexport.dev">Website</a> ·
-  <a href="https://firexport.dev/changelog/">Changelog</a>
+  <a href="https://firexport.dev/changelog/">Changelog</a> ·
+  <a href="https://github.com/firexport/firexport/issues/new/choose">Feedback</a>
 </p>
 
 ![Firexport's buttons inside the Firestore panel view of the Firebase Console](docs/images/screenshot.jpg)
@@ -69,9 +70,15 @@ The official build sends usage analytics, including the email address signed in 
 
 If you sign in with Google, your settings and quick queries, including filter values, are saved to Firexport's server.
 
+## Questions and feedback
+
+[Open an issue](https://github.com/firexport/firexport/issues/new/choose) to report a bug, suggest an idea or ask a question. You can write in any language. If someone already asked for the same thing, add a 👍 to that issue.
+
+Issues are public. For a purchase or a license key, write to jerry@firexport.dev, and report vulnerabilities [privately](SECURITY.md).
+
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); [docs/architecture.md](docs/architecture.md) explains how the parts fit together. Report vulnerabilities [privately](SECURITY.md).
+Pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); [docs/architecture.md](docs/architecture.md) explains how the parts fit together.
 
 ## License
 
@@ -83,6 +90,7 @@ These parts have their own terms:
 
 - `public/fonts`: Google Sans Flex and Google Sans Code, under the [SIL Open Font License 1.1](public/fonts/OFL.txt)
 - icon paths from [Material Symbols](https://github.com/google/material-design-icons), under Apache-2.0
+- the GitHub mark from [Octicons](https://github.com/primer/octicons), under the MIT License
 - `patches`: each under the license of [the package it changes](patches/README.md)
 - `test/fixtures`: [captures of the Firebase Console](test/fixtures/README.md), which belong to Google
 - parts of `utils/firestoreIndexes.ts` and `scripts/seed-firestore-indexes.mjs`, ported from [firebase-tools](https://github.com/firebase/firebase-tools), and two loading spinners by [Temani Afif](https://css-loaders.com), under the MIT License

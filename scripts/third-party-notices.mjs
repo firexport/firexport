@@ -51,6 +51,7 @@ const PORTED = [
     MIT('Copyright (c) 2015 Firebase'),
     'firebase-tools (MIT) - parts of lib/firestore/api.js and api-sort.js, ported to utils/firestoreIndexes.ts, https://github.com/firebase/firebase-tools',
   ],
+  [MIT('Copyright (c) GitHub Inc.'), 'Octicons (MIT) - the GitHub mark, https://github.com/primer/octicons'],
   [MIT('Copyright (c) Temani Afif'), 'CSS loaders by Temani Afif (CodePen licence, MIT) - two spinners, https://css-loaders.com/spinner/'],
 ]
 

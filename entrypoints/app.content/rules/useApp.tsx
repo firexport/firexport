@@ -11,6 +11,7 @@ import type { RulesPresence } from './editorText'
 import type { GatedLicense } from '../../../utils'
 import { liveLicense, useLicenseGate } from '../licenseGate'
 import { allowInProject, hasAllFeatures } from '../plan/projectPlan'
+import { alertFailure } from '../reportFailure'
 import { showExportNewsToast } from '../newsToast'
 
 /**
@@ -153,7 +154,7 @@ function exportFirestoreRules(license: GatedLicense | null, full: boolean): void
   } catch (e) {
     console.log(e)
     trackExport({ success: false, failure_reason: failureReasonOf(e) })
-    alert(getMessages().alert.failed)
+    alertFailure(getMessages().alert.failed, 'Firestore, rules or indexes', 'Export', e)
   }
 }
 

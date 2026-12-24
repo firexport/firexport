@@ -1,9 +1,9 @@
 import type { ActivationInfo } from '../../utils'
 import { canSignInWithGoogle } from '../../utils/googleApi'
+import { GITHUB_URL } from '../../utils/github'
 import { useMessages } from '../../utils/i18n/current'
 import { useNewsState } from '../../utils/newsStore'
-import { IS_OFFICIAL_BUILD } from '../../utils/officialBuild'
-import { AccountIcon, ReadMeterIcon, SettingsIcon } from '../app.content/ui/icons'
+import { AccountIcon, GithubIcon, ReadMeterIcon, SettingsIcon } from '../app.content/ui/icons'
 import { AccountView } from './AccountView'
 import { ActivateView } from './ActivateView'
 import type { ConsoleScreenId } from './consoleFeatures'
@@ -20,9 +20,9 @@ import { VersionButton } from './VersionButton'
 //
 // The order of the views is the same as the console's upgrade flow (pricing → license). The fourth view is the export
 // options (2026-09-23), opened with the gear in the header; it writes to the same place (utils/exportOptions.ts) as the
-// console's settings dialog. The fifth is feedback (2026-10-06, `FeedbackView.tsx`), opened by `Send feedback` in the
-// footer; it is stored in the same place as `/feedback/` in the footer of the landing site. (From 2026-09-24 to 10-23
-// there was a recent queries view opened by a clock in the header; that feature was removed.) Since 2026-11-20 the
+// console's settings dialog. The fifth is feedback (`FeedbackView.tsx`), opened by `Send feedback` in the footer: links to
+// the issue forms of the repository, the same as the landing site's `/feedback/`. (From 2026-09-24 to 10-23 there was a
+// recent queries view opened by a clock in the header; that feature was removed.) Since 2026-11-20 the
 // console screen rows at the top of the first screen open the view of buttons added to the console
 // (`FeaturesView.tsx`), starting at that screen. Since 2026-12-13, if there is unseen news, one line appears below the
 // header of the first screen and opens the news view (`NewsView.tsx`). **The console's code is not reused**:
@@ -116,6 +116,17 @@ export function App() {
         {/* A click checks for a new version and, if there is one, downloads it and reloads the extension
             (2026-11-19, VersionButton.tsx). */}
         <VersionButton />
+        {/* The repository (2026-12-24). It stands first and in the darker ink, so that it is noticed among the tools. */}
+        <a
+          className="icon-button header-button github-link"
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener"
+          aria-label="GitHub"
+          title="GitHub"
+        >
+          <GithubIcon />
+        </a>
         {/* The read meter (2026-09-27) and the export options (2026-09-23). They are in the header because of the
             height: with the deactivation confirmation open, the first screen is already 600px, so not one more row
             fits. The buttons use negative margins so that they do not change the header height (.brand in
@@ -205,23 +216,13 @@ export function App() {
             <a href="https://firexport.dev/changelog/" target="_blank" rel="noopener">
               {t.popup.changelog}
             </a>
-            {/* Feedback (2026-10-06). Before 2026-10-06 there was a line with the email address below this ('Send
-                feedback or questions to …'). It was replaced by this button, and the address moved to the last line
-                of the feedback view. With one line less, the first screen is that much lower. */}
+            {/* Feedback (FeedbackView.tsx): the issue forms, and the email address for what should not be public. */}
             <span className="sep" aria-hidden="true">
               ·
             </span>
-            {/* Feedback from an unofficial build does not go to Firexport's server; it is sent to the issues of the
-                repository. */}
-            {IS_OFFICIAL_BUILD ? (
-              <button type="button" className="text-button" onClick={() => setView('feedback')}>
-                {t.popup.feedback}
-              </button>
-            ) : (
-              <a href="https://github.com/firexport/firexport/issues" target="_blank" rel="noopener">
-                {t.popup.feedback}
-              </a>
-            )}
+            <button type="button" className="text-button" onClick={() => setView('feedback')}>
+              {t.popup.feedback}
+            </button>
           </div>
         </footer>
       ) : null}
