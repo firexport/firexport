@@ -98,18 +98,17 @@ describe('toolbar popup: draws in the chosen language', () => {
     expect(container.querySelector('.section-title')?.textContent).toBe(MESSAGES.ko.popup.features.title)
     expect(container.querySelector('a.primary')?.textContent).toContain(MESSAGES.ko.popup.openConsole)
     expect(container.querySelector('footer .row a')?.textContent?.trim()).toBe(MESSAGES.ko.popup.changelog)
-    // Since 2026-10-06 the last item of the footer is the button that opens the feedback view (before that it was a
-    // line with the email address, which moved to the feedback view). Since 2026-12-13 the button that opens the news
-    // view comes first (popup/NewsView.tsx).
+    // The last item of the footer is the button that opens the feedback view. Since 2026-12-13 the button that opens the
+    // news view comes first (popup/NewsView.tsx).
     expect([...container.querySelectorAll('footer .row button')].map((button) => button.textContent)).toEqual([
       MESSAGES.ko.news.title,
       MESSAGES.ko.popup.feedback,
     ])
-    // The two buttons in the header: the read meter (2026-09-27) and settings (the clock for recent queries was removed
-    // on 2026-10-23).
+    // The header: the repository (2026-12-24, a name that is not translated), the read meter (2026-09-27) and settings
+    // (the clock for recent queries was removed on 2026-10-23).
     expect(
       [...container.querySelectorAll('.header-button')].map((button) => button.getAttribute('aria-label')),
-    ).toEqual([MESSAGES.ko.popup.readMeter, MESSAGES.ko.popup.settings])
+    ).toEqual(['GitHub', MESSAGES.ko.popup.readMeter, MESSAGES.ko.popup.settings])
   })
 
   // From 2026-10-06 to 11-23 the second line of the Basic card on the first screen opened the landing site's roadmap in

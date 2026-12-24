@@ -52,9 +52,10 @@ export default defineBackground(() => {
     // INFO: The query history was removed on 2026-10-23, by design. The `storage.local.queryHistory` that feature used
     // holds query builder URLs, collection paths and filter values, which are the user's data, and nobody reads it any
     // more, so it is deleted once on update. If it does not exist, nothing happens; if deleting fails, the next update
-    // deletes it again. Nothing else waits for it.
+    // deletes it again. Nothing else waits for it. `feedbackDraft` is the same: the unsent text of the feedback form that
+    // the popup had until 2.1.0.
     if (reason === 'update') {
-      browser.storage.local.remove('queryHistory').catch((e) => console.log(e))
+      browser.storage.local.remove(['queryHistory', 'feedbackDraft']).catch((e) => console.log(e))
     }
 
     // INFO: Cloud save (2026-11-03, cloudBackup/engine.ts). On an update it clears the pause "backup made by a newer

@@ -1,4 +1,4 @@
-import { useMessages } from '../../utils/i18n/current'
+import { useLocale, useMessages } from '../../utils/i18n/current'
 import { NEWS, formatNewsDate, isNewsUnseen, markNewsSeen, newsHref, unseenNews } from '../../utils/news'
 import type { NewsItem, NewsState } from '../../utils/news'
 import { BackIcon, OpenInNewIcon } from '../app.content/ui/icons'
@@ -16,8 +16,8 @@ import { NewsKindTag } from '../app.content/ui/NewsKindTag'
 // - **The news view** is the whole list: newest first, a dot before unseen rows, seen ones dimmed. **Opening it marks
 //   every unseen item as seen**, so the toolbar badge, the line on the first screen and the dots on console buttons go
 //   off. The dots in this view stay while it is up (it holds on to what was unseen when it opened, to show which ones
-//   have just arrived). A row is a link to that version in the landing site's changelog (in a new tab, for the same
-//   reason as the footer links of App.tsx).
+//   have just arrived). A row is a link to that version in the landing site's changelog, or to a blog post (in a new
+//   tab, for the same reason as the footer links of App.tsx).
 // - There are no explanatory sentences (the rule: on-screen text is names, states, buttons and errors only). The text
 //   of an item is its name.
 // - The popup sends only one `ui_view` (`popup`) (see the header comment of App.tsx). Opening this view is not sent.
@@ -81,13 +81,14 @@ export function NewsView({ news, onBack }: { news: NewsState; onBack: () => void
 
 function NewsRow({ item, isFresh }: { item: NewsItem; isFresh: boolean }) {
   const t = useMessages()
+  const locale = useLocale()
 
   return (
     <li>
       <a
         className={`news-item${isFresh ? ' unseen' : ' seen'}`}
         data-news={item.id}
-        href={newsHref(item)}
+        href={newsHref(item, locale)}
         target="_blank"
         rel="noopener"
       >

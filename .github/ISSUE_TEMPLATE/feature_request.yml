@@ -2,6 +2,10 @@ name: Feature request
 description: Something you would like Firexport to do
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in any language. If someone already asked for the same thing, add a 👍 to that issue instead.
   - type: textarea
     id: problem
     attributes:

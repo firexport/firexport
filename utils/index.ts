@@ -1,4 +1,3 @@
-import type { FeedbackDraft } from './feedback'
 import type { PassCheck, PassInfo } from './pass'
 
 /**
@@ -195,23 +194,6 @@ export async function requestRemovePassKey(): Promise<void> {
 export async function requestDeactivateLicense(): Promise<void> {
   const response = await browser.runtime.sendMessage({
     type: 'deactivateLicense',
-  })
-
-  if (response.error) {
-    throw toError(response.error)
-  }
-}
-
-/**
- * Sends one piece of feedback from the toolbar popup (2026-10-06, utils/feedback.ts). The background does the sending
- * (background/message/feedback.message.ts), so it goes through to the end even if the popup closes meanwhile, and once
- * stored the draft is deleted. `lang` is the language the popup was drawn in (the language to reply in). Throws if it
- * was not stored.
- */
-export async function requestSubmitFeedback(feedback: FeedbackDraft & { lang: string }): Promise<void> {
-  const response = await browser.runtime.sendMessage({
-    type: 'submitFeedback',
-    data: feedback,
   })
 
   if (response.error) {

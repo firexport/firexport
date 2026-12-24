@@ -200,6 +200,17 @@ body {
     }
   }
 
+  // Closer together than the other items of the header (their padding already keeps the icons apart), so that four of them
+  // leave the version button enough room for its status text.
+  .header-button + .header-button {
+    margin-left: -6px;
+  }
+
+  // The one link among them, to the repository. Darker than the tools next to it.
+  .github-link {
+    color: var(--fx-ink-1);
+  }
+
   .settings-button {
     margin-right: -6px;
   }
@@ -1046,119 +1057,49 @@ button {
 
 /* ------------------------------------------------------------------ Feedback */
 
-// The feedback view (FeedbackView.tsx, 2026-10-06). The fields use `.field` of the activation view, but their text is
-// in the body font (only the license key field is monospaced).
-.feedback {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  .fields {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .field input,
-  .field textarea {
-    font-family: var(--fx-font);
-    font-size: 13px;
-  }
-
-  textarea {
-    padding: 9px 12px;
-    border: 1px solid var(--fx-border);
-    border-radius: 8px;
-    background: var(--fx-surface);
-    color: var(--fx-ink-1);
-    line-height: 1.5;
-    // Not resizable, because the popup is cut off above 600px. Long text scrolls inside the field (for the height, see
-    // the header comment of FeedbackView).
-    resize: none;
-
-    &::placeholder {
-      color: var(--fx-ink-2);
-    }
-
-    &:focus {
-      outline: 2px solid var(--fx-primary);
-      outline-offset: -1px;
-      border-color: transparent;
-    }
-
-    &:disabled {
-      background: var(--fx-surface-sunken);
-    }
-  }
-}
-
-// The topic. Choosing one is optional. The radio buttons are drawn as pills.
-.kinds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-width: 0;
+// The feedback view (FeedbackView.tsx): one row per issue form of the repository.
+.issue-rows {
   margin: 0;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--fx-border);
+  border-radius: 8px;
+  background: var(--fx-surface);
+  list-style: none;
+  overflow: hidden;
 
-  .kind {
-    position: relative;
-    cursor: pointer;
-
-    input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    span {
-      display: inline-block;
-      padding: 3px 12px;
-      border: 1px solid var(--fx-border);
-      border-radius: 100px;
-      color: var(--fx-ink-1);
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    &:hover span {
-      background: var(--fx-primary-wash);
-    }
-
-    input:checked + span {
-      border-color: var(--fx-primary);
-      background: var(--fx-primary-wash);
-      color: var(--fx-primary);
-    }
-
-    input:focus-visible + span {
-      outline: 2px solid var(--fx-primary);
-      outline-offset: 2px;
-    }
+  li + li {
+    border-top: 1px solid var(--fx-border);
   }
-}
 
-.feedback-actions {
-  align-items: center;
-  margin-top: 0;
-}
-
-.feedback-sent {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  .saved-row {
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 12px;
+    color: var(--fx-ink-1);
     font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--fx-primary-wash);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .icon {
+    display: block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--fx-ink-2);
   }
 }
 
-// Small notes such as what is sent along and the email address.
+// Small notes such as the email address.
 .note {
   margin: 0;
   color: var(--fx-ink-2);
@@ -1172,19 +1113,6 @@ button {
       text-decoration: underline;
     }
   }
-}
-
-// Text that is not on the screen and exists only for screen readers (the legend of the feedback topics).
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 /* ------------------------------------------------------------------ Google account */

@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
 import { useFeatureOn } from '../../../../utils/featureSwitchStore'
 import { getMessages, useMessages } from '../../../../utils/i18n/current'
+import { alertFailure } from '../../reportFailure'
 import { FirexportBrand, useLogoHidden } from '../../ui/FirexportLogo'
 import { CheckIcon, CopyIcon, HelpIcon } from '../../ui/icons'
 import { useTopLayer } from '../../ui/useTopLayer'
@@ -498,7 +499,7 @@ function ExplainCopy({ row }: { row: JsQueryExplainRow }) {
       }, COPIED_MS)
     } catch (e) {
       console.log(e)
-      alert(getMessages().panelDoc.copyFailed)
+      alertFailure(getMessages().panelDoc.copyFailed, 'Firestore, script', 'Copy', e)
     }
   }
 

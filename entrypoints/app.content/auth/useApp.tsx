@@ -56,6 +56,7 @@ import type { GatedLicense } from '../../../utils'
 import { liveLicense, useLicenseGate } from '../licenseGate'
 import { allowInProject, hasAllFeatures } from '../plan/projectPlan'
 import { useExportOptions } from '../ui/useExportOptions'
+import { alertFailure } from '../reportFailure'
 import { showExportNewsToast } from '../newsToast'
 
 /**
@@ -606,7 +607,7 @@ async function exportAuthUsers({
     }
 
     console.log(e)
-    alert(getMessages().alert.failed)
+    alertFailure(getMessages().alert.failed, 'Authentication', 'Export', e)
 
     trackExport({ success: false, failure_reason: failureReasonOf(e) })
   } finally {

@@ -27,6 +27,7 @@ import type { QueryInsightsPresence, QueryInsightsTableRow } from './page'
 import type { GatedLicense } from '../../../utils'
 import { liveLicense, useLicenseGate } from '../licenseGate'
 import { allowInProject, hasAllFeatures } from '../plan/projectPlan'
+import { alertFailure } from '../reportFailure'
 import { showExportNewsToast } from '../newsToast'
 
 /**
@@ -326,7 +327,7 @@ async function exportQueryInsights({
     }
 
     console.log(e)
-    alert(getMessages().alert.failed)
+    alertFailure(getMessages().alert.failed, 'Firestore, query insights', 'Export', e)
 
     trackExport({ success: false, failure_reason: failureReasonOf(e) })
   } finally {

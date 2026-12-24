@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 
+import { alertFailure } from '../reportFailure'
 import { getMessages, useMessages } from '../../../utils/i18n/current'
 import type { Messages } from '../../../utils/i18n/messages/en'
 import { consoleHref } from '../consoleLocation'
@@ -514,7 +515,7 @@ function CopyUserButton({ entity }: { entity: AuthUsersRow }) {
       track({ success: true, count_fields: Object.keys(entity).length })
     } catch (e) {
       console.log(e)
-      alert(getMessages().panelDoc.copyFailed)
+      alertFailure(getMessages().panelDoc.copyFailed, 'Authentication', 'Copy', e)
 
       // The failure reason is only the name of the error: values from this screen (an end user's email, …) can end up
       // in the message (the same idea as failureReasonOf in useApp.tsx).

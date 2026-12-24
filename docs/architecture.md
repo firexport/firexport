@@ -219,6 +219,18 @@ The gate runs in the extension, so anyone can remove it from their own build. Th
 
 `pnpm zip` packages a release and checks that the right token is inside. For your own package use `WXT_COMMUNITY_ZIP=1 pnpm zip`.
 
+### GitHub releases
+
+Each version that the Chrome Web Store publishes gets a [release](https://github.com/firexport/firexport/releases), so that people who watch the repository hear about it. Releases start with 2.1.0, the first version with public code.
+
+- The tag is `v` and the version, on the commit the store package was built from.
+- The notes are the version's entry in the [changelog](https://firexport.dev/changelog/), in Markdown, with a link to it.
+- The store package is not attached. It is the official build, with the maintainer's configuration in it. The release has the source code, and the store has the extension.
+
+```bash
+gh release create v<version> --target <commit> --title "Firexport <version>" --notes-file <notes.md>
+```
+
 ## Tests and console checks
 
 **Unit tests** are in [`test/`](../test), in one flat folder, named after the module they cover. They use recorded console responses from [`test/fixtures/`](../test/fixtures) and a fake browser API. `pnpm check` runs lint, types and all tests.
@@ -264,7 +276,7 @@ entrypoints/
     ui/                 shared components
   background/
     analytics/          events, queue, profile
-    api/                Mixpanel, Lemon Squeezy, feedback
+    api/                Mixpanel, Lemon Squeezy
     cloudBackup/        cloud save
     google/             OAuth, Firestore, Identity Toolkit, project list
     message/            one handler file per topic
@@ -302,6 +314,7 @@ Most of these pairs are not connected by an import or a type. If you change one 
 | Event and property names in [`views.ts`](../entrypoints/background/analytics/views.ts) and the export code | [analytics.md](analytics.md), and saved reports | The documentation is wrong, and reports lose data |
 | Place names in [`utils/consoleMiss.ts`](../utils/consoleMiss.ts) | The server that receives them, in [firexport/functions](https://github.com/firexport/functions) | Reports are refused |
 | URL parameters in [`onboarding.ts`](../entrypoints/background/onboarding.ts) and [`uninstall.ts`](../entrypoints/background/uninstall.ts) | The website | The page cannot tell which install it is |
+| File names in [`.github/ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE), the field IDs `what`, `screen`, `version` and `browser` of the bug form, and the options of its `screen` | [`utils/github.ts`](../utils/github.ts), and `data/config/github.ts` in [firexport/landing](https://github.com/firexport/landing) | The feedback links open an empty issue, or the form is not filled in |
 | Extension key in [`wxt.config.ts`](../wxt.config.ts), which sets the extension ID | The redirect address registered for the OAuth client in [`clientId.ts`](../entrypoints/background/google/clientId.ts) | Google refuses the sign-in |
 | Storage keys in [`devLicense.ts`](../entrypoints/background/devLicense.ts) | [`dev-advanced.mjs`](../scripts/dev-advanced.mjs) | `pnpm dev:advanced` does nothing |
 | Package versions in [`package.json`](../package.json) | File names in [`patches/`](../patches) | The install fails, or the patch no longer applies |

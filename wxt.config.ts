@@ -255,9 +255,6 @@ export default defineConfig({
                 //   `screen: 'firestore_indexes'`, `index_view`. It sends only counts and verdicts, never collection
                 //   groups, field paths or index IDs. The index list received over the bridge does not leave this
                 //   device. Failure reasons are a closed set. No new category).
-                // - `background/message/feedback.message.ts`, which is not analytics (the feedback form of the popup,
-                //   2026-10-06: the text the user wrote and sent by pressing Send, the chosen topic, an email if they
-                //   want, version, browser and language, and the install UUID only with consent, all to our Firestore).
                 //
                 // Cloud save (`background/cloudBackup/`, 2026-11-03; it goes to our Firestore for every Google
                 // account signed in to Firexport) needs no new category either: the Google account email in the path is under

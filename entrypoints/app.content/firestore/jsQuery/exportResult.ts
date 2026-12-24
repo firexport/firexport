@@ -13,6 +13,7 @@ import {
 import type { ExportOptions } from '../../../../utils/exportOptions'
 import { getMessages } from '../../../../utils/i18n/current'
 import { langProps } from '../../i18n'
+import { alertFailure } from '../../reportFailure'
 import { showExportNewsToast } from '../../newsToast'
 import { readAccountUserId } from '../identity'
 import { withAllColumns } from '../pipelineEntity'
@@ -256,7 +257,7 @@ export async function exportJsResult({
     }
 
     console.log(e)
-    alert(getMessages().alert.failed)
+    alertFailure(getMessages().alert.failed, 'Firestore, script', 'Export', e)
 
     trackExport({
       success: false,

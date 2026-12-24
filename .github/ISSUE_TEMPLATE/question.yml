@@ -1,0 +1,15 @@
+name: Question
+description: Ask how something in Firexport works
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in any language. Issues are public. Please leave out project IDs, document contents, emails and license keys.
+        Questions about a purchase or a license key go to jerry@firexport.dev instead.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+    validations:
+      required: true

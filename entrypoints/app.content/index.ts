@@ -38,6 +38,7 @@ import { checkAndRenderFirestoreRulesApp } from './rules'
 import { trackPageView } from './views'
 import { sendCloudBackupVisit, watchCloudSaveSignIn } from './cloudBackupVisit'
 import { setCloudBackupToastContext } from './cloudBackupToast'
+import { alertFailure } from './reportFailure'
 import { setNewsToastContext } from './newsToast'
 import { startFeatureSwitches } from '../../utils/featureSwitchStore'
 import { startNewsState } from '../../utils/newsStore'
@@ -140,7 +141,7 @@ export default defineContentScript({
       await injectScript('/interceptor.js', { keepInDom: true })
     } catch (e) {
       console.log(e)
-      alert(getMessages().alert.initFailed)
+      alertFailure(getMessages().alert.initFailed, 'Other', 'Start', e)
     }
   },
 })

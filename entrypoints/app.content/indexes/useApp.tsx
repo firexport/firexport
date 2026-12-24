@@ -22,6 +22,7 @@ import type { IndexesPresence, IndexesRow, IndexesView } from './page'
 import type { GatedLicense } from '../../../utils'
 import { liveLicense, useLicenseGate } from '../licenseGate'
 import { allowInProject, hasAllFeatures } from '../plan/projectPlan'
+import { alertFailure } from '../reportFailure'
 import { showExportNewsToast } from '../newsToast'
 
 /**
@@ -346,7 +347,7 @@ async function exportFirestoreIndexes({
     }
 
     console.log(e)
-    alert(getMessages().alert.failed)
+    alertFailure(getMessages().alert.failed, 'Firestore, rules or indexes', 'Export', e)
 
     trackExport({ success: false, failure_reason: failureReasonOf(e) })
   } finally {

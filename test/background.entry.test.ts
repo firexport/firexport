@@ -180,10 +180,12 @@ describe('background entrypoint', () => {
 
   // 2026-10-23: query history was removed. Its entries are the user's collection paths and filter values, so they are
   // not left behind with nobody reading them.
-  it('onInstalled(update): deletes the removed query history (storage.local.queryHistory) and leaves other keys alone', async () => {
+  // The same goes for the unsent text of the feedback form, which was removed after 2.1.0.
+  it('onInstalled(update): deletes what removed features left (queryHistory, feedbackDraft) and leaves other keys alone', async () => {
     const exportOptions = { flattenCsv: true }
     await fakeBrowser.storage.local.set({
       queryHistory: [{ url: 'https://console.firebase.google.com/project/p/firestore', scopeName: '/secret' }],
+      feedbackDraft: { kind: 'bug', message: 'unsent', email: 'me@example.com' },
       exportOptions,
     })
     await loadAndRunBackground()
@@ -191,7 +193,7 @@ describe('background entrypoint', () => {
     await fakeBrowser.runtime.onInstalled.trigger({ reason: 'update' })
 
     await vi.waitFor(async () => {
-      expect(await fakeBrowser.storage.local.get('queryHistory')).toEqual({})
+      expect(await fakeBrowser.storage.local.get(['queryHistory', 'feedbackDraft'])).toEqual({})
     })
     await expect(fakeBrowser.storage.local.get('exportOptions')).resolves.toEqual({ exportOptions })
   })
@@ -203,7 +205,7 @@ describe('background entrypoint', () => {
     await fakeBrowser.runtime.onInstalled.trigger({ reason: 'install' })
     await vi.waitFor(() => expect(setOnceCalls()).toHaveLength(1))
 
-    expect(remove).not.toHaveBeenCalledWith('queryHistory')
+    expect(remove).not.toHaveBeenCalledWith(['queryHistory', 'feedbackDraft'])
   })
 
   it('onInstalled(update): the record and the profile are unaffected when query history cannot be deleted', async () => {

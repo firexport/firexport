@@ -1,8 +1,10 @@
 # Contributing
 
-Issues and pull requests are welcome. For anything larger than a small fix, open an issue first so the idea can be settled before you write code.
+[Issues](https://github.com/firexport/firexport/issues/new/choose) are where bug reports, ideas and questions go, in any language. A 👍 on an existing issue counts too. Questions about a purchase or a license key go to jerry@firexport.dev, because issues are public.
 
-The repository is in English only: code comments, test names, documents, issues, pull requests and commit messages. The exceptions are the translations of the interface and the localized console text that the code and its tests handle.
+Pull requests are welcome. For anything larger than a small fix, open an issue first so the idea can be settled before you write code.
+
+Everything in the repository is in English: code comments, test names, documents, pull requests and commit messages. The exceptions are the translations of the interface and the localized console text that the code and its tests handle.
 
 ## Set up
 

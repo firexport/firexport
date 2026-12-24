@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { isConsoleDark } from '../firestore/consoleEditor'
-import { useMessages } from '../../../utils/i18n/current'
+import { useLocale, useMessages } from '../../../utils/i18n/current'
 import { markNewsSeen, markNewsToasted, newsHref, toastNews } from '../../../utils/news'
 import type { NewsItem } from '../../../utils/news'
 import { currentNewsState } from '../../../utils/newsStore'
@@ -131,6 +131,35 @@ export function NewsToast({ item }: { item: NewsItem }) {
 }
 
 /**
+ * The notice after an unexpected failure (reportFailure.tsx): what failed + a link to the bug form + '[logo] Firexport'.
+ * Same surface, place and one line as `NewsToast`.
+ */
+export function ReportToast({ text, href, label }: { text: string; href: string; label: string }) {
+  const ref = useTopLayer(true)
+  const isLogoHidden = useLogoHidden()
+
+  return (
+    <div
+      ref={ref}
+      popover="manual"
+      role="status"
+      className={`copied-toast import-done-toast open news-only ${toastTone()}`}
+    >
+      <span className="news-text">{text}</span>
+      <ToastLink href={href}>{label}</ToastLink>
+      {isLogoHidden ? null : (
+        <>
+          <span className="by" aria-hidden="true">
+            ·
+          </span>
+          <FirexportBrand size={14} />
+        </>
+      )}
+    </div>
+  )
+}
+
+/**
  * The one news item for the moment a notice appears: the newest of those that are unseen and have never been shown in a
  * notice. It is held as is while that notice is up (the line stays after it is recorded, and after `View` is pressed).
  * When shown, it is recorded in `toasted` and `ui_view` is sent.
@@ -181,10 +210,26 @@ function NewsToastText({ item }: { item: NewsItem }) {
   return <span className="news-text">{item.text(t)}</span>
 }
 
-/** `View`, the only thing that can be pressed in the notice. Holds the notice while the mouse or focus is on it. */
+/** `View` of a news item. */
 function NewsToastLink({ item }: { item: NewsItem }) {
   const t = useMessages()
+  const locale = useLocale()
 
+  return (
+    <ToastLink
+      href={newsHref(item, locale)}
+      onClick={() => {
+        markNewsSeen([item.id]).catch((e) => console.log(e))
+        trackConsoleTool('news', { news: item.id, from: 'toast' })
+      }}
+    >
+      {t.news.view}
+    </ToastLink>
+  )
+}
+
+/** The only thing that can be pressed in a notice. Holds the notice while the mouse or focus is on it. */
+function ToastLink({ href, onClick, children }: { href: string; onClick?: () => void; children: string }) {
   // If it is removed while holding (the dialog was opened again), let go. Otherwise the next notice never goes away.
   useEffect(() => {
     return () => {
@@ -195,19 +240,16 @@ function NewsToastLink({ item }: { item: NewsItem }) {
   return (
     <a
       className="news-view"
-      href={newsHref(item)}
+      href={href}
       target="_blank"
       rel="noopener"
       onMouseEnter={() => holdToast(true)}
       onMouseLeave={() => holdToast(false)}
       onFocus={() => holdToast(true)}
       onBlur={() => holdToast(false)}
-      onClick={() => {
-        markNewsSeen([item.id]).catch((e) => console.log(e))
-        trackConsoleTool('news', { news: item.id, from: 'toast' })
-      }}
+      onClick={onClick}
     >
-      {t.news.view}
+      {children}
     </a>
   )
 }
