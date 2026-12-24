@@ -224,7 +224,7 @@ The gate runs in the extension, so anyone can remove it from their own build. Th
 Each version that the Chrome Web Store publishes gets a [release](https://github.com/firexport/firexport/releases), so that people who watch the repository hear about it. Releases start with 2.1.0, the first version with public code.
 
 - The tag is `v` and the version, on the commit the store package was built from.
-- The notes are the version's entry in the [changelog](https://firexport.dev/changelog/), in Markdown, with a link to it.
+- The notes are the version's entry in the [changelog](https://firexport.dev/changelog/), in Markdown, with a link to it. A version with four numbers has no entry there, so its notes are written for the release.
 - The store package is not attached. It is the official build, with the maintainer's configuration in it. The release has the source code, and the store has the extension.
 
 ```bash
